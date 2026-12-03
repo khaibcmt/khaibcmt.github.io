@@ -265,7 +265,7 @@
   <header class="top">
     <h1>🎬 Video Bài Giảng <span class="ai">AI</span></h1>
     <p>Chỉ cần nêu <b>tên bài</b> hoặc dán <b>câu chuyện</b> — app tự viết kịch bản, tạo hình, vẽ sơ đồ, dựng bảng số liệu, thu giọng đọc và ghép thành video.</p>
-    <p class="small" id="buildTag">🏷️ Bản KC21 • 03/12/2026 — sửa nhãn số hiệu hình SGK (bỏ số hiệu trùng/sai trong kho hình, hết cảnh mọi hình cùng ghi "Hình 14.1"; hình chưa chắc số hiệu chỉ ghi "Hình SGK" + tên bài) + [KC20] video đẹp lung linh: nền gradient nhiều lớp + font Be Vietnam Pro + chữ gradient/bóng, chuyển cảnh mờ mượt 0,45s mọi đoạn, thẻ tựa bài mới + đoạn MỤC LỤC tự chèn sau tựa bài, thẻ trắc nghiệm nhiều màu (kèm đoạn quiz kiểm tra nhanh trong bài giảng), sơ đồ/bảng nhiều màu, thanh tiến trình + [KC19] sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
+    <p class="small" id="buildTag">🏷️ Bản KC22 • 03/12/2026 — Kể Chuyện có thẻ tựa bài + mục lục ở đầu như Bài giảng, hết nhảy hình (cache lớp tĩnh + zoom mềm), cấm AI bịa số hiệu hình trong lời kể, thumbnail mới theo mẫu Canva Giọt Nước Tí cho mọi thể loại (hình rõ nét trong khung + chữ to đậm + chip môn/lớp) + [KC21] sửa nhãn số hiệu hình SGK (bỏ số hiệu trùng/sai trong kho hình, hết cảnh mọi hình cùng ghi "Hình 14.1"; hình chưa chắc số hiệu chỉ ghi "Hình SGK" + tên bài) + [KC20] video đẹp lung linh: nền gradient nhiều lớp + font Be Vietnam Pro + chữ gradient/bóng, chuyển cảnh mờ mượt 0,45s mọi đoạn, thẻ tựa bài mới + đoạn MỤC LỤC tự chèn sau tựa bài, thẻ trắc nghiệm nhiều màu (kèm đoạn quiz kiểm tra nhanh trong bài giảng), sơ đồ/bảng nhiều màu, thanh tiến trình + [KC19] sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
     <div id="voiceBadge" class="hidden"></div>
     <div id="kc13AdminBar" class="hidden" style="margin-top:10px">
       <button class="btn-ghost shrink" id="kc13LockNowBtn" type="button">🔒 Khoá lại ngay</button>
@@ -2673,6 +2673,7 @@ function kc2BuildScenePrompt(ctx){
   lines.push("YÊU CẦU:");
   lines.push("- Viết đúng 60–110 từ tiếng Việt, giọng kể chuyện sinh động, dễ nghe, phù hợp học sinh.");
   lines.push("- Bám sát nội dung mà hình/sơ đồ cho thấy cùng ngữ cảnh bài học; TUYỆT ĐỐI không bịa số liệu hay chi tiết ngoài hình.");
+  lines.push("- TUYỆT ĐỐI không tự nêu số hiệu hình (vd \"Hình 14.1\") trừ khi dòng \"Hình của cảnh này\" ở trên ghi rõ số hiệu đó; không có số hiệu thì chỉ gọi chung là \"hình trên màn hình\" hoặc \"hình trong sách giáo khoa\", không tự suy số hiệu theo số bài.");
   lines.push("- Các cảnh nối tiếp nhau thành MỘT câu chuyện thống nhất: cùng chủ thể/nhân vật, cùng mạch diễn biến.");
   lines.push("- CHỈ trả về đúng lời kể của cảnh này: văn bản thuần, không tiêu đề, không đánh số cảnh, không ngoặc kép bao ngoài, không giải thích thêm.");
   let p = lines.join("\n");
@@ -2932,7 +2933,7 @@ function kc20TocSegment(segments){
     if (sg.kcToc || sg.kcOpening) return;
     const key = h.toLowerCase();
     if (seen[key]) return; seen[key] = 1;
-    if (items.length < 8) items.push(h);
+    if (items.length < 8) items.push(h.replace(/…+$/, "").trim());   /* [KC22] bo dau … trunc cua heading ke chuyen */
   });
   if (items.length < 3) return null;
   return {
@@ -3715,6 +3716,18 @@ async function genImageForSegment(i){
     /* KC1: 3 nguồn ảnh của cảnh kể chuyện — 🎨 vẽ mẫu (có hình ngay,
        không cần key), 📚 kho SGK (online / thư viện máy), ⬆ ảnh thầy
        tải lên. Chế độ này KHÔNG bao giờ gọi AI sinh ảnh. */
+    if (sg.kcOpening) {
+      /* [KC22] Doan TUA BAI chen cho Ke Chuyen: ve THE TUA nhu Bai giang,
+         khong roi xuong nhanh ve mau cay_mattroi. */
+      try {
+        const timg = await kc15TitleCardImage(sg);
+        assets[i] = { status: "ok", img: timg, source: "title", err: "" };
+      } catch (e) {
+        assets[i] = { status: "err", img: null, source: "title", err: "Không vẽ được thẻ tựa bài: " + ((e && e.message) || e) };
+      }
+      renderAssetRows();
+      return assets[i].status === "ok";
+    }
     try {
       if (sg.kcSrc === "upload") {
         if (!sg.kcUpload) assets[i] = { status: "skip", img: null, source: "none", err: "" };
@@ -7662,6 +7675,34 @@ function kc9DrawTeacherSign(ctx){
 /* Slide kể chuyện: hình toàn cảnh + băng phụ đề lời kể hiện theo tiến
    độ đọc của cảnh (câu đang đọc + câu liền trước), tiêu đề cảnh phía
    trên phụ đề. Cảnh không có hình -> slide chữ như các loại khác. */
+/* [KC22] Lop tinh canh Ke Chuyen (nen + hinh SGK + bang chu + tieu
+   de + chu ky) ve 1 LAN ra canvas dem theo asset+heading — moi khung
+   chi dan lai + zoom mem + chu chay. Ban cu ve lai bong do (shadowBlur)
+   moi khung o 1920x1080 nen fps tut/giat -> thay thay "nhay hinh". */
+const kc22KcCache = new WeakMap();
+function kc22KcStatic(sg, asset){
+  const key = String(sg.heading || "") + "|" + String((scriptData && scriptData.title) || "");
+  let m = kc22KcCache.get(asset);
+  if (m && m.key === key) return m.cv;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d");
+  slideBg(c);
+  drawContain(c, asset.img, 90, 50, W - 180, H - 350);
+  const bandH = 240;
+  const g = c.createLinearGradient(0, H - bandH - 70, 0, H);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.4, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0.93)");
+  c.fillStyle = g; c.fillRect(0, H - bandH - 70, W, bandH + 70);
+  c.textAlign = "left"; c.textBaseline = "top";
+  c.fillStyle = "#ffd94d"; c.font = "700 46px " + FONT;
+  wrapLines(c, sg.heading || "", 1700).slice(0, 1).forEach(ln => c.fillText(ln, 110, H - bandH + 4));
+  kc9DrawTeacherSign(c);
+  if (scriptData && scriptData.title){
+    c.fillStyle = "#ffd94d"; c.font = "600 30px " + FONT; c.textAlign = "right";
+    c.fillText(scriptData.title, W - 110, 88); c.textAlign = "left";
+  }
+  kc22KcCache.set(asset, { key: key, cv: cv });
+  return cv;
+}
 function drawKcSlide(ctx, sg, asset, t){
   const has = asset && asset.status === "ok";
   if (!has){
@@ -7669,40 +7710,57 @@ function drawKcSlide(ctx, sg, asset, t){
     kc9DrawTeacherSign(ctx);
     return;
   }
-  if (asset.source === "draw"){
+  const bandH = 240;
+  if (asset.source === "sgk" || asset.source === "online"){
+    /* [KC22] dan lop tinh + zoom mem 3% quanh tam (re, muot, khong giat) */
+    const st = kc22KcStatic(sg, asset);
+    const z = 1 + 0.03 * kc20Ease(t || 0);
+    ctx.save();
+    ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    ctx.drawImage(st, 0, 0);
+    ctx.restore();
+  } else if (asset.source === "draw"){
     kcDrawTemplate(ctx, asset.tpl || sg.kcTpl || "cay_mattroi", t || 0);
-  } else if (asset.source === "sgk" || asset.source === "online"){
-    slideBg(ctx);
-    drawContain(ctx, asset.img, 90, 50, W - 180, H - 350);
+    const g = ctx.createLinearGradient(0, H - bandH - 70, 0, H);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.4, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0.93)");
+    ctx.fillStyle = g; ctx.fillRect(0, H - bandH - 70, W, bandH + 70);
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillStyle = "#ffd94d"; ctx.font = "700 46px " + FONT;
+    wrapLines(ctx, sg.heading || "", 1700).slice(0, 1).forEach(ln => ctx.fillText(ln, 110, H - bandH + 4));
+    kc9DrawTeacherSign(ctx);
+    if (scriptData && scriptData.title){
+      ctx.fillStyle = "#ffd94d"; ctx.font = "600 30px " + FONT; ctx.textAlign = "right";
+      ctx.fillText(scriptData.title, W - 110, 88); ctx.textAlign = "left";
+    }
   } else if (asset.img){
     drawCover(ctx, asset.img, 1 + 0.07 * kc20Ease(t || 0));   /* [KC20] zoom mem co easing */
+    const g = ctx.createLinearGradient(0, H - bandH - 70, 0, H);
+    g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.4, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0.93)");
+    ctx.fillStyle = g; ctx.fillRect(0, H - bandH - 70, W, bandH + 70);
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillStyle = "#ffd94d"; ctx.font = "700 46px " + FONT;
+    wrapLines(ctx, sg.heading || "", 1700).slice(0, 1).forEach(ln => ctx.fillText(ln, 110, H - bandH + 4));
+    kc9DrawTeacherSign(ctx);
+    if (scriptData && scriptData.title){
+      ctx.fillStyle = "#ffd94d"; ctx.font = "600 30px " + FONT; ctx.textAlign = "right";
+      ctx.fillText(scriptData.title, W - 110, 88); ctx.textAlign = "left";
+    }
   } else {
     drawText(ctx, { heading: sg.heading, bullets: fallbackBullets(sg) });
     kc9DrawTeacherSign(ctx);
     return;
   }
-  const bandH = 240;
-  const g = ctx.createLinearGradient(0, H - bandH - 70, 0, H);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(0.4, "rgba(0,0,0,0.8)"); g.addColorStop(1, "rgba(0,0,0,0.93)");
-  ctx.fillStyle = g; ctx.fillRect(0, H - bandH - 70, W, bandH + 70);
-  ctx.textAlign = "left"; ctx.textBaseline = "top";
-  ctx.fillStyle = "#ffd94d"; ctx.font = "700 46px " + FONT;
-  wrapLines(ctx, sg.heading || "", 1700).slice(0, 1).forEach(ln => ctx.fillText(ln, 110, H - bandH + 4));
   const cap = kcCaptionAt(sg.narration, t || 0);
   if (cap){
     ctx.fillStyle = "#ffffff"; ctx.font = "400 42px " + FONT;
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
     wrapLines(ctx, cap, 1700).slice(0, 3).forEach((ln, k) => ctx.fillText(ln, 110, H - bandH + 70 + k * 54));
-  }
-  /* [KC9] Chữ ký thầy ở góc trên phải; tiêu đề truyện lùi xuống
-     ngay dưới chữ ký để không đè nhau. */
-  kc9DrawTeacherSign(ctx);
-  if (scriptData && scriptData.title){
-    ctx.fillStyle = "#ffd94d"; ctx.font = "600 30px " + FONT; ctx.textAlign = "right";
-    ctx.fillText(scriptData.title, W - 110, 88); ctx.textAlign = "left";
   }
 }
 /* ---------- [KC1] Màn duyệt cảnh kể chuyện ---------- */
 function kcSrcStatus(sg){
+  if (sg.kcOpening) return "🎬 Thẻ tựa bài — app tự vẽ tên bài + môn + lớp khi dựng (không cần chọn hình)";
+  if (sg.kcToc) return "📋 Mục lục bài học — app tự vẽ, không cần chọn hình";
   if (sg.kcSrc === "sgk"){
     if (sg.onlinePath) return "📚 Đã chọn ảnh kho SGK online" + (sg.onlineFigure ? " (Hình " + sg.onlineFigure + ")" : "");
     if (sg.sgkImageId) return "📚 Đã chọn ảnh SGK trong máy";
@@ -8329,10 +8387,14 @@ function kc2BuildScriptData(lesson, entries, narrations){
      trung tâm. [KC11] Cảnh kết mang vai "ket". */
   const kc11Segs = kc9AppendClosing(segments, { topic: lesson.topic, subjectName: lesson.subjectName, grade: lesson.grade }, {});
   kc11Segs.forEach(s2 => { if (s2.kcClosing) s2.vai = "ket"; });
+  /* [KC22] Ke Chuyen cung co THE TUA BAI + MUC LUC o dau nhu Bai giang
+     (thay chi loi 03/12/2026: canh dau khong tua bai/gioi thieu).
+     kc15PrependOpening tu bo qua neu da co doan mo — khong chen trung. */
+  const kc22Segs = kc15PrependOpening(kc11Segs, { topic: lesson.topic, subjectName: lesson.subjectName, grade: lesson.grade, lessonNo: lesson.lessonNo });
   return {
     title: ($("kcTitle").value.trim()) || (lesson.topic ? ("Chuyện kể: " + lesson.topic) : ("Chuyện kể Bài " + lesson.lessonNo)),
     subject: lesson.subjectName, grade: lesson.grade,
-    segments: kc11Segs,
+    segments: kc22Segs,
     _mode: "kechuyen",
     _picked: { subjectCode: lesson.subjectCode, subjectName: lesson.subjectName, grade: lesson.grade, lessonNo: lesson.lessonNo, lessonCode: lesson.lessonCode, topic: lesson.topic, count: lesson.count, entries: lesson.entries },
     _kcNarrator: $("kcNarrator").value === "male" ? "male" : "female",
@@ -10065,51 +10127,163 @@ function kc16PickBg(sd, assetsMap){
   }
   return null;
 }
+/* [KC22] Dong chu thumbnail theo the loai: chip (mon/lop hoac loai
+   video) + chu lon (ten bai) + dong phu. Dung chung moi hinh thuc. */
+function kc22ThumbLines(sd){
+  const clean = s => String(s || "").replace(/^Chuyện kể:\s*/i, "").trim();
+  if (sd && sd._chuade) {
+    const mon = sd._chuade.mon || sd.subject || "";
+    return { chip: "🎯 CHỮA ĐỀ THI", big: sd._chuade.tenBai || "Chữa đề thi", sub: mon };
+  }
+  if (sd && sd._phieu) {
+    return { chip: "📋 PHIẾU HỌC TẬP", big: sd._phieu.tenBai || sd._phieu.tieuDePhieu || "Phiếu học tập", sub: "Học tập • Luyện tập" };
+  }
+  if (sd && sd._mode === "dungphim") {
+    return { chip: "🎬 DỰNG PHIM", big: sd.title || "Phim hoạt hình", sub: "Giọt Nước Tí" };
+  }
+  const p = (sd && sd._picked) || null;
+  const monLop = p ? ((p.subjectName || "") + (p.grade ? " " + p.grade : "")).trim().toUpperCase()
+                   : (((sd && sd.subject) || "") + ((sd && sd.grade) ? " " + sd.grade : "")).trim().toUpperCase();
+  if (sd && sd._mode === "kechuyen") {
+    return { chip: monLop || "🎭 KỂ CHUYỆN", big: clean((p && p.topic) || sd.title || "Truyện kể"), sub: "🎭 Chuyện kể bài học" };
+  }
+  if (p) return { chip: monLop, big: p.topic || clean(sd.title) || "Video bài giảng", sub: "📚 Video bài giảng" };
+  return { chip: monLop || "📚 VIDEO BÀI GIẢNG", big: clean(sd && sd.title) || "Video bài giảng", sub: "" };
+}
+/* [KC22] Chon hinh chinh thumbnail: bo qua the tua bai (source title)
+   va doan mo/muc luc — lay hinh SGK/AI that dau tien. */
+function kc22PickThumbImg(sd, assetsMap){
+  if (!assetsMap) return null;
+  const keys = Object.keys(assetsMap).sort((a, b) => Number(a) - Number(b));
+  for (const k of keys) {
+    const a = assetsMap[k];
+    const sg = sd && sd.segments && sd.segments[Number(k)];
+    if (sg && (sg.kcOpening || sg.kcToc)) continue;
+    if (a && a.status === "ok" && a.source !== "title") {
+      const im = a.img || (a.imgs && a.imgs[0]) || null;
+      if (im) return im;
+    }
+  }
+  return kc16PickBg(sd, assetsMap);
+}
+/* [KC22] Cat vien trang cua anh SGK truoc khi dat vao khung thumbnail
+   (anh kho thuong co khoang trang lon tren/duoi -> khung trong). */
+function kc22TrimWhite(img){
+  try {
+    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+    if (!iw || !ih) return img;
+    const cv = document.createElement("canvas"); cv.width = iw; cv.height = ih;
+    const c = cv.getContext("2d", { willReadFrequently: true });
+    c.drawImage(img, 0, 0);
+    const d = c.getImageData(0, 0, iw, ih).data;
+    let minX = iw, minY = ih, maxX = -1, maxY = -1;
+    const step = Math.max(1, Math.floor(Math.min(iw, ih) / 400));
+    for (let y = 0; y < ih; y += step) {
+      for (let x = 0; x < iw; x += step) {
+        const k = (y * iw + x) * 4;
+        if (d[k + 3] < 12) continue;
+        if (d[k] > 205 && d[k + 1] > 205 && d[k + 2] > 205) continue;   /* [KC22] nguong chat: bo qua watermark mo cua anh SGK */
+        if (x < minX) minX = x; if (x > maxX) maxX = x;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+      }
+    }
+    if (maxX < 0) return img;
+    const pad = Math.round(Math.min(iw, ih) * 0.02);
+    minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+    maxX = Math.min(iw - 1, maxX + pad); maxY = Math.min(ih - 1, maxY + pad);
+    const w2 = maxX - minX + 1, h2 = maxY - minY + 1;
+    if (w2 >= iw * 0.97 && h2 >= ih * 0.97) return img;
+    const out = document.createElement("canvas"); out.width = w2; out.height = h2;
+    out.getContext("2d").drawImage(cv, minX, minY, w2, h2, 0, 0, w2, h2);
+    return out;
+  } catch (e) { return img; }
+}
 async function kc16MakeThumbnail(sd, assetsMap){
+  /* [KC22] Mau thumbnail moi theo Canva Giot Nuoc Ti — ap MOI the loai:
+     nen gradient xanh la + hao quang, hinh chinh ro net trong khung
+     trang bo goc ben phai (contain, KHONG cover phong mo), chu to dam
+     ben trai khong chong len hinh, chip mon/lop, huy hieu duoi trai. */
   const cv = document.createElement("canvas");
   cv.width = KC16_TW; cv.height = KC16_TH;
   const ctx = cv.getContext("2d");
-  /* Nền dự phòng: gradient tông app (như slideBg). */
-  const g0 = ctx.createLinearGradient(0, 0, 0, KC16_TH);
-  g0.addColorStop(0, "#0d4a33"); g0.addColorStop(1, "#052418");
+  const g0 = ctx.createLinearGradient(0, 0, KC16_TW, KC16_TH);
+  g0.addColorStop(0, "#0e5c3a"); g0.addColorStop(0.55, "#0a4230"); g0.addColorStop(1, "#052418");
   ctx.fillStyle = g0; ctx.fillRect(0, 0, KC16_TW, KC16_TH);
-  const bgImg = kc16PickBg(sd, assetsMap);
+  /* hao quang + cham mo trang tri */
+  [[180, 120, 300, "rgba(125,255,154,0.16)"], [1120, 640, 340, "rgba(255,217,77,0.13)"], [640, 60, 220, "rgba(255,255,255,0.08)"]].forEach(([x, y, r, col]) => {
+    const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  });
+  ctx.fillStyle = "rgba(255,255,255,0.10)";
+  [[90, 620, 7], [150, 560, 5], [60, 300, 6], [600, 660, 5], [1180, 90, 6], [1240, 200, 5]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); });
+  /* khung hinh ben phai */
+  const fx = 648, fy = 128, fw = 576, fh = 464;   /* [KC22] khung ngang 4:3 — hinh SGK ngang day khung hon */
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+  ctx.fillStyle = "#f4faf4"; kc16RoundRect(ctx, fx, fy, fw, fh, 26); ctx.fill();
+  ctx.restore();
+  const bgImg0 = kc22PickThumbImg(sd, assetsMap);
+  const bgImg = bgImg0 ? kc22TrimWhite(bgImg0) : null;
+  ctx.save(); kc16RoundRect(ctx, fx + 12, fy + 12, fw - 24, fh - 24, 18); ctx.clip();
   if (bgImg) {
-    kc16Cover(ctx, bgImg, KC16_TW, KC16_TH);
+    const iw = bgImg.naturalWidth || bgImg.width, ih = bgImg.naturalHeight || bgImg.height;
+    if (iw && ih) {
+      /* [KC22] cover day khung nhu mau Canva; crop qua 35% thi contain */
+      const bw2 = fw - 24, bh2 = fh - 24;
+      const sCov = Math.max(bw2 / iw, bh2 / ih), sCon = Math.min(bw2 / iw, bh2 / ih);
+      const cropLoss = 1 - (sCon / sCov);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(fx + 12, fy + 12, bw2, bh2);
+      if (cropLoss > 0.6) {
+        /* [KC22] Anh qua dai/cao: nen = chinh anh phong cover lam mo (kieu Canva),
+           anh goc contain o giua — khong con khoang trang trong khung. */
+        try { ctx.filter = "blur(16px) brightness(0.92)"; } catch (e) {}
+        const bw3 = iw * sCov, bh3 = ih * sCov;
+        ctx.drawImage(bgImg, fx + 12 + (bw2 - bw3) / 2, fy + 12 + (bh2 - bh3) / 2, bw3, bh3);
+        try { ctx.filter = "none"; } catch (e) {}
+        const dw = iw * sCon, dh = ih * sCon;
+        ctx.drawImage(bgImg, fx + 12 + (bw2 - dw) / 2, fy + 12 + (bh2 - dh) / 2, dw, dh);
+      } else {
+        const dw = iw * sCov, dh = ih * sCov;
+        ctx.drawImage(bgImg, fx + 12 + (bw2 - dw) / 2, fy + 12 + (bh2 - dh) / 2, dw, dh);
+      }
+    }
   } else if (sd && sd.segments && sd.segments.length) {
-    /* Không có hình thật nào (Phiếu / Chữa đề / slide chữ):
-       vẽ lại khung đoạn mở đầu bằng chính drawSlide. */
     try {
-      const tmp = document.createElement("canvas");
-      tmp.width = W; tmp.height = H;
-      drawSlide(tmp.getContext("2d"), sd.segments[0], (assetsMap && assetsMap[0]) || { status: "skip", img: null, source: "none" }, 0);
-      ctx.drawImage(tmp, 0, 0, KC16_TW, KC16_TH);
-    } catch (e) { /* giữ nền gradient */ }
+      const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
+      const si = sd.segments.findIndex(s2 => !s2.kcOpening && !s2.kcToc);
+      const idx = si >= 0 ? si : 0;
+      drawSlide(tmp.getContext("2d"), sd.segments[idx], (assetsMap && assetsMap[idx]) || { status: "skip", img: null, source: "none" }, 0);
+      ctx.drawImage(tmp, fx + 12, fy + 12, fw - 24, fh - 24);
+    } catch (e) { /* giu khung trang */ }
   }
-  /* Lớp phủ gradient: đậm dần xuống đáy + tối nhẹ phía trái. */
-  const g = ctx.createLinearGradient(0, KC16_TH * 0.32, 0, KC16_TH);
-  g.addColorStop(0, "rgba(0,0,0,0)");
-  g.addColorStop(0.55, "rgba(0,0,0,0.45)");
-  g.addColorStop(1, "rgba(0,0,0,0.86)");
-  ctx.fillStyle = g; ctx.fillRect(0, 0, KC16_TW, KC16_TH);
-  const g2 = ctx.createLinearGradient(0, 0, KC16_TW * 0.72, 0);
-  g2.addColorStop(0, "rgba(0,0,0,0.35)"); g2.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = g2; ctx.fillRect(0, 0, KC16_TW, KC16_TH);
-  kc16Badge(ctx);
-  /* Khối chữ bám đáy trái. */
-  const lines = kc16Lines(sd);
-  const maxW = KC16_TW - 92;
-  const padX = 46, bottom = KC16_TH - 38;
-  const f2 = lines.l2 ? kc16Fit(ctx, lines.l2, maxW, 62, 40, "700") : null;
-  const f1 = kc16Fit(ctx, lines.l1, maxW, 96, 46, "800");
-  const h2 = f2 ? f2.lines.length * f2.px * 1.14 : 0;
-  const h1 = f1.lines.length * f1.px * 1.1;
-  let y = bottom - h2 - (f2 ? 12 : 0) - h1;
-  f1.lines.forEach(ln => { kc16StrokeText(ctx, ln, padX, y, f1.px, "800", "#ffd94d"); y += f1.px * 1.1; });
-  if (f2) {
-    y += 12;
-    f2.lines.forEach(ln => { kc16StrokeText(ctx, ln, padX, y, f2.px, "700", "#ffffff"); y += f2.px * 1.14; });
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 3; kc16RoundRect(ctx, fx, fy, fw, fh, 26); ctx.stroke();
+  /* khoi chu ben trai */
+  const lines = kc22ThumbLines(sd);
+  const padX = 56, maxW = 560;
+  let y = 92;
+  if (lines.chip) {
+    ctx.font = "800 34px " + FONT;
+    const tw = ctx.measureText(lines.chip).width;
+    const bw = Math.min(tw + 52, maxW), bh = 58;
+    const cg = ctx.createLinearGradient(padX, y, padX + bw, y + bh);
+    cg.addColorStop(0, "#ff9f2e"); cg.addColorStop(1, "#ff6b35");
+    ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.4)"; ctx.shadowBlur = 10; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = cg; kc16RoundRect(ctx, padX, y, bw, bh, bh / 2); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(lines.chip, padX + bw / 2, y + bh / 2 + 2);
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    y += bh + 30;
   }
+  const f1 = kc16Fit(ctx, lines.big || "Video bài giảng", maxW, 96, 44, "900");
+  f1.lines.slice(0, 3).forEach(ln => { kc16StrokeText(ctx, ln, padX, y, f1.px, "900", "#ffd94d"); y += f1.px * 1.12; });
+  if (lines.sub) {
+    y += 14;
+    const f2 = kc16Fit(ctx, lines.sub, maxW, 46, 32, "700");
+    f2.lines.slice(0, 2).forEach(ln => { kc16StrokeText(ctx, ln, padX, y, f2.px, "700", "#ffffff"); y += f2.px * 1.16; });
+  }
+  kc16Badge(ctx);   /* [KC22] huy hieu tren phai nhu mau Canva */
   return new Promise(res => { try { cv.toBlob(b => res(b), "image/png"); } catch (e) { res(null); } });
 }
 /* Sinh thumbnail + gắn vào khu vực kết quả. Chạy NGAY trong
