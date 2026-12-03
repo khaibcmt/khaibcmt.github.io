@@ -20,7 +20,9 @@
    "bytes": 559435,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/1___THÀNH PHẦN HÓA HỌC TẾ BÀO.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tổng quan các phân tử sinh học của tế bào",
+   "keywords": "carbohydrate lipid protein nucleic acid phân tử sinh học"
   },
   {
    "id": "poster-002",
@@ -38,7 +40,9 @@
    "bytes": 594276,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/2__TẾ BÀO NHÂN SƠ.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tổng quan cấu trúc tế bào nhân sơ",
+   "keywords": "tế bào nhân sơ vi khuẩn cấu trúc tế bào"
   },
   {
    "id": "poster-003",
@@ -59,7 +63,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/MÀNG SC.png"
-   ]
+   ],
+   "moTa": "poster tính khảm động của màng sinh chất",
+   "keywords": "màng sinh chất khảm động Singer Nicolson phospholipid"
   },
   {
    "id": "poster-004",
@@ -80,7 +86,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/PHOSPHOLIPID - CHOLESTEROL.png"
-   ]
+   ],
+   "moTa": "poster phospholipid và cholesterol nền tảng màng sinh chất",
+   "keywords": "phospholipid cholesterol màng sinh chất tính lỏng"
   },
   {
    "id": "poster-005",
@@ -101,7 +109,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/PROTEIN MÀNG - CARBOHYDRADE.png"
-   ]
+   ],
+   "moTa": "poster protein màng và carbohydrate tạo tính khảm",
+   "keywords": "protein màng carbohydrate glycoprotein glycolipid màng"
   },
   {
    "id": "poster-006",
@@ -122,7 +132,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/SỰ THÍCH NGHI CỦA MÀNG VỚI MT.png"
-   ]
+   ],
+   "moTa": "poster màng sinh chất thích nghi với môi trường",
+   "keywords": "thích nghi môi trường màng cá vùng cực nhiệt đới"
   },
   {
    "id": "poster-007",
@@ -143,7 +155,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/TÍNH THÂM CHỌN LỌC CỦA MÀNG.png"
-   ]
+   ],
+   "moTa": "poster tính thấm chọn lọc của màng sinh chất",
+   "keywords": "tính thấm chọn lọc màng vận chuyển chất tế bào"
   },
   {
    "id": "poster-008",
@@ -161,7 +175,9 @@
    "bytes": 855497,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/3__TẾ BÀO NHÂN THỰC_R.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tổng quan tế bào nhân thực và bào quan",
+   "keywords": "tế bào nhân thực bào quan cấu trúc tế bào"
   },
   {
    "id": "poster-009",
@@ -182,7 +198,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/BỔ SUNG HÌNH LIÊN QUAN TB & CÁC BÀO QUAN__16-10-2026/cấu trúc tế bào nhân thực_new.png"
-   ]
+   ],
+   "moTa": "poster cấu trúc chức năng tế bào động vật thực vật",
+   "keywords": "tế bào nhân thực động vật thực vật bào quan"
   },
   {
    "id": "poster-010",
@@ -200,7 +218,9 @@
    "bytes": 762113,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/4__TRAO ĐỔI CHẤT QUA MÀNG TẾ BÀO.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster trao đổi chất qua màng tế bào",
+   "keywords": "trao đổi chất màng tế bào vận chuyển thụ động chủ động"
   },
   {
    "id": "poster-011",
@@ -218,7 +238,9 @@
    "bytes": 360803,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BAI 12__TRUYỀN TIN TB/Bài 12 – Truyền Tin Tế Bào-2.png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tổng quan truyền tin tế bào bài 12",
+   "keywords": "truyền tin tế bào tín hiệu thụ thể đáp ứng"
   },
   {
    "id": "poster-012",
@@ -237,7 +259,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BAI 12__TRUYỀN TIN TB/Gemini_Generated_Image_blacqblacqblacqb.png",
    "loai": "bo_sung",
    "vaiGoiY": "tong_quan",
-   "aiGen": true
+   "aiGen": true,
+   "moTa": "poster truyền tin giữa và trong tế bào",
+   "keywords": "truyền tin tế bào tiếp nhận tín hiệu truyền tin đáp ứng"
   },
   {
    "id": "poster-013",
@@ -258,7 +282,9 @@
    "vaiGoiY": "tong_quan",
    "banSao": [
     "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BAI 12__TRUYỀN TIN TB/Infographic Bài 12_ Truyền tin tế bào.png"
-   ]
+   ],
+   "moTa": "poster truyền tin tế bào và ví dụ thực tiễn",
+   "keywords": "truyền tin tế bào tín hiệu hormone đáp ứng tế bào"
   },
   {
    "id": "poster-014",
@@ -276,7 +302,9 @@
    "bytes": 381916,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BAI 12__TRUYỀN TIN TB/Infographic truyền tin tế bào haugesund-1.png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster truyền tin tế bào các hình thức truyền tin",
+   "keywords": "truyền tin tế bào nội tiết cận tiết synapse"
   },
   {
    "id": "poster-015",
@@ -294,7 +322,9 @@
    "bytes": 324073,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BÀI 13__CHCV & NL/ 2026-1 (1).png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster khái quát chuyển hoá vật chất năng lượng ATP",
+   "keywords": "chuyển hoá vật chất năng lượng ATP đồng tiền năng lượng"
   },
   {
    "id": "poster-016",
@@ -312,7 +342,9 @@
    "bytes": 311021,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BÀI 13__CHCV & NL/ 2026-1 (2).png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster chuyển hoá vật chất năng lượng và enzyme",
+   "keywords": "chuyển hoá enzyme cơ chất năng lượng tế bào"
   },
   {
    "id": "poster-017",
@@ -330,7 +362,9 @@
    "bytes": 314615,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BÀI 13__CHCV & NL/ 2026-1 (3).png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster vai trò enzyme yếu tố ảnh hưởng hoạt tính",
+   "keywords": "enzyme hoạt tính nhiệt độ pH nồng độ cơ chất"
   },
   {
    "id": "poster-018",
@@ -348,7 +382,9 @@
    "bytes": 310463,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/11-12-2026 BỔ SUNG MỘT SỐ BÀI THAM KHẢO MỚI/BÀI 13__CHCV & NL/ 2026-1 (4).png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster điều hoà chuyển hoá vật chất năng lượng qua enzyme",
+   "keywords": "điều hoà chuyển hoá enzyme ức chế ngược ứng dụng"
   },
   {
    "id": "poster-019",
@@ -366,7 +402,9 @@
    "bytes": 649791,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/5__CHUYỂN HÓA VẬT CHẤT VÀ NL__R.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster khái quát chuyển hoá vật chất và năng lượng",
+   "keywords": "chuyển hoá vật chất năng lượng ATP enzyme tổng hợp"
   },
   {
    "id": "poster-020",
@@ -384,7 +422,9 @@
    "bytes": 703672,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/10/6__PHÂN GIẢI VÀ TỔNG HỢP Ở TẾ BÀO.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster phân giải và tổng hợp các chất trong tế bào",
+   "keywords": "phân giải tổng hợp hô hấp quang hợp tế bào"
   },
   {
    "id": "poster-021",
@@ -405,7 +445,9 @@
    "vaiGoiY": "tong_quan",
    "baiLienQuan": [
     17
-   ]
+   ],
+   "moTa": "poster chu kì tế bào nguyên phân và giảm phân",
+   "keywords": "chu kì tế bào nguyên phân giảm phân nhiễm sắc thể"
   },
   {
    "id": "poster-022",
@@ -426,7 +468,9 @@
    "vaiGoiY": "tong_quan",
    "baiLienQuan": [
     22
-   ]
+   ],
+   "moTa": "poster trao đổi chất sinh trưởng sinh sản vi sinh vật",
+   "keywords": "vi sinh vật trao đổi chất sinh trưởng sinh sản"
   },
   {
    "id": "poster-023",
@@ -447,7 +491,9 @@
    "vaiGoiY": "tong_quan",
    "baiLienQuan": [
     25
-   ]
+   ],
+   "moTa": "poster virus cấu tạo nhân lên bệnh và ứng dụng",
+   "keywords": "virus cấu tạo nhân lên gây bệnh ứng dụng"
   },
   {
    "id": "poster-024",
@@ -465,7 +511,9 @@
    "bytes": 458683,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/1__TĐ NƯỚC VÀ KHOÁNG Ở TV.png",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster trao đổi nước và khoáng ở thực vật",
+   "keywords": "trao đổi nước khoáng thực vật rễ thoát hơi nước"
   },
   {
    "id": "poster-025",
@@ -483,7 +531,9 @@
    "bytes": 837215,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/3__QUANG HỢP THỰC VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tổng quan quang hợp ở thực vật",
+   "keywords": "quang hợp thực vật lục lạp pha sáng pha tối"
   },
   {
    "id": "poster-026",
@@ -501,7 +551,9 @@
    "bytes": 649615,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/2__HÔ HẤP  THỰC VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster hô hấp ở thực vật và ứng dụng",
+   "keywords": "hô hấp thực vật ti thể ATP bảo quản nông sản"
   },
   {
    "id": "poster-027",
@@ -519,7 +571,9 @@
    "bytes": 210144,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/4__DINH DƯỠNG - TIÊU HÓA.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster dinh dưỡng và tiêu hoá ở động vật",
+   "keywords": "dinh dưỡng tiêu hoá động vật ống tiêu hoá"
   },
   {
    "id": "poster-028",
@@ -537,7 +591,9 @@
    "bytes": 438708,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/BỔ SUNG BẢN MỘT SỐ NỘI DUNG __11_12_2026/Hệ tiêu hóa ở động vật có ống tiêu hóa.png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster các cơ quan tiêu hoá ở động vật",
+   "keywords": "cơ quan tiêu hoá động vật dạ dày ruột enzyme"
   },
   {
    "id": "poster-029",
@@ -555,7 +611,9 @@
    "bytes": 397628,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/BỔ SUNG BẢN MỘT SỐ NỘI DUNG __11_12_2026/HTH 4 LỚP - ĐEN TRẮNG.png",
    "loai": "bo_sung",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tiến hoá hệ tuần hoàn động vật có xương sống",
+   "keywords": "tiến hoá tuần hoàn tim cá lưỡng cư bò sát chim thú"
   },
   {
    "id": "poster-030",
@@ -573,7 +631,9 @@
    "bytes": 794954,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/5__TUẦN HOÀN.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tuần hoàn ở động vật tổng quan",
+   "keywords": "tuần hoàn động vật tim mạch máu huyết áp"
   },
   {
    "id": "poster-031",
@@ -592,7 +652,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/BỔ SUNG BẢN MỘT SỐ NỘI DUNG __11_12_2026/Ảnh ChatGPT 22_42_51 28 thg 10, 2026-1.png",
    "loai": "bo_sung",
    "vaiGoiY": "tong_quan",
-   "aiGen": true
+   "aiGen": true,
+   "moTa": "poster hệ tuần hoàn động vật khái quát dịch tuần hoàn",
+   "keywords": "hệ tuần hoàn dịch tuần hoàn máu bạch huyết tim"
   },
   {
    "id": "poster-032",
@@ -611,7 +673,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/BỔ SUNG BẢN MỘT SỐ NỘI DUNG __11_12_2026/Ảnh ChatGPT 22_42_53 28 thg 10, 2026-2.png",
    "loai": "bo_sung",
    "vaiGoiY": "tong_quan",
-   "aiGen": true
+   "aiGen": true,
+   "moTa": "poster cấu tạo và hoạt động của tim",
+   "keywords": "tim cấu tạo hoạt động chu kì tim tâm nhĩ tâm thất"
   },
   {
    "id": "poster-033",
@@ -630,7 +694,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/BỔ SUNG BẢN MỘT SỐ NỘI DUNG __11_12_2026/Ảnh ChatGPT 22_42_55 28 thg 10, 2026-3.png",
    "loai": "bo_sung",
    "vaiGoiY": "tong_quan",
-   "aiGen": true
+   "aiGen": true,
+   "moTa": "poster hệ mạch và điều hoà hoạt động tim mạch",
+   "keywords": "hệ mạch động mạch tĩnh mạch mao mạch huyết áp"
   },
   {
    "id": "poster-034",
@@ -648,7 +714,9 @@
    "bytes": 550163,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/6__MIỄN DỊCH.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster miễn dịch ở người và động vật",
+   "keywords": "miễn dịch kháng thể kháng nguyên tế bào miễn dịch"
   },
   {
    "id": "poster-035",
@@ -666,7 +734,9 @@
    "bytes": 733080,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/7__ BÀI TIẾT & CBNM.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster bài tiết và cân bằng nội môi",
+   "keywords": "bài tiết cân bằng nội môi thận nước tiểu"
   },
   {
    "id": "poster-036",
@@ -684,7 +754,9 @@
    "bytes": 792899,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/8__CẢM ỨNG - CẢM ỨNG THỰC VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster cảm ứng ở thực vật các hình thức",
+   "keywords": "cảm ứng thực vật hướng động ứng động hormone"
   },
   {
    "id": "poster-037",
@@ -702,7 +774,9 @@
    "bytes": 892371,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/9__CẢM ỨNG ĐỘNG VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster cảm ứng ở động vật hệ thần kinh",
+   "keywords": "cảm ứng động vật thần kinh phản xạ thụ quan"
   },
   {
    "id": "poster-038",
@@ -720,7 +794,9 @@
    "bytes": 405383,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/10__Tập tính động vật _ D2.png",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster tập tính ở động vật các dạng tập tính",
+   "keywords": "tập tính động vật bẩm sinh học được xã hội"
   },
   {
    "id": "poster-039",
@@ -738,7 +814,9 @@
    "bytes": 330362,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/11__Sinh trưởng và phát triển của sinh vật.png",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster khái quát sinh trưởng phát triển ở sinh vật",
+   "keywords": "sinh trưởng phát triển sinh vật vòng đời biến thái"
   },
   {
    "id": "poster-040",
@@ -756,7 +834,9 @@
    "bytes": 416486,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/12__ST & PT THỰC VẬT.png",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster sinh trưởng và phát triển ở thực vật",
+   "keywords": "sinh trưởng phát triển thực vật hormone ra hoa"
   },
   {
    "id": "poster-041",
@@ -774,7 +854,9 @@
    "bytes": 701701,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/13__ST & PT ĐỘNG VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster sinh trưởng và phát triển ở động vật",
+   "keywords": "sinh trưởng phát triển động vật hormone biến thái"
   },
   {
    "id": "poster-042",
@@ -792,7 +874,9 @@
    "bytes": 355599,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/14__SINH SẢN THỰC VẬT.png",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster khái quát sinh sản ở sinh vật và thực vật",
+   "keywords": "sinh sản sinh vật thực vật vô tính hữu tính hoa"
   },
   {
    "id": "poster-043",
@@ -810,7 +894,9 @@
    "bytes": 701272,
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/11/15__SINH SẢN ĐỘNG VẬT.jpg",
    "loai": "poster",
-   "vaiGoiY": "tong_quan"
+   "vaiGoiY": "tong_quan",
+   "moTa": "poster sinh sản ở động vật các hình thức",
+   "keywords": "sinh sản động vật vô tính hữu tính thụ tinh"
   },
   {
    "id": "poster-044",
@@ -829,7 +915,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/2__TÁI BẢN DNA.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster tái bản DNA nhân đôi DNA",
+   "keywords": "tái bản DNA nhân đôi DNA polymerase mạch dẫn"
   },
   {
    "id": "poster-045",
@@ -851,7 +939,9 @@
    "baiLienQuan": [
     1
    ],
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster sơ đồ hoá kiến thức di truyền phân tử",
+   "keywords": "di truyền phân tử DNA RNA protein gene"
   },
   {
    "id": "poster-046",
@@ -870,7 +960,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/3__DỊCH MÃ - MỐI QUAN HỆ (DNA - RNA - PRO).jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster dịch mã và mối quan hệ DNA RNA protein",
+   "keywords": "dịch mã giải mã DNA RNA protein ribosome"
   },
   {
    "id": "poster-047",
@@ -889,7 +981,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/4__ĐIỀU HÒA HOẠT ĐỘNG GENE.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster điều hoà biểu hiện gene hoạt động gene",
+   "keywords": "điều hoà biểu hiện gene operon lac phiên mã"
   },
   {
    "id": "poster-048",
@@ -908,7 +1002,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/5__CN GENE.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster công nghệ gene công nghệ DNA tái tổ hợp",
+   "keywords": "công nghệ gene DNA tái tổ hợp plasmid vector"
   },
   {
    "id": "poster-049",
@@ -927,7 +1023,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/6__NST - cấu trúc và chức năng.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster cấu trúc và chức năng nhiễm sắc thể",
+   "keywords": "nhiễm sắc thể cấu trúc chức năng chromatid centromere"
   },
   {
    "id": "poster-050",
@@ -946,7 +1044,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/3__QLDT/1__CÁC KHÁI NIỆM - QLDT MENDEL.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "QLDT"
+   "chuDe": "QLDT",
+   "moTa": "poster di truyền học Mendel các quy luật",
+   "keywords": "Mendel phân li độc lập di truyền lai một tính"
   },
   {
    "id": "poster-051",
@@ -968,7 +1068,9 @@
    "baiLienQuan": [
     10
    ],
-   "chuDe": "QLDT"
+   "chuDe": "QLDT",
+   "moTa": "poster tương tác allele thuộc các gene khác nhau",
+   "keywords": "tương tác gene allele bổ trợ át chế di truyền"
   },
   {
    "id": "poster-052",
@@ -987,7 +1089,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/3__QLDT/3__LKG & HVG & CÁC QLDT KHÁC.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "QLDT"
+   "chuDe": "QLDT",
+   "moTa": "poster liên kết gene hoán vị gene bản đồ di truyền",
+   "keywords": "liên kết gene hoán vị gene bản đồ di truyền Morgan"
   },
   {
    "id": "poster-053",
@@ -1006,7 +1110,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/7__ĐB CẤU TRÚC NST__R.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster đột biến nhiễm sắc thể các dạng cấu trúc",
+   "keywords": "đột biến nhiễm sắc thể mất đoạn lặp đoạn đảo đoạn"
   },
   {
    "id": "poster-054",
@@ -1025,7 +1131,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/1__DT PHÂN TỬ VÀ ĐB/8__ĐỘT BIẾN SL NST.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT PHÂN TỬ VÀ ĐB"
+   "chuDe": "DT PHÂN TỬ VÀ ĐB",
+   "moTa": "poster đột biến số lượng nhiễm sắc thể",
+   "keywords": "đột biến số lượng nhiễm sắc thể đa bội dị bội"
   },
   {
    "id": "poster-055",
@@ -1044,7 +1152,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/2__DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT/2__DT NGƯỜI & Y HỌC.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT"
+   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT",
+   "moTa": "poster di truyền học người và di truyền y học",
+   "keywords": "di truyền người di truyền y học bệnh di truyền phả hệ"
   },
   {
    "id": "poster-056",
@@ -1063,7 +1173,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/2__DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT/3__TƯƠNG TÁC GIỮA MT & KG.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT"
+   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT",
+   "moTa": "poster tương tác kiểu gene môi trường thành tựu chọn giống",
+   "keywords": "kiểu gene môi trường thường biến chọn giống thành tựu"
   },
   {
    "id": "poster-057",
@@ -1082,7 +1194,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/2__DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT/1__DT QUẦN THỂ.jpg",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT"
+   "chuDe": "DT QT- DT NGƯỜI & TƯƠNG TÁC GIỮA KG & MT",
+   "moTa": "poster di truyền học quần thể cân bằng Hardy Weinberg",
+   "keywords": "di truyền quần thể Hardy Weinberg tần số allele"
   },
   {
    "id": "poster-058",
@@ -1101,7 +1215,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/4__TIẾN HÓA/1__BC TIẾN HÓA.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "TIẾN HÓA"
+   "chuDe": "TIẾN HÓA",
+   "moTa": "poster các bằng chứng tiến hoá",
+   "keywords": "bằng chứng tiến hoá hoá thạch giải phẫu sinh học phân tử"
   },
   {
    "id": "poster-059",
@@ -1120,7 +1236,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/4__TIẾN HÓA/2__QUAN NIỆM DACUYN.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "TIẾN HÓA"
+   "chuDe": "TIẾN HÓA",
+   "moTa": "poster quan niệm Darwin chọn lọc tự nhiên hình thành loài",
+   "keywords": "Darwin chọn lọc tự nhiên hình thành loài tiến hoá"
   },
   {
    "id": "poster-060",
@@ -1139,7 +1257,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/4__TIẾN HÓA/3__TIẾN HÓA HIỆN ĐẠI.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "TIẾN HÓA"
+   "chuDe": "TIẾN HÓA",
+   "moTa": "poster thuyết tiến hoá tổng hợp hiện đại",
+   "keywords": "tiến hoá tổng hợp hiện đại đột biến chọn lọc tự nhiên"
   },
   {
    "id": "poster-061",
@@ -1158,7 +1278,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/1__MT & NTST.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster môi trường và các nhân tố sinh thái",
+   "keywords": "môi trường nhân tố sinh thái giới hạn sinh thái"
   },
   {
    "id": "poster-062",
@@ -1177,7 +1299,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/2__QUẦN THỂ.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster quần thể sinh vật đặc trưng quần thể",
+   "keywords": "quần thể sinh vật mật độ kích thước tăng trưởng"
   },
   {
    "id": "poster-063",
@@ -1196,7 +1320,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/3__QUẦN XÃ.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster quần xã sinh vật cấu trúc quần xã",
+   "keywords": "quần xã sinh vật đa dạng loài quan hệ loài"
   },
   {
    "id": "poster-064",
@@ -1215,7 +1341,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/3__QUẦN XÃ - 2.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster quần xã sinh vật các mối quan hệ",
+   "keywords": "quần xã sinh vật cạnh tranh kí sinh cộng sinh"
   },
   {
    "id": "poster-065",
@@ -1234,7 +1362,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/4__HỆ SINH THÁI.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster hệ sinh thái thành phần hệ sinh thái",
+   "keywords": "hệ sinh thái sinh vật sản xuất tiêu thụ phân giải"
   },
   {
    "id": "poster-066",
@@ -1253,7 +1383,9 @@
    "srcName": "TINH GỌN KIẾN THỨC SINH HỌC 10-11-12/12/5__SINH THÁI HỌC/5__CHUYỂN HÓA NĂNG LƯỢNG TRONG HỆ SINH THÁ.png",
    "loai": "poster",
    "vaiGoiY": "tong_quan",
-   "chuDe": "SINH THÁI HỌC"
+   "chuDe": "SINH THÁI HỌC",
+   "moTa": "poster trao đổi vật chất chuyển hoá năng lượng hệ sinh thái",
+   "keywords": "trao đổi vật chất năng lượng hệ sinh thái chuỗi thức ăn"
   },
   {
    "id": "poster-067",
