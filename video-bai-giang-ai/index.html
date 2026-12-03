@@ -4269,7 +4269,7 @@ function drawText(ctx, sg, t){
   const prog = (typeof t === "number") ? Math.max(0, Math.min(1, t)) : 1;
   let y = topY + 30;
   bullets.forEach((b, bi) => {
-    const appear = bullets.length ? kc20Ease(Math.min(1, Math.max(0, prog * (bullets.length + 0.6) - bi * 0.85))) : 1;
+    const appear = bullets.length ? kc20Ease(Math.min(1, Math.max(0, prog * (bullets.length + 1.4) - bi * 0.8))) : 1;
     ctx.font = "600 45px " + FONT;
     const blines = wrapLines(ctx, b, 1460).slice(0, 3);
     const bh = Math.max(1, blines.length) * 58 + 34;
