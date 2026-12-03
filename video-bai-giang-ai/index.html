@@ -3932,9 +3932,19 @@ function rr(ctx, x, y, w, h, r){
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
+let kc20BgCache = null;
 function slideBg(ctx, t){
   /* [KC20] Nen lung linh: gradient cheo teal -> ngoc luc -> sau,
-     2 hao quang vang/xanh, cham mo trang tri + dai sang cheo. */
+     2 hao quang vang/xanh, cham mo trang tri + dai sang cheo.
+     Ve 1 lan ra canvas dem roi dan lai moi khung -> nhanh, khong lam cham nhip ghi hinh. */
+  if (kc20BgCache) { ctx.drawImage(kc20BgCache, 0, 0); return; }
+  const off = document.createElement("canvas"); off.width = W; off.height = H;
+  const octx = off.getContext("2d");
+  kc20PaintBg(octx);
+  kc20BgCache = off;
+  ctx.drawImage(off, 0, 0);
+}
+function kc20PaintBg(ctx){
   const g = ctx.createLinearGradient(0, 0, W, H);
   g.addColorStop(0, "#0a5c46"); g.addColorStop(0.45, "#0d4a33"); g.addColorStop(1, "#04190f");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -4132,7 +4142,7 @@ function drawImageSlide1(ctx, sg, asset, t){
   if (has && (asset.source === "sgk" || asset.source === "online")) {
     slideBg(ctx);
     if (asset.poster) drawPosterPan(ctx, asset.img, t);   /* [KC14] poster nguyên tấm -> lia khung chậm */
-    else drawContain(ctx, asset.img, 90, 60, W - 180, H - 300, 1 + 0.045 * kc20Ease(t || 0));   /* [KC20] zoom mem 4,5% */
+    else drawContain(ctx, asset.img, 90, 60, W - 180, H - 300, 1 + 0.03 * kc20Ease(t || 0));   /* [KC20] zoom mem 3% — tranh cat mep chu hinh SGK */
     /* [KC20] Chip so hieu hinh SGK (chi khi co so hieu that) */
     if (sg.onlineFigure) kc20Chip(ctx, "📚 Hình " + sg.onlineFigure + " — SGK", 110, 84, { fs: 28 });
   } else if (has) {
