@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Video Bài Giảng AI — Nêu tên bài, nhận video dạy học</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#07271d; --bg2:#0b3d2e; --panel:#0e4634; --panel2:#0a3527;
@@ -11,7 +14,10 @@
     --green:#37d67a; --red:#ff6b6b; --blue:#57b6ff;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Arial,Helvetica,sans-serif;background:linear-gradient(180deg,var(--bg),#04160f);color:var(--txt)}
+  body{margin:0;font-family:"Be Vietnam Pro","Segoe UI",Arial,Helvetica,sans-serif;background:linear-gradient(180deg,var(--bg),#04160f);color:var(--txt)}
+  .card{box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  header.top h1{background:linear-gradient(92deg,#ffe9a8,#ffd94d 45%,#7dff9a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header.top h1 .ai{color:#7dff9a;-webkit-text-fill-color:#7dff9a}
   .wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
   header.top{text-align:center;padding:14px 0 6px}
   header.top h1{margin:0;font-size:34px;letter-spacing:.5px}
@@ -259,7 +265,7 @@
   <header class="top">
     <h1>🎬 Video Bài Giảng <span class="ai">AI</span></h1>
     <p>Chỉ cần nêu <b>tên bài</b> hoặc dán <b>câu chuyện</b> — app tự viết kịch bản, tạo hình, vẽ sơ đồ, dựng bảng số liệu, thu giọng đọc và ghép thành video.</p>
-    <p class="small" id="buildTag">🏷️ Bản KC19 • 27/11/2026 — sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
+    <p class="small" id="buildTag">🏷️ Bản KC20 • 03/12/2026 — video đẹp lung linh: nền gradient nhiều lớp + font Be Vietnam Pro + chữ gradient/bóng, chuyển cảnh mờ mượt 0,45s mọi đoạn, thẻ tựa bài mới + đoạn MỤC LỤC tự chèn sau tựa bài, thẻ trắc nghiệm nhiều màu (kèm đoạn quiz kiểm tra nhanh trong bài giảng), sơ đồ/bảng nhiều màu, thanh tiến trình + [KC19] sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
     <div id="voiceBadge" class="hidden"></div>
     <div id="kc13AdminBar" class="hidden" style="margin-top:10px">
       <button class="btn-ghost shrink" id="kc13LockNowBtn" type="button">🔒 Khoá lại ngay</button>
@@ -1930,7 +1936,8 @@ function masterPrompt(){
     '    { "type": "sgk",     "heading": "Tiêu đề đoạn", "narration": "...", "vai": "noi_dung", "imageHint": "Hình 12.3 SGK — mô tả hình SGK cần tìm", "imagePrompt": "English fallback prompt if no textbook image, no text" },',
     '    { "type": "diagram", "heading": "Tiêu đề đoạn", "narration": "...", "vai": "nhan_manh", "diagram": { "steps": [ {"label":"Bước 1","sub":"giải thích ngắn"}, {"label":"Bước 2","sub":"..."} ] } },',
     '    { "type": "table",   "heading": "Tiêu đề đoạn", "narration": "...", "vai": "noi_dung", "table": { "caption": "Tên bảng", "headers": ["Cột 1","Cột 2"], "rows": [["...","..."]] } },',
-    '    { "type": "text",    "heading": "Tiêu đề đoạn", "narration": "...", "vai": "tong_ket", "bullets": ["Ý chính 1","Ý chính 2"] }',
+    '    { "type": "text",    "heading": "Tiêu đề đoạn", "narration": "...", "vai": "tong_ket", "bullets": ["Ý chính 1","Ý chính 2"] },',
+    '    { "type": "quiz",    "heading": "Kiểm tra nhanh", "narration": "...", "vai": "nhan_manh", "quiz": { "question": "Câu hỏi trắc nghiệm?", "options": ["Phương án A","Phương án B","Phương án C","Phương án D"], "answer": "B", "explain": "Giải thích ngắn vì sao đúng" } }',
     "  ]",
     "}",
     "QUY TẮC BẮT BUỘC:",
@@ -1938,6 +1945,7 @@ function masterPrompt(){
     "- Mỗi segment PHẢI có trường vai (vai cảnh trong khuôn \"Đặt đúng chỗ\"): một trong tong_quan, goi_mo, noi_dung, lien_he, nhan_manh, tong_ket, ket — gán theo khối KHUÔN VAI CẢNH ở cuối yêu cầu này.",
     "- Có ÍT NHẤT 1 segment diagram (sơ đồ dòng chảy 3–6 bước) và ÍT NHẤT 1 segment table (bảng số liệu).",
     "- ƯU TIÊN segment type sgk cho nội dung mà sách giáo khoa thường có sẵn hình hoặc sơ đồ minh hoạ (cấu tạo, quá trình, thí nghiệm...). Segment sgk PHẢI có trường imageHint mô tả chính xác hình SGK cần tìm, ví dụ: Hình 12.3 SGK — sơ đồ quang hợp. Nếu bài có hình SGK quen thuộc, hãy dùng ít nhất 1–2 segment sgk.",
+    "- [KC20] CHUẨN SGK: heading của các segment nội dung bám đúng các mục/ý chính của bài trong SGK (đúng mạch bài, đúng thứ tự trình bày của sách); narration khi nhắc tới hình phải nhắc đúng số hiệu hình trong imageHint. Cuối bài thêm 1–2 segment type quiz kiểm tra nhanh lấy đúng kiến thức vừa giảng (4 phương án, 1 đáp án đúng chắc chắn theo SGK, explain ngắn 1–2 câu) — TUYỆT ĐỐI không bịa đáp án; không chắc chắn thì bỏ quiz.",
     '- narration: lời đọc tiếng Việt tự nhiên cho học sinh nghe. Hãy viết ĐẦY ĐỦ ý chính của bài theo mạch nội dung tự nhiên — không giới hạn độ dài, mỗi câu văn phải trọn vẹn hoàn chỉnh, không viết dở dang. Mọi con số, phân số, công thức trong narration PHẢI viết thành dạng đọc được bằng chữ (ví dụ: "sáu phân tử", "một phần hai", "hai mươi phần trăm"), KHÔNG dùng ký hiệu như CO2, %, 1/2.',
     "- LUẬT PHÂN GIỌNG (bắt buộc): video có 2 giọng MC luân phiên — Nữ và Nam. Đoạn narration nào là lời THẦY trực tiếp nói với học sinh (có chữ \"thầy\" xưng hô, ví dụ \"Thầy nhắc các em...\", \"cùng thầy quan sát...\") sẽ do giọng NAM đọc — hãy viết những đoạn đó tự nhiên như lời thầy. Mọi đoạn còn lại (giảng giải trung tính, dẫn chuyện) HẠN CHẾ dùng chữ \"thầy\" (thay bằng \"chúng ta\", \"các em hãy...\") để giọng nữ không bị đổi vai giữa chừng; hệ thống sẽ tự ép mọi đoạn có chữ \"thầy\" sang giọng nam.",
     "- imagePrompt: tiếng Anh, mô tả ảnh minh hoạ giáo dục rõ ràng, thân thiện học sinh, ghi rõ no text, no watermark. Chỉ có ở segment type image.",
@@ -1949,7 +1957,7 @@ function masterPrompt(){
 function validateScript(s){
   if (!s || typeof s !== "object") throw new Error("Kịch bản không phải JSON hợp lệ.");
   if (!Array.isArray(s.segments) || s.segments.length < 3) throw new Error("Kịch bản có quá ít đoạn (cần ít nhất 3 đoạn).");
-  const types = ["image", "sgk", "diagram", "table", "text"];
+  const types = ["image", "sgk", "diagram", "table", "text", "quiz"];   /* [KC20] them quiz */
   s.segments.forEach((sg, i) => {
     if (!types.includes(sg.type)) throw new Error("Đoạn " + (i + 1) + " có type lạ: " + sg.type);
     if (!sg.heading) sg.heading = "Đoạn " + (i + 1);
@@ -1959,6 +1967,15 @@ function validateScript(s){
     if (sg.type === "table" && (!sg.table || !Array.isArray(sg.table.headers) || !Array.isArray(sg.table.rows)))
       throw new Error("Đoạn " + (i + 1) + " là bảng nhưng thiếu headers/rows.");
     if (sg.type === "text" && !Array.isArray(sg.bullets)) sg.bullets = [];
+    if (sg.type === "quiz") {   /* [KC20] chuan hoa the trac nghiem */
+      const q = (sg.quiz && typeof sg.quiz === "object") ? sg.quiz : {};
+      q.question = String(q.question || sg.heading || "");
+      q.options = Array.isArray(q.options) ? q.options.map(x => String(x || "")).filter(Boolean).slice(0, 4) : [];
+      while (q.options.length < 4) q.options.push("");
+      q.answer = "ABCD".indexOf(String(q.answer || "A").toUpperCase()) >= 0 ? String(q.answer).toUpperCase() : "A";
+      q.explain = String(q.explain || "");
+      sg.quiz = q;
+    }
     if (sg.type === "image" && !sg.imagePrompt) sg.imagePrompt = sg.heading;
     if (sg.type === "sgk" && !sg.imageHint) sg.imageHint = sg.heading;
     /* [KC11] Chuẩn hoá VAI CẢNH: AI khai đúng thì giữ nguyên; thiếu
@@ -2036,7 +2053,7 @@ async function generateScript(){
 }
 
 /* ---------- Màn hình duyệt kịch bản ---------- */
-const TYPE_LABEL = { image: "🖼 Hình ảnh", sgk: "📚 Hình SGK", diagram: "🔀 Sơ đồ", table: "📊 Bảng số liệu", text: "📄 Nội dung chữ", phieu: "📋 Phiếu học tập", chuade: "🎯 Chữa đề", kechuyen: "🎭 Kể chuyện", dungphim: "🎬 Dựng phim" };
+const TYPE_LABEL = { image: "🖼 Hình ảnh", sgk: "📚 Hình SGK", diagram: "🔀 Sơ đồ", table: "📊 Bảng số liệu", text: "📄 Nội dung chữ", quiz: "❓ Trắc nghiệm", phieu: "📋 Phiếu học tập", chuade: "🎯 Chữa đề", kechuyen: "🎭 Kể chuyện", dungphim: "🎬 Dựng phim" };
 /* [KC11] Dòng VAI CẢNH ở màn duyệt Bài giảng (mục D3 của khuôn
    "Đặt đúng chỗ" — vẫn đúng 1 điểm dừng duyệt như cũ): nhãn vai
    (thầy đổi được bằng select), nhãn nguồn hình THỰC DÙNG, lý do
@@ -2888,11 +2905,33 @@ function kc15OpeningSegment(ctx){
     }
   };
 }
+function kc20TocSegment(segments){
+  /* [KC20] Doan MUC LUC tat dinh sau tua bai: lay heading cac doan
+     noi dung (bo doan mo/ket), toi da 8 muc, khong trung. Loi doc
+     co chu "thay" -> luat phan giong tu ep giong NAM. */
+  const seen = {}, items = [];
+  (segments || []).forEach(sg => {
+    const h = String((sg && sg.heading) || "").trim();
+    if (!h || h === KC15_OPENING_HEADING) return;
+    if (sg.kcToc || sg.kcOpening) return;
+    const key = h.toLowerCase();
+    if (seen[key]) return; seen[key] = 1;
+    if (items.length < 8) items.push(h);
+  });
+  if (items.length < 3) return null;
+  return {
+    type: "text", kcToc: true, vai: "tong_quan",
+    heading: "📋 Nội dung bài học",
+    bullets: items,
+    narration: "Thầy trò mình sẽ đi qua " + items.length + " phần chính của bài: " + items.join("; ") + ". Các em theo dõi từng phần nhé!"
+  };
+}
 function kc15PrependOpening(segments, ctx){
   if (!Array.isArray(segments) || !segments.length) return segments;
   const first = segments[0];
   if (first && (first.kcOpening || first.heading === KC15_OPENING_HEADING)) return segments;
-  return [kc15OpeningSegment(ctx)].concat(segments);
+  const toc = kc20TocSegment(segments);
+  return toc ? [kc15OpeningSegment(ctx), toc].concat(segments) : [kc15OpeningSegment(ctx)].concat(segments);
 }
 /*__END_PURE_KC15__*/
 /*__PURE_KC11__*/
@@ -3856,7 +3895,34 @@ function renderAssetRows(){
    Chữ và số trong sơ đồ / bảng lấy ĐÚNG từ JSON — không qua AI ảnh.
    ========================================================= */
 const W = 1920, H = 1080;
-const FONT = '"Segoe UI", Arial, sans-serif';
+const FONT = '"Be Vietnam Pro", "Segoe UI", Arial, sans-serif';
+/* [KC20] Bo tro hinh anh: bang mau sac, easing, chu gradient, chip,
+   thanh tien trinh. Chi dung cho tang ve — khong dung logic dung/tieng. */
+const KC20_PALETTE = ["#ff5d8f", "#ff9f1c", "#2ec4b6", "#4cc9f0", "#9b5de5", "#00c853"];
+function kc20Ease(x){ x = Math.max(0, Math.min(1, Number(x) || 0)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function kc20Grad(ctx, x0, y0, x1, y1, stops){ const g = ctx.createLinearGradient(x0, y0, x1, y1); stops.forEach(s => g.addColorStop(s[0], s[1])); return g; }
+function kc20TextGrad(ctx, x, y, w, stops){ return kc20Grad(ctx, x, y, x + w, y, stops); }
+function kc20Shadow(ctx, blur, color, dx, dy){ ctx.shadowColor = color || "rgba(0,0,0,0.45)"; ctx.shadowBlur = blur; ctx.shadowOffsetX = dx || 0; ctx.shadowOffsetY = dy || 0; }
+function kc20NoShadow(ctx){ ctx.shadowColor = "transparent"; ctx.shadowBlur = 0; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; }
+function kc20Chip(ctx, text, x, y, opts){
+  opts = opts || {}; const fs = opts.fs || 30;
+  ctx.save(); ctx.font = "700 " + fs + "px " + FONT;
+  const tw = ctx.measureText(text).width + 44, th = fs + 26;
+  kc20Shadow(ctx, 12, "rgba(0,0,0,0.35)", 0, 4);
+  ctx.fillStyle = opts.bg || "rgba(6,40,28,0.72)"; rr(ctx, x, y, tw, th, th / 2); ctx.fill();
+  kc20NoShadow(ctx); ctx.strokeStyle = opts.line || "rgba(255,217,77,0.55)"; ctx.lineWidth = 2; rr(ctx, x, y, tw, th, th / 2); ctx.stroke();
+  ctx.fillStyle = opts.fg || "#ffe9a8"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(text, x + tw / 2, y + th / 2 + 1); ctx.restore(); return tw;
+}
+function kc20ProgressBar(ctx, frac){
+  const f = Math.max(0, Math.min(1, Number(frac) || 0));
+  ctx.save(); ctx.fillStyle = "rgba(255,255,255,0.14)"; ctx.fillRect(0, H - 10, W, 10);
+  ctx.fillStyle = kc20Grad(ctx, 0, 0, W, 0, [[0, "#37d67a"], [0.55, "#ffd94d"], [1, "#ff5d8f"]]);
+  ctx.fillRect(0, H - 10, W * f, 10); ctx.restore();
+}
+async function kc20EnsureFonts(){
+  try { if (document.fonts && document.fonts.load) { await Promise.race([Promise.all([document.fonts.load('700 60px "Be Vietnam Pro"'), document.fonts.load('400 40px "Be Vietnam Pro"'), document.fonts.load('900 100px "Be Vietnam Pro"')]), new Promise(r => setTimeout(r, 2500))]); } } catch (e) {}
+}
 function rr(ctx, x, y, w, h, r){
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -3866,10 +3932,23 @@ function rr(ctx, x, y, w, h, r){
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-function slideBg(ctx){
-  const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, "#0d4a33"); g.addColorStop(1, "#052418");
+function slideBg(ctx, t){
+  /* [KC20] Nen lung linh: gradient cheo teal -> ngoc luc -> sau,
+     2 hao quang vang/xanh, cham mo trang tri + dai sang cheo. */
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, "#0a5c46"); g.addColorStop(0.45, "#0d4a33"); g.addColorStop(1, "#04190f");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const glow = (x, y, r, c) => { const rg = ctx.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2); };
+  glow(1720, 120, 620, "rgba(255,196,64,0.20)");
+  glow(180, 980, 560, "rgba(46,196,182,0.16)");
+  glow(980, 540, 900, "rgba(55,214,122,0.07)");
+  ctx.save(); ctx.globalAlpha = 0.05; ctx.fillStyle = "#ffffff";
+  for (let gy = 60; gy < H; gy += 92) for (let gx = 60; gx < W; gx += 92) { ctx.beginPath(); ctx.arc(gx, gy, 3, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.rotate(-0.32);
+  const band = ctx.createLinearGradient(-W, 0, W, 0);
+  band.addColorStop(0, "rgba(255,255,255,0)"); band.addColorStop(0.5, "rgba(255,255,255,0.05)"); band.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = band; ctx.fillRect(-W, -190, W * 2, 380); ctx.restore();
   ctx.fillStyle = "rgba(255,255,255,0.045)";
   ctx.beginPath(); ctx.arc(1780, 90, 210, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(90, 1010, 170, 0, Math.PI * 2); ctx.fill();
@@ -3886,14 +3965,21 @@ function wrapLines(ctx, text, maxW){
   return lines.length ? lines : [""];
 }
 function drawHeading(ctx, heading, sub){
-  ctx.fillStyle = "#ffd94d";
-  ctx.font = "700 62px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  /* [KC20] Tieu de chu gradient vang-amber + bong mem + vach gradient. */
+  ctx.font = "800 64px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
   const lines = wrapLines(ctx, heading, 1700).slice(0, 2);
-  lines.forEach((ln, k) => ctx.fillText(ln, 110, 56 + k * 74));
-  const y = 56 + lines.length * 74 + 12;
-  ctx.fillStyle = "#37d67a"; ctx.fillRect(110, y, 260, 7);
-  if (sub) { ctx.fillStyle = "#b9d6c6"; ctx.font = "400 32px " + FONT; ctx.fillText(sub, 110, y + 22); }
-  return y + (sub ? 70 : 26);
+  ctx.save(); kc20Shadow(ctx, 14, "rgba(0,0,0,0.45)", 0, 4);
+  lines.forEach((ln, k) => {
+    const wln = Math.max(120, ctx.measureText(ln).width);
+    ctx.fillStyle = kc20TextGrad(ctx, 110, 56 + k * 76, wln, [[0, "#fff3b0"], [0.5, "#ffd94d"], [1, "#ff9f1c"]]);
+    ctx.fillText(ln, 110, 56 + k * 76);
+  });
+  ctx.restore();
+  const y = 56 + lines.length * 76 + 14;
+  ctx.fillStyle = kc20Grad(ctx, 110, y, 110 + 340, y, [[0, "#37d67a"], [0.6, "#2ec4b6"], [1, "#4cc9f0"]]);
+  rr(ctx, 110, y, 340, 9, 5); ctx.fill();
+  if (sub) { ctx.fillStyle = "#cfe9d8"; ctx.font = "600 33px " + FONT; ctx.fillText(sub, 110, y + 24); }
+  return y + (sub ? 72 : 28);
 }
 function drawCover(ctx, img, scale){
   const s = Math.max(W / img.width, H / img.height) * (scale || 1);
@@ -3921,11 +4007,19 @@ function drawPosterPan(ctx, img, t){
     ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
   }
 }
-function drawContain(ctx, img, x, y, w, h){
-  const s = Math.min(w / img.width, h / img.height);
+function drawContain(ctx, img, x, y, w, h, zoom){
+  /* [KC20] Hinh SGK trong khung the trang bo goc + bong do; zoom
+     mem tuy chon (mac dinh 1 = nguyen nhu cu, cac noi goi khac
+     khong doi hanh vi). */
+  const z = (typeof zoom === "number" && zoom > 0) ? zoom : 1;
+  ctx.save(); kc20Shadow(ctx, 26, "rgba(0,0,0,0.40)", 0, 10);
+  ctx.fillStyle = "#f4faf4"; rr(ctx, x, y, w, h, 20); ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, x, y, w, h, 20); ctx.clip();
+  const s = Math.min(w / img.width, h / img.height) * z;
   const dw = img.width * s, dh = img.height * s;
-  ctx.fillStyle = "#eef4ee"; ctx.fillRect(x, y, w, h);
   ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  ctx.restore();
+  ctx.strokeStyle = "rgba(255,255,255,0.65)"; ctx.lineWidth = 2; rr(ctx, x, y, w, h, 20); ctx.stroke();
 }
 /* [KC15] THẺ TỰA BÀI vẽ bằng canvas — hình của đoạn mở đầu khi
    bài KHÔNG có poster: nền tông app (slideBg), "BÀI N" vàng,
@@ -3940,20 +4034,43 @@ function drawTitleCard(ctx, info){
   const lop = (info.grade === 0 || info.grade) ? String(info.grade).trim() : "";
   const so = (info.lessonNo === 0 || info.lessonNo) ? String(info.lessonNo).trim() : "";
   slideBg(ctx);
+  /* [KC20] The tua bai moi: huy hieu vien thuoc, so bai trong vien
+     vang, ten bai chu gradient lon + bong, trang tri vong sang. */
+  ctx.save(); ctx.strokeStyle = "rgba(255,217,77,0.28)"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(W / 2, 560, 430, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = "rgba(46,196,182,0.22)";
+  ctx.beginPath(); ctx.arc(W / 2, 560, 520, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
   ctx.textAlign = "center"; ctx.textBaseline = "top";
-  ctx.fillStyle = "#8fd0ab"; ctx.font = "600 42px " + FONT;
-  ctx.fillText("VIDEO BÀI GIẢNG", W / 2, 148);
+  ctx.font = "700 40px " + FONT;
+  const badge = "🎓  VIDEO BÀI GIẢNG";
+  const bw = ctx.measureText(badge).width + 64;
+  ctx.save(); kc20Shadow(ctx, 16, "rgba(0,0,0,0.35)", 0, 5);
+  ctx.fillStyle = "rgba(6,40,28,0.75)"; rr(ctx, (W - bw) / 2, 128, bw, 72, 36); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = "rgba(255,217,77,0.6)"; ctx.lineWidth = 2; rr(ctx, (W - bw) / 2, 128, bw, 72, 36); ctx.stroke();
+  ctx.fillStyle = "#ffe9a8"; ctx.fillText(badge, W / 2, 143);
   let titleY = 330;
   if (so) {
-    ctx.fillStyle = "#ffd94d"; ctx.font = "700 60px " + FONT;
-    ctx.fillText("BÀI " + so, W / 2, 238);
+    ctx.font = "800 58px " + FONT;
+    const soTxt = "BÀI " + so;
+    const sw = ctx.measureText(soTxt).width + 72;
+    ctx.save(); kc20Shadow(ctx, 18, "rgba(0,0,0,0.4)", 0, 6);
+    ctx.fillStyle = kc20Grad(ctx, (W - sw) / 2, 232, (W + sw) / 2, 232, [[0, "#ffb703"], [1, "#fb8500"]]);
+    rr(ctx, (W - sw) / 2, 232, sw, 92, 46); ctx.fill(); ctx.restore();
+    ctx.fillStyle = "#231a00"; ctx.fillText(soTxt, W / 2, 248);
     titleY = 386;
   }
-  ctx.fillStyle = "#ffffff"; ctx.font = "700 116px " + FONT;
+  ctx.font = "900 118px " + FONT;
   const lines = wrapLines(ctx, topic, 1560).slice(0, 3);
-  lines.forEach((ln, k) => ctx.fillText(ln, W / 2, titleY + k * 140));
-  const ruleY = titleY + lines.length * 140 + 34;
-  ctx.fillStyle = "#37d67a"; ctx.fillRect(W / 2 - 130, ruleY, 260, 8);
+  ctx.save(); kc20Shadow(ctx, 22, "rgba(0,0,0,0.5)", 0, 7);
+  lines.forEach((ln, k) => {
+    const wln = Math.max(200, ctx.measureText(ln).width);
+    ctx.fillStyle = kc20TextGrad(ctx, (W - wln) / 2, titleY + k * 142, wln, [[0, "#ffffff"], [0.55, "#eafff2"], [1, "#a7f3c9"]]);
+    ctx.fillText(ln, W / 2, titleY + k * 142);
+  });
+  ctx.restore();
+  const ruleY = titleY + lines.length * 142 + 34;
+  ctx.fillStyle = kc20Grad(ctx, W / 2 - 170, ruleY, W / 2 + 170, ruleY, [[0, "#37d67a"], [0.5, "#ffd94d"], [1, "#ff5d8f"]]);
+  rr(ctx, W / 2 - 170, ruleY, 340, 10, 5); ctx.fill();
   const sub = [mon, lop ? ("Lớp " + lop) : ""].filter(Boolean).join("  •  ");
   if (sub) {
     ctx.fillStyle = "#b9d6c6"; ctx.font = "400 46px " + FONT;
@@ -4015,11 +4132,13 @@ function drawImageSlide1(ctx, sg, asset, t){
   if (has && (asset.source === "sgk" || asset.source === "online")) {
     slideBg(ctx);
     if (asset.poster) drawPosterPan(ctx, asset.img, t);   /* [KC14] poster nguyên tấm -> lia khung chậm */
-    else drawContain(ctx, asset.img, 90, 60, W - 180, H - 300);
+    else drawContain(ctx, asset.img, 90, 60, W - 180, H - 300, 1 + 0.045 * kc20Ease(t || 0));   /* [KC20] zoom mem 4,5% */
+    /* [KC20] Chip so hieu hinh SGK (chi khi co so hieu that) */
+    if (sg.onlineFigure) kc20Chip(ctx, "📚 Hình " + sg.onlineFigure + " — SGK", 110, 84, { fs: 28 });
   } else if (has) {
-    drawCover(ctx, asset.img, 1 + 0.06 * t);
+    drawCover(ctx, asset.img, 1 + 0.08 * kc20Ease(t || 0));   /* [KC20] zoom mem co easing */
   } else {
-    drawText(ctx, { heading: sg.heading, bullets: fallbackBullets(sg) });
+    drawText(ctx, { heading: sg.heading, bullets: fallbackBullets(sg) }, t);
     return;
   }
   const bandH = 190;
@@ -4061,9 +4180,13 @@ function drawDiagram(ctx, sg){
     if (row % 2 === 1) col = perRow - 1 - col;               // hàng 2 đi ngược (serpentine)
     const x = areaX + col * (boxW + gapX), y = areaY + row * (boxH + gapY);
     centers.push({ x: x + boxW / 2, y: y + boxH / 2, row });
-    ctx.fillStyle = "rgba(255,255,255,0.08)"; rr(ctx, x, y, boxW, boxH, 20); ctx.fill();
-    ctx.strokeStyle = "#37d67a"; ctx.lineWidth = 4; rr(ctx, x, y, boxW, boxH, 20); ctx.stroke();
-    ctx.fillStyle = "#ffd94d"; ctx.beginPath(); ctx.arc(x + 46, y + 46, 27, 0, Math.PI * 2); ctx.fill();
+    /* [KC20] Hop so do gradient nhieu mau theo buoc */
+    const dcol = KC20_PALETTE[i % KC20_PALETTE.length];
+    ctx.save(); kc20Shadow(ctx, 18, "rgba(0,0,0,0.35)", 0, 7);
+    ctx.fillStyle = kc20Grad(ctx, x, y, x + boxW, y + boxH, [[0, dcol], [1, cdShadeHex(dcol, 0.62)]]);
+    rr(ctx, x, y, boxW, boxH, 20); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 3; rr(ctx, x, y, boxW, boxH, 20); ctx.stroke();
+    ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + 46, y + 46, 27, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = "#20301f"; ctx.font = "800 30px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText(String(i + 1), x + 46, y + 48);
     ctx.fillStyle = "#ffffff"; ctx.font = "700 41px " + FONT; ctx.textAlign = "center";
@@ -4108,7 +4231,7 @@ function drawTable(ctx, sg){
     return total;
   }
   while (fontSize > 24 && measure(fontSize) > H - y - 60) fontSize -= 2;
-  ctx.fillStyle = "#14532d"; rr(ctx, tx, y, tw, 92, 12); ctx.fill();
+  ctx.fillStyle = kc20Grad(ctx, tx, y, tx + tw, y, [[0, "#1f9d55"], [0.55, "#0e7a5f"], [1, "#1463a8"]]); rr(ctx, tx, y, tw, 92, 12); ctx.fill();   /* [KC20] header gradient */
   ctx.fillStyle = "#ffd94d"; ctx.font = "700 " + (fontSize + 2) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   tb.headers.forEach((h, c) => ctx.fillText(h, tx + colW * c + colW / 2, y + 48));
   y += 92;
@@ -4118,7 +4241,7 @@ function drawTable(ctx, sg){
     let lines = 1;
     const cellLines = r.map(c => { const L = wrapLines(ctx, c, colW - 34); lines = Math.max(lines, L.length); return L; });
     const rh = lines * (fontSize + 14) + 26;
-    ctx.fillStyle = ri % 2 ? "rgba(255,255,255,0.10)" : "rgba(255,255,255,0.05)";
+    ctx.fillStyle = ri % 2 ? "rgba(76,201,240,0.10)" : "rgba(255,255,255,0.05)";   /* [KC20] zebra tint xanh */
     ctx.fillRect(tx, y, tw, rh);
     ctx.strokeStyle = "rgba(255,255,255,0.22)"; ctx.lineWidth = 2; ctx.strokeRect(tx, y, tw, rh);
     ctx.fillStyle = "#ffffff";
@@ -4127,16 +4250,34 @@ function drawTable(ctx, sg){
   });
   ctx.textBaseline = "top";
 }
-function drawText(ctx, sg){
+function drawText(ctx, sg, t){
+  /* [KC20] Slide chu: moi y la 1 the bo goc vien mau xoay bang mau,
+     hien dan theo tien do t (t thieu = hien het nhu cu). */
   slideBg(ctx);
   const topY = drawHeading(ctx, sg.heading, scriptData ? (scriptData.title || "") : "");
-  let y = topY + 36;
-  ctx.font = "400 47px " + FONT;
-  (sg.bullets || []).forEach(b => {
-    ctx.fillStyle = "#ffd94d"; ctx.beginPath(); ctx.arc(150, y + 30, 13, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#ffffff";
-    wrapLines(ctx, b, 1560).slice(0, 3).forEach((ln, k) => { ctx.fillText(ln, 200, y + k * 62); });
-    y += Math.max(1, wrapLines(ctx, b, 1560).length) * 62 + 30;
+  const bullets = (sg.bullets || []).slice(0, 6);
+  const prog = (typeof t === "number") ? Math.max(0, Math.min(1, t)) : 1;
+  let y = topY + 30;
+  bullets.forEach((b, bi) => {
+    const appear = bullets.length ? kc20Ease(Math.min(1, Math.max(0, prog * (bullets.length + 0.6) - bi * 0.85))) : 1;
+    ctx.font = "600 45px " + FONT;
+    const blines = wrapLines(ctx, b, 1460).slice(0, 3);
+    const bh = Math.max(1, blines.length) * 58 + 34;
+    if (y + bh > H - 46) return;
+    const col = KC20_PALETTE[bi % KC20_PALETTE.length];
+    ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * appear;
+    const dx = (1 - appear) * 46;
+    kc20Shadow(ctx, 16, "rgba(0,0,0,0.32)", 0, 6);
+    ctx.fillStyle = "rgba(255,255,255,0.07)"; rr(ctx, 110 + dx, y, W - 220, bh, 20); ctx.fill();
+    kc20NoShadow(ctx);
+    ctx.fillStyle = col; rr(ctx, 110 + dx, y, 14, bh, 7); ctx.fill();
+    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(178 + dx, y + bh / 2, 27, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 30px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(bi + 1), 178 + dx, y + bh / 2 + 1);
+    ctx.fillStyle = "#ffffff"; ctx.font = "600 45px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    blines.forEach((ln, k) => ctx.fillText(ln, 232 + dx, y + 17 + k * 58));
+    ctx.restore();
+    y += bh + 22;
   });
 }
 
@@ -6575,8 +6716,10 @@ function cdDrawMc(ctx, sg, entry, isA){
     const dim = isA && !correct;
     /* [GD17] thẻ MÀU theo vị trí A/B/C/D; cảnh chốt: thẻ đúng giữ màu
        tươi + viền trắng + thẻ ✓, các thẻ sai làm mờ đi */
-    ctx.fillStyle = cdCardFill(i, dim);
-    rr(ctx, cx, cy, cellW, cellH, 16); ctx.fill();
+    /* [KC20] The phuong an gradient + bong; the dung sang hon */
+    ctx.save(); kc20Shadow(ctx, correct ? 26 : 14, correct ? "rgba(255,217,77,0.45)" : "rgba(0,0,0,0.35)", 0, 6);
+    ctx.fillStyle = kc20Grad(ctx, cx, cy, cx + cellW, cy + cellH, [[0, cdCardFill(i, dim)], [1, cdShadeHex(CD_CARD_COLORS[i % 4], dim ? 0.3 : 0.66)]]);
+    rr(ctx, cx, cy, cellW, cellH, 16); ctx.fill(); ctx.restore();
     ctx.strokeStyle = correct ? "#ffffff" : cdShadeHex(CD_CARD_COLORS[i % 4], dim ? 0.3 : 0.72);
     ctx.lineWidth = correct ? 5 : 2;
     rr(ctx, cx, cy, cellW, cellH, 16); ctx.stroke();
@@ -6622,8 +6765,10 @@ function cdDrawTf(ctx, sg, entry, isA){
   const rowH = Math.min(150, (bottom - itemsY - 30) / 4);
   (u.items || []).forEach((it, i) => {
     const ry = itemsY + i * (rowH + 10);
-    ctx.fillStyle = isA ? (it.answer ? "rgba(38,222,129,0.10)" : "rgba(217,54,54,0.10)") : "rgba(255,255,255,0.045)";
+    /* [KC20] Hang Dung/Sai tint theo bang mau tung y */
+    ctx.fillStyle = isA ? (it.answer ? "rgba(38,222,129,0.14)" : "rgba(217,54,54,0.14)") : cdShadeHex(KC20_PALETTE[i % KC20_PALETTE.length], 0.16);
     rr(ctx, 110, ry, 1700, rowH, 14); ctx.fill();
+    ctx.strokeStyle = cdShadeHex(KC20_PALETTE[i % KC20_PALETTE.length], 0.45); ctx.lineWidth = 2; rr(ctx, 110, ry, 1700, rowH, 14); ctx.stroke();
     ctx.fillStyle = phieuRowColor(i); ctx.fillRect(110, ry, 8, rowH);
     let tx = 146;
     if (isA){
@@ -6633,7 +6778,7 @@ function cdDrawTf(ctx, sg, entry, isA){
       ctx.fillText(it.answer ? "ĐÚNG" : "SAI", tx + 69, ry + rowH / 2 + 1);
       tx += 162;
     } else {
-      ctx.fillStyle = "rgba(255,255,255,0.16)";
+      ctx.fillStyle = KC20_PALETTE[i % KC20_PALETTE.length];
       ctx.beginPath(); ctx.arc(tx + 28, ry + rowH / 2, 28, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = "#ffffff"; ctx.font = "700 29px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("abcd"[i], tx + 28, ry + rowH / 2 + 1);
@@ -6677,7 +6822,7 @@ function cdDrawSa(ctx, sg, entry, isA){
   if (img) drawContain(ctx, img, 1210, Y0, 600, 300);
   const explH = sg.expl ? 196 : 0;
   const panelY = 470, panelH = explH ? 300 : 430;
-  ctx.fillStyle = "rgba(38,222,129,0.10)"; rr(ctx, 330, panelY, 1260, panelH, 22); ctx.fill();
+  ctx.fillStyle = kc20Grad(ctx, 330, panelY, 330 + 1260, panelY + panelH, [[0, "rgba(38,222,129,0.22)"], [1, "rgba(76,201,240,0.14)"]]); rr(ctx, 330, panelY, 1260, panelH, 22); ctx.fill();   /* [KC20] panel gradient */
   ctx.strokeStyle = "#26de81"; ctx.lineWidth = 3.5; rr(ctx, 330, panelY, 1260, panelH, 22); ctx.stroke();
   ctx.fillStyle = "#7dff9a"; ctx.font = "700 30px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top";
   ctx.fillText("ĐÁP ÁN", W / 2, panelY + 30);
@@ -7504,7 +7649,7 @@ function drawKcSlide(ctx, sg, asset, t){
     slideBg(ctx);
     drawContain(ctx, asset.img, 90, 50, W - 180, H - 350);
   } else if (asset.img){
-    drawCover(ctx, asset.img, 1 + 0.05 * (t || 0));
+    drawCover(ctx, asset.img, 1 + 0.07 * kc20Ease(t || 0));   /* [KC20] zoom mem co easing */
   } else {
     drawText(ctx, { heading: sg.heading, bullets: fallbackBullets(sg) });
     kc9DrawTeacherSign(ctx);
@@ -9155,7 +9300,95 @@ function drawDungPhimSlide(ctx, sg, asset, t){
   kc9DrawTeacherSign(ctx);
 }
 
+/* [KC20] Slide MUC LUC dau video: danh sach cac phan cua bai,
+   so thu tu trong vong mau xoay bang mau, hien dan theo t. */
+function drawTocSlide(ctx, sg, t){
+  slideBg(ctx);
+  const topY = drawHeading(ctx, sg.heading || "Nội dung bài học", scriptData ? (scriptData.title || "") : "");
+  const items = (sg.bullets || []).slice(0, 8);
+  const prog = Math.max(0, Math.min(1, Number(t) || 0));
+  let y = topY + 26;
+  const rowH = items.length > 5 ? 92 : 112;
+  items.forEach((b, bi) => {
+    const appear = kc20Ease(Math.min(1, Math.max(0, prog * (items.length + 0.8) - bi * 0.8)));
+    const col = KC20_PALETTE[bi % KC20_PALETTE.length];
+    ctx.save(); ctx.globalAlpha = 0.2 + 0.8 * appear;
+    const dx = (1 - appear) * 60;
+    kc20Shadow(ctx, 14, "rgba(0,0,0,0.3)", 0, 5);
+    ctx.fillStyle = "rgba(255,255,255,0.07)"; rr(ctx, 150 + dx, y, W - 300, rowH, 22); ctx.fill();
+    kc20NoShadow(ctx);
+    ctx.fillStyle = kc20Grad(ctx, 150 + dx, y, 150 + dx + 120, y + rowH, [[0, col], [1, cdShadeHex(col, 0.62)]]);
+    rr(ctx, 150 + dx, y, 120, rowH, 22); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "900 52px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(String(bi + 1), 150 + dx + 60, y + rowH / 2 + 2);
+    ctx.font = "700 46px " + FONT; ctx.textAlign = "left";
+    const ln = wrapLines(ctx, b, W - 300 - 180).slice(0, 1)[0] || "";
+    ctx.fillText(ln, 150 + dx + 152, y + rowH / 2 + 2);
+    ctx.restore();
+    y += rowH + 18;
+  });
+  ctx.textAlign = "left"; ctx.textBaseline = "top";
+}
+/* [KC20] The TRAC NGHIEM trong bai giang: cau hoi + 4 the phuong an
+   nhieu mau (cung bang mau A/B/C/D cua Chua de); nua sau doan (t>=0,55)
+   the dung sang + huy hieu + panel giai thich ngan. */
+function drawQuizSlide(ctx, sg, t){
+  slideBg(ctx);
+  const q = sg.quiz || {};
+  const prog = Math.max(0, Math.min(1, Number(t) || 0));
+  const revealed = prog >= 0.55;
+  const topY = drawHeading(ctx, sg.heading || "Kiểm tra nhanh", revealed ? "Đáp án đúng là…" : "Các em chọn đáp án nào?");
+  ctx.font = "700 50px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  const qLines = wrapLines(ctx, q.question || "", 1680).slice(0, 3);
+  qLines.forEach((ln, k) => ctx.fillText(ln, 110, topY + 22 + k * 66));
+  const opts = (q.options || []).slice(0, 4);
+  const oY = topY + 22 + qLines.length * 66 + 36;
+  const zoneH = (revealed && q.explain) ? (H - 40 - 170 - oY) : (H - 60 - oY);
+  const cellW = (1700 - 22) / 2, cellH = (zoneH - 16) / 2;
+  const ans = String(q.answer || "A").toUpperCase();
+  opts.forEach((o, i) => {
+    const appear = kc20Ease(Math.min(1, Math.max(0, prog * 6 - i * 0.7)));
+    const cx = 110 + (i % 2) * (cellW + 22), cy = oY + Math.floor(i / 2) * (cellH + 16);
+    const letter = "ABCD"[i];
+    const correct = revealed && letter === ans;
+    const dim = revealed && !correct;
+    ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * appear;
+    kc20Shadow(ctx, correct ? 28 : 14, correct ? "rgba(255,217,77,0.5)" : "rgba(0,0,0,0.35)", 0, 6);
+    ctx.fillStyle = kc20Grad(ctx, cx, cy, cx + cellW, cy + cellH, [[0, cdCardFill(i, dim)], [1, cdShadeHex(CD_CARD_COLORS[i % 4], dim ? 0.3 : 0.66)]]);
+    rr(ctx, cx, cy, cellW, cellH, 18); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * appear;
+    ctx.strokeStyle = correct ? "#ffffff" : cdShadeHex(CD_CARD_COLORS[i % 4], dim ? 0.3 : 0.72);
+    ctx.lineWidth = correct ? 5 : 2; rr(ctx, cx, cy, cellW, cellH, 18); ctx.stroke();
+    const bs = Math.min(68, Math.max(42, cellH - 20));
+    ctx.fillStyle = cdBadgeFill(i, dim); rr(ctx, cx + 18, cy + (cellH - bs) / 2, bs, bs, 14); ctx.fill();
+    ctx.fillStyle = "#ffffff"; ctx.font = "800 " + Math.round(bs * 0.53) + "px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText(letter, cx + 18 + bs / 2, cy + cellH / 2 + 1);
+    if (correct){
+      ctx.font = "700 23px " + FONT;
+      const tw = ctx.measureText("✓ ĐÁP ÁN ĐÚNG").width + 30;
+      ctx.fillStyle = "#ffffff"; rr(ctx, cx + cellW - tw - 14, cy + 12, tw, 38, 19); ctx.fill();
+      ctx.fillStyle = "#0a6e2c"; ctx.fillText("✓ ĐÁP ÁN ĐÚNG", cx + cellW - tw / 2 - 14, cy + 32);
+    }
+    ctx.font = "600 36px " + FONT; ctx.fillStyle = "#ffffff"; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    const lines = wrapLines(ctx, o, cellW - 160).slice(0, 3);
+    const lh = 46, bh = lines.length * lh;
+    lines.forEach((ln, k) => ctx.fillText(ln, cx + 106, cy + (cellH - bh) / 2 + k * lh));
+    ctx.restore();
+  });
+  if (revealed && q.explain){
+    const ey = H - 40 - 154;
+    ctx.save(); kc20Shadow(ctx, 14, "rgba(0,0,0,0.3)", 0, 5);
+    ctx.fillStyle = "rgba(38,222,129,0.14)"; rr(ctx, 110, ey, 1700, 154, 18); ctx.fill(); ctx.restore();
+    ctx.strokeStyle = "#26de81"; ctx.lineWidth = 2.5; rr(ctx, 110, ey, 1700, 154, 18); ctx.stroke();
+    ctx.fillStyle = "#7dff9a"; ctx.font = "800 30px " + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText("💡 Giải thích", 140, ey + 16);
+    ctx.fillStyle = "#ffffff"; ctx.font = "600 33px " + FONT;
+    wrapLines(ctx, q.explain, 1640).slice(0, 2).forEach((ln, k) => ctx.fillText(ln, 140, ey + 58 + k * 44));
+  }
+}
 function drawSlide(ctx, sg, asset, t){
+  if (sg.kcToc) { drawTocSlide(ctx, sg, t || 0); return; }   /* [KC20] doan muc luc */
+  if (sg.type === "quiz") { drawQuizSlide(ctx, sg, t || 0); return; }   /* [KC20] the trac nghiem trong bai giang */
   if (sg.type === "dungphim") { drawDungPhimSlide(ctx, sg, asset, t || 0); return; }
   if (sg.type === "kechuyen") { drawKcSlide(ctx, sg, asset, t || 0); return; }
   if (sg.type === "phieu") { drawPhieuScene(ctx, sg, t || 0); return; }
@@ -9163,7 +9396,7 @@ function drawSlide(ctx, sg, asset, t){
   if (sg.type === "image" || sg.type === "sgk") drawImageSlide(ctx, sg, asset, t || 0);
   else if (sg.type === "diagram") drawDiagram(ctx, sg);
   else if (sg.type === "table") drawTable(ctx, sg);
-  else drawText(ctx, sg);
+  else drawText(ctx, sg, t || 0);
 }
 
 /* =========================================================
@@ -9625,9 +9858,11 @@ function recordVideo(){
       /* Chuyển cảnh trong pipeline phiếu: fade NGẮN 150ms giữa hai cảnh
          phiếu liên tiếp để khỏi chồng chữ mờ; ngoài pipeline phiếu giữ
          nguyên cắt thẳng như cũ. */
-      const fadeDur = (idx > 0 && segs[idx].type === "dungphim" && segs[idx - 1].type === "dungphim") ? 0.4 : 0.15;
-      const fadeIn = (idx > 0 && localT < fadeDur && segs[idx].type === segs[idx - 1].type && (segs[idx].type === "phieu" || segs[idx].type === "chuade" || segs[idx].type === "dungphim"))
-        ? Math.max(0, localT / fadeDur) : 1;
+      /* [KC20] Chuyen canh MUOT cho MOI doan: mo dan 0,45s co
+         easing giua 2 doan ke nhau (truoc chi phieu/chuade/dungphim
+         cung loai moi fade 0,15s, bai giang cat thang). */
+      const fadeDur = 0.45;
+      const fadeIn = (idx > 0 && localT < fadeDur) ? kc20Ease(localT / fadeDur) : 1;
       if (fadeIn < 1) {
         drawSlide(ctx, segs[idx - 1], assets[idx - 1], 1);
         ctx.save(); ctx.globalAlpha = fadeIn;
@@ -9636,6 +9871,9 @@ function recordVideo(){
       } else {
         drawSlide(ctx, segs[idx], assets[idx], frac);
       }
+      /* [KC20] Thanh tien trinh duoi cung — tru Dung Phim (KC18 bo
+         chu/phu len canh phim, giu nguyen). */
+      if (segs[idx].type !== "dungphim") kc20ProgressBar(ctx, total ? elc / total : 0);
       if (vTrack && vTrack.requestFrame && (elc - lastFrameAt >= 0.03 || idx !== lastIdx)) {
         try { vTrack.requestFrame(); } catch (e) {}
         lastFrameAt = elc; lastIdx = idx;
@@ -9895,6 +10133,7 @@ async function buildVideo(){
   $("assetBox").classList.remove("hidden");
   $("resultCard").classList.add("hidden");
   assets = {}; audios = {};
+  await kc20EnsureFonts();   /* [KC20] nap Be Vietnam Pro truoc khi ve */
   renderAssetRows();
   try {
     /* BƯỚC 2 — hình */
