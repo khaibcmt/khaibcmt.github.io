@@ -265,7 +265,7 @@
   <header class="top">
     <h1>🎬 Video Bài Giảng <span class="ai">AI</span></h1>
     <p>Chỉ cần nêu <b>tên bài</b> hoặc dán <b>câu chuyện</b> — app tự viết kịch bản, tạo hình, vẽ sơ đồ, dựng bảng số liệu, thu giọng đọc và ghép thành video.</p>
-    <p class="small" id="buildTag">🏷️ Bản KC20 • 03/12/2026 — video đẹp lung linh: nền gradient nhiều lớp + font Be Vietnam Pro + chữ gradient/bóng, chuyển cảnh mờ mượt 0,45s mọi đoạn, thẻ tựa bài mới + đoạn MỤC LỤC tự chèn sau tựa bài, thẻ trắc nghiệm nhiều màu (kèm đoạn quiz kiểm tra nhanh trong bài giảng), sơ đồ/bảng nhiều màu, thanh tiến trình + [KC19] sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
+    <p class="small" id="buildTag">🏷️ Bản KC21 • 03/12/2026 — sửa nhãn số hiệu hình SGK (bỏ số hiệu trùng/sai trong kho hình, hết cảnh mọi hình cùng ghi "Hình 14.1"; hình chưa chắc số hiệu chỉ ghi "Hình SGK" + tên bài) + [KC20] video đẹp lung linh: nền gradient nhiều lớp + font Be Vietnam Pro + chữ gradient/bóng, chuyển cảnh mờ mượt 0,45s mọi đoạn, thẻ tựa bài mới + đoạn MỤC LỤC tự chèn sau tựa bài, thẻ trắc nghiệm nhiều màu (kèm đoạn quiz kiểm tra nhanh trong bài giảng), sơ đồ/bảng nhiều màu, thanh tiến trình + [KC19] sửa lỗi tiếng chậm rề khi dựng lại lần 2 (cache giọng VieNeu lưu sai sample rate → phát chậm gấp đôi; nay cache resample về 24kHz + đổi tag cache bỏ bản cũ) + [KC18] 🎬 DỰNG PHIM: bỏ hết chữ phủ lên cảnh (chỉ giữ chữ ký góc phải trên + thẻ kết), chuyển động zoom/lia khung rõ hơn xen kẽ từng cảnh + [KC17] tải nguyên kịch bản khuôn Kill (.docx/.txt) hoặc dán text, app tự tách 10 cảnh × 5 mục, đủ dàn giọng theo bảng giọng chuẩn toàn series (VieNeu từng nhân vật), tự gán hình đúng cảnh (hình tải kèm theo thứ tự / AI vẽ theo prompt / kho SGK), hình trôi khung liên tục không đứng hình, thẻ kết + thumbnail tự sinh + [KC16] thumbnail YouTube kèm video + đoạn mở đầu tựa bài + KHOÁ ADMIN 2 LỚP + giọng VieNeu trên máy này + luật phân giọng: đoạn có chữ “thầy” luôn do MC Nam đọc</p>
     <div id="voiceBadge" class="hidden"></div>
     <div id="kc13AdminBar" class="hidden" style="margin-top:10px">
       <button class="btn-ghost shrink" id="kc13LockNowBtn" type="button">🔒 Khoá lại ngay</button>
@@ -1279,10 +1279,15 @@ function buildLessonIndex(entries){
 function lessonImageLines(entries){
   const seenFig = {}, seenCap = {}, lines = [];
   (entries || []).forEach(e => {
-    if (e.figure && !seenFig[e.figure]) { seenFig[e.figure] = 1; lines.push(e.caption ? e.caption : ("Hình " + e.figure + " SGK")); }
+    if (e.figure && !seenFig[e.figure]) {
+      seenFig[e.figure] = 1;
+      const cap = String(e.caption || "").replace(/^Hình\s+\d+\.\d+\s*[—-]\s*/i, "").trim();
+      lines.push("Hình " + e.figure + (cap ? " — " + cap : " SGK"));
+    }
   });
   (entries || []).forEach(e => {
-    if (!e.figure && e.caption && !seenCap[e.caption]) { seenCap[e.caption] = 1; lines.push("Ảnh SGK (chưa ghi số hiệu): " + e.caption); }
+    const cap = String(e.caption || "").replace(/^Hình\s+\d+\.\d+\s*[—-]\s*/i, "").trim();
+    if (!e.figure && cap && !seenCap[cap]) { seenCap[cap] = 1; lines.push("Ảnh SGK (chưa ghi số hiệu): " + cap); }
   });
   return lines.slice(0, 14);
 }
@@ -1320,12 +1325,14 @@ function renderLessonGallery(){
   head.innerHTML = "🖼 <b>Toàn bộ hình/sơ đồ của bài này trong kho SGK (" + pickedLesson.entries.length + " hình):</b>";
   box.appendChild(head);
   const grid = document.createElement("div"); grid.className = "gal-grid";
-  pickedLesson.entries.forEach(e => {
+  pickedLesson.entries.forEach((e, idx) => {
     const cell = document.createElement("div"); cell.className = "gal-cell";
     const im = document.createElement("img"); im.src = onlineImgUrl(e); im.loading = "lazy";
     im.title = e.caption || e.path;
     const cap = document.createElement("div"); cap.className = "cap";
-    cap.textContent = (e.figure ? ("Hình " + e.figure) : "Hình SGK") + (e.caption ? " — " + e.caption : "");
+    /* [KC21] dùng kc2CaptionLine (đã bỏ tiền tố số hiệu trùng trong
+       caption) + số thứ tự trong bài để phân biệt các hình cùng bài. */
+    cap.textContent = (idx + 1) + ". " + kc2CaptionLine(e);
     cell.appendChild(im); cell.appendChild(cap);
     grid.appendChild(cell);
   });
@@ -2636,9 +2643,18 @@ function kc2AutoPick(entries, max){
 function kc2FigureLabel(e){
   return (e && e.figure) ? ("Hình " + e.figure) : "Hình SGK";
 }
+/* [KC21] caption trong manifest cũ tự chứa tiền tố "Hình X.Y — " nên
+   khi app ghép thêm nhãn số hiệu sẽ thành "Hình 14.1 — Hình 14.1 — …"
+   (vụ thầy báo 03/12/2026: mọi hình cùng nhãn 14.1). Bỏ tiền tố số
+   hiệu khỏi caption trước khi ghép — manifest đã sửa (v2) không còn
+   tiền tố, hàm này giữ app đúng cả khi gặp manifest cũ/cache. */
+function kc2StripFigPrefix(caption){
+  return String(caption || "").replace(/^Hình\s+\d+\.\d+\s*[—-]\s*/i, "").trim();
+}
 function kc2CaptionLine(e){
   if (!e) return "Hình SGK";
-  return kc2FigureLabel(e) + (e.caption ? (" — " + e.caption) : "");
+  const cap = kc2StripFigPrefix(e.caption);
+  return kc2FigureLabel(e) + (cap ? (" — " + cap) : "");
 }
 function kc2BuildScenePrompt(ctx){
   const n = Math.max(1, Number(ctx.total) || 1);
@@ -3597,7 +3613,7 @@ function buildAssignUI(sg, i){
         const im = document.createElement("img"); im.src = onlineImgUrl(e); im.loading = "lazy";
         im.title = (e.caption || e.path) + (e.figure ? " — Hình " + e.figure : "");
         const cap = document.createElement("div"); cap.className = "cap";
-        cap.textContent = (on ? "✔ " : "") + (e.figure ? ("Hình " + e.figure) : "Hình SGK") + (e.caption ? " — " + e.caption : "");
+        cap.textContent = (on ? "✔ " : "") + kc2CaptionLine(e);
         cell.appendChild(im); cell.appendChild(cap);
         cell.addEventListener("click", () => toggleSegImage(sg, e));
         grid.appendChild(cell);
