@@ -78,7 +78,7 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <body>
 <header>
 <h1>📝 TẠO ĐỀ KIỂM TRA — MA TRẬN ĐẶC TẢ 7991</h1>
-<p>Chọn môn → lớp → loại đề · Chọn phạm vi tuần · Tải PPCT của trường/môn mình lên · Ma trận tự động gắn số câu theo chuẩn 7991 · Sinh đề chỉ lấy trong đề cương · Xuất hồ sơ Word</p>
+<p>Chọn môn → lớp → loại đề · Chọn phạm vi tuần · Tải PPCT của trường/môn mình lên · Ma trận dựng từ câu hỏi trong đề cương · Sinh đề chỉ lấy trong đề cương · Xuất hồ sơ Word</p>
 </header>
 <main>
 
@@ -166,13 +166,13 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <div class="o" id="oDiemTLN"><label>Điểm / câu Trả lời ngắn</label><input type="number" id="diemTLN" value="0.25" step="0.05" min="0" style="width:90px"></div>
 <div class="o" id="oDiemTL"><label>Điểm / câu Tự luận</label><input type="number" id="diemTL" value="1" step="0.25" min="0" style="width:90px"></div>
 <button class="vang" id="btnTuDong">Tự phân bổ theo chuẩn 7991</button>
-<button class="vang" id="btnApMaTranCoSan">Áp ma trận theo số câu đã có trong đề cương</button>
+<button class="vang" id="btnApMaTranCoSan">Dựng ma trận từ câu hỏi trong đề cương</button>
 <button class="phu" id="btnXoaMaTran">Xoá hết số câu</button>
 </div>
 <div id="tongQuanMaTran" style="margin-top:12px"></div>
 <div class="canhbao" id="canhBaoLech"></div>
 <div class="bangcuon"><table id="bangMaTran"></table></div>
-<div class="ghi">Sau khi đưa đề cương lên (bước 3), app áp hết câu hỏi có sẵn vào từng bài kèm đáp án, chia theo từng phần, rồi <b>tự áp ma trận theo số câu đã có của từng bài</b> — mỗi ô hiện số “có N” là số câu thực có trong đề cương, số câu chọn không vượt quá số đó; chuẩn 7991/TN là khung tham chiếu, bài nào thiếu câu so với chuẩn app báo rõ phía trên bảng. Ô tô hồng = bài chưa được gắn mục đề cương (bước 3) — đề cương không có nội dung thì app báo trống, không bịa câu hỏi ngoài đề cương. Đề cuối kì: bài gắn nhãn “Đã kiểm tra giữa kì” được phân bổ khoảng 30% số điểm, bài “Sau giữa kì” khoảng 70% — tỉ lệ hiện rõ ở dòng tổng quan phía trên bảng.</div>
+<div class="ghi">Sau khi đưa đề cương lên (bước 3), app áp hết câu hỏi có sẵn vào từng bài kèm đáp án, chia theo từng phần, rồi <b>dựng ma trận từ chính các câu hỏi đó</b> — số câu từng bài × từng phần × từng mức độ lấy từ câu hỏi thực có (mỗi ô hiện số “có N”), tổng số câu từng phần mặc định theo chuẩn cấu trúc môn/7991/TN trong phạm vi số câu đã có và phân bổ về các bài có câu của phần đó; số câu chọn không vượt quá số câu thực có; phần nào đề cương thiếu/không có câu app báo rõ phía trên bảng. Ô tô hồng = bài chưa được gắn mục đề cương (bước 3) — đề cương không có nội dung thì app báo trống, không bịa câu hỏi ngoài đề cương. Đề cuối kì: bài gắn nhãn “Đã kiểm tra giữa kì” được phân bổ khoảng 30% số điểm, bài “Sau giữa kì” khoảng 70% — tỉ lệ hiện rõ ở dòng tổng quan phía trên bảng.</div>
 </section>
 
 <section class="buoc" id="buoc3" style="display:none">
@@ -189,7 +189,7 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <span id="trangThaiDC" class="ghi" style="margin:0"></span>
 </div>
 <div class="loi" id="loiDC"></div>
-<div class="ghi">Tải file lên (hoặc dán chữ rồi bấm nút) là app <b>tự chia đề cương thành mục và tự gắn nội dung vào từng bài</b> — khớp theo số bài, tên bài, từ khoá nội dung của bài và thứ tự mục trong đề cương so với thứ tự bài trong PPCT. Đề cương không ghi tiêu đề theo bài thì app tự chọn từng đoạn nội dung khớp nhất với từng bài. Giáo viên chỉ kiểm tra lại các mục đã tự gắn và chỉnh tay nếu cần. Bài nào đề cương không có nội dung khớp thì app báo rõ và để trống — không bịa nội dung ngoài đề cương. Câu hỏi có sẵn trong đề cương được app <b>áp hết vào từng bài kèm đáp án nguyên văn, chia theo từng phần</b> (bảng tổng hợp bên dưới); câu nào chưa gắn được bài app liệt kê riêng để giáo viên gắn tay; sau đó ma trận ở bước 2 tự áp theo số câu đã có của từng bài.</div>
+<div class="ghi">Tải file lên (hoặc dán chữ rồi bấm nút) là app <b>tự chia đề cương thành mục và tự gắn nội dung vào từng bài</b> — khớp theo số bài, tên bài, từ khoá nội dung của bài và thứ tự mục trong đề cương so với thứ tự bài trong PPCT. Đề cương không ghi tiêu đề theo bài thì app tự chọn từng đoạn nội dung khớp nhất với từng bài. Giáo viên chỉ kiểm tra lại các mục đã tự gắn và chỉnh tay nếu cần. Bài nào đề cương không có nội dung khớp thì app báo rõ và để trống — không bịa nội dung ngoài đề cương. Câu hỏi có sẵn trong đề cương được app <b>áp hết vào từng bài kèm đáp án nguyên văn, chia theo từng phần</b> (bảng tổng hợp bên dưới); câu nào chưa gắn được bài app liệt kê riêng để giáo viên gắn tay; sau đó ma trận ở bước 2 được <b>dựng từ chính các câu hỏi đã gắn theo từng bài</b> (lọc từ câu hỏi thực có từng bài × từng phần × từng mức độ rồi áp vào).</div>
 <div id="danhSachMuc"></div>
 <div id="bangTongHopCau"></div>
 </section>
@@ -679,7 +679,7 @@ function hienMaTran(cuon){
   capNhatChuanTheoLop();
   if(!duLieu||!TT.baiList.length){TT.maTran={};veMaTran();if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});return}
   tuPhanBo(); // tự động gắn số câu theo chuẩn ngay khi hiện ma trận (lớp 12: cấu trúc TN; lớp 10-11: 7991)
-  if(TT.mucDC.length){tuDongGanMuc();veDanhSachMuc();capNhatKhoCau(false)} // đổi phạm vi bài thì tự gắn lại mục + bóc tách lại câu hỏi theo bài mới (bài đã chỉnh tay giữ nguyên)
+  if(TT.mucDC.length){tuDongGanMuc();veDanhSachMuc();capNhatKhoCau(true)} // đổi phạm vi bài thì tự gắn lại mục + bóc tách lại câu hỏi theo bài mới rồi DỰNG LẠI ma trận từ câu hỏi trong đề cương (bài đã chỉnh tay giữ nguyên)
   if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});
 }
 function veMaTran(){
@@ -769,22 +769,29 @@ function tinhMaTran(){
       cb.classList.add("hien");
     }else{cb.classList.remove("hien");cb.innerHTML=""}
   }else{cb.classList.remove("hien");cb.innerHTML=""}
-  // Báo rõ bài nào đề cương thiếu câu so với chuẩn (số câu đã có theo từng bài) + ô vượt số đã có
+  // Báo rõ phần nào đề cương thiếu/không có câu so với chuẩn từng phần + ô vượt số đã có +
+  // dạng câu hỏi có trong đề cương nhưng ngoài cấu trúc môn (không biến mất lặng lẽ)
   if(TT.khoCauCoSan&&TT.khoCauCoSan.length){
     const th=tongHopCauCoSan();
-    const thieuBai=[];
-    TT.baiList.forEach(b=>{
-      let chuanB=0,coB=0;
-      DANG.forEach(d=>MUC.forEach(m=>{chuanB+=TT.maTranChuan[b.key+"|"+d.ma+"|"+m.ma]||0;coB+=th[b.key+"|"+d.ma+"|"+m.ma]||0}));
-      if(chuanB>0&&coB<chuanB)thieuBai.push("Bài "+b.b+". "+b.t+" (chuẩn "+chuanB+" câu, đề cương có "+coB+" câu — thiếu "+(chuanB-coB)+")");
+    const chuanTongDang=soCauChuanHienTai();
+    const thieuPhan=[];
+    dsDang.forEach(d=>{
+      let coD=0;TT.baiList.forEach(b=>MUC.forEach(m=>coD+=th[b.key+"|"+d.ma+"|"+m.ma]||0));
+      const chuanD=chuanTongDang[d.ma]||0;
+      if(coD===0)thieuPhan.push(tenPhanHienTai(d.ma)+": đề cương KHÔNG có câu nào — phần này sẽ trống (chuẩn "+chuanD+" câu)");
+      else if(coD<chuanD)thieuPhan.push(tenPhanHienTai(d.ma)+": chuẩn "+chuanD+" câu, đề cương có "+coD+" câu — thiếu "+(chuanD-coD)+" câu");
     });
+    const ngoaiCauTruc=DANG.filter(d=>!dsDang.some(x=>x.ma===d.ma)).map(d=>{
+      const n=(TT.khoCauCoSan||[]).filter(q=>q.dang===d.ma).length;
+      return n>0?("đề cương có "+n+" câu "+d.ten+" nhưng cấu trúc đề của môn "+TT.mon+" lớp "+TT.lop+" không có phần này nên không đưa vào đề"):"";
+    }).filter(Boolean);
     const vuotO=[];
     TT.baiList.forEach(b=>DANG.forEach(d=>MUC.forEach(m=>{
       const k=b.key+"|"+d.ma+"|"+m.ma;const n=TT.maTran[k]||0;const co=th[k]||0;
       if(n>co)vuotO.push("Bài "+b.b+" — "+tenPhanHienTai(d.ma)+", mức "+m.ten+": ma trận "+n+" câu nhưng đề cương chỉ có "+co+" câu");
     })));
-    if(thieuBai.length||vuotO.length){
-      cb.innerHTML=(cb.innerHTML?cb.innerHTML+"<br>":"")+"⚠️ <b>Số câu đã có trong đề cương so với chuẩn:</b> "+(thieuBai.length?"Bài thiếu câu: "+thieuBai.join("; ")+". ":"")+(vuotO.length?"Ô ma trận vượt số câu đã có: "+vuotO.join("; ")+".":"");
+    if(thieuPhan.length||ngoaiCauTruc.length||vuotO.length){
+      cb.innerHTML=(cb.innerHTML?cb.innerHTML+"<br>":"")+"⚠️ <b>Số câu đã có trong đề cương so với chuẩn từng phần:</b> "+(thieuPhan.length?thieuPhan.join("; ")+". ":"")+(ngoaiCauTruc.length?ngoaiCauTruc.join("; ")+". ":"")+(vuotO.length?"Ô ma trận vượt số câu đã có: "+vuotO.join("; ")+".":"");
       cb.classList.add("hien");
     }
   }
@@ -1749,29 +1756,66 @@ function apDungGioiHanCoSan(){
   const th=tongHopCauCoSan();
   Object.keys(TT.maTran).forEach(k=>{const co=th[k]||0;if(TT.maTran[k]>co)TT.maTran[k]=co});
 }
-// Áp ma trận theo số câu đã có: từng bài x từng phần, tổng số câu = min(tổng chuẩn 7991/TN của
-// phần đó ở bài, tổng số câu đã có của phần đó ở bài) — bài nào có bao nhiêu câu dạng gì thì ma
-// trận hiện đúng bấy nhiêu; trong phần, số câu từng mức độ theo số đã có từng mức (không vượt quá
-// số đã có từng mức), bù chéo mức trong cùng phần để giữ đủ tổng số câu của phần
+// Phân bổ "total" câu về các ô theo trọng số (số câu đã có), mỗi ô không vượt quá trần (caps),
+// dùng cách chia từng câu cho ô có tỉ lệ trọng số/(đã nhận+1) cao nhất — ô nào có nhiều câu
+// thực có thì nhận nhiều, ô không có câu (trọng số 0) không nhận câu nào.
+function phanBoCoTran(weights,total,caps){
+  const kq=weights.map(()=>0);
+  let con=Math.min(total,caps.reduce((a,b)=>a+b,0));
+  while(con>0){
+    let best=-1,bestDiem=-1;
+    weights.forEach((w,i)=>{if(kq[i]>=caps[i]||w<=0)return;const d=w/(kq[i]+1);if(d>bestDiem){bestDiem=d;best=i}});
+    if(best<0)break;
+    kq[best]++;con--;
+  }
+  return kq;
+}
+// DỰNG MA TRẬN TỪ CÂU HỎI TRONG ĐỀ CƯƠNG (luồng thầy chốt 12:32-12:34 ngày 04/12/2026):
+// khi đã có câu hỏi gắn theo từng bài, ma trận được LỌC/DỰNG TỪ chính các câu hỏi đó —
+// số câu từng bài x từng phần x từng mức độ lấy từ câu hỏi thực có, không dùng ma trận đặt sẵn
+// từ ngoài (không phân bổ theo số tiết). Tổng số câu từng phần mặc định theo chuẩn cấu trúc
+// môn/7991/TN trong phạm vi số câu đã có, phân bổ về các bài CÓ câu của phần đó theo số câu
+// đã có từng bài; trong bài, số câu từng mức độ theo số câu đã có từng mức. Đề cuối kì giữ tỉ lệ
+// kiến thức đã kiểm tra giữa kì khoảng 30% số điểm khi cả 2 nhóm bài đều có câu của phần đó.
+// Đảm bảo: phần nào (trong cấu trúc môn) đề cương có câu thì ma trận có câu phần đó.
 function apMaTranTheoCauCoSan(){
   if(!TT.baiList.length)return;
-  TT.maTranChuan=tinhPhanBoChuan();
+  TT.maTranChuan=tinhPhanBoChuan(); // khung chuẩn 7991/TN làm tham chiếu (tổng từng phần)
   const th=tongHopCauCoSan();
+  const chuanTongDang=soCauChuanHienTai();
+  const dsDang=dangHienTai();
+  const laCK=(TT.loai==="CK1"||TT.loai==="CK2");
   TT.maTran={};
-  TT.baiList.forEach(b=>{
-    DANG.forEach(d=>{
-      const chuanMuc={},coMuc={};let chuanTong=0,coTong=0;
-      MUC.forEach(m=>{
-        const k=b.key+"|"+d.ma+"|"+m.ma;
-        chuanMuc[m.ma]=TT.maTranChuan[k]||0;coMuc[m.ma]=th[k]||0;
-        chuanTong+=chuanMuc[m.ma];coTong+=coMuc[m.ma];
-      });
-      const mucTieu=Math.min(chuanTong,coTong);
-      const gan={};let daGan=0;
-      MUC.forEach(m=>{gan[m.ma]=Math.min(chuanMuc[m.ma],coMuc[m.ma]);daGan+=gan[m.ma]});
-      let con=mucTieu-daGan;
-      for(const m of MUC){if(con<=0)break;const them=Math.min(con,coMuc[m.ma]-gan[m.ma]);gan[m.ma]+=them;con-=them}
-      MUC.forEach(m=>{TT.maTran[b.key+"|"+d.ma+"|"+m.ma]=gan[m.ma]});
+  DANG.forEach(d=>TT.baiList.forEach(b=>MUC.forEach(m=>{TT.maTran[b.key+"|"+d.ma+"|"+m.ma]=0})));
+  dsDang.forEach(d=>{
+    const coBai=TT.baiList.map(b=>MUC.reduce((a,m)=>a+(th[b.key+"|"+d.ma+"|"+m.ma]||0),0));
+    const tongCo=coBai.reduce((a,b)=>a+b,0);
+    if(!tongCo)return; // đề cương không có câu phần này -> ma trận phần này trống, báo rõ ở tinhMaTran/sinh đề
+    let mucTieu=Math.min(chuanTongDang[d.ma]||0,tongCo);
+    if(mucTieu<=0)mucTieu=Math.min(1,tongCo); // đảm bảo phần có câu thì ma trận có ít nhất 1 câu
+    let ganBai=null;
+    if(laCK){
+      const dsGK=TT.baiList.map((b,i)=>nhomBai(b)==="GK"?i:-1).filter(i=>i>=0);
+      const dsSau=TT.baiList.map((b,i)=>nhomBai(b)==="SAU"?i:-1).filter(i=>i>=0);
+      const coGK=dsGK.reduce((a,i)=>a+coBai[i],0),coSau=dsSau.reduce((a,i)=>a+coBai[i],0);
+      if(coGK>0&&coSau>0){
+        let mucGK=Math.min(coGK,Math.max(0,Math.round(mucTieu*0.3)));
+        let mucSau=Math.min(coSau,mucTieu-mucGK);
+        let thieu=mucTieu-mucGK-mucSau;
+        if(thieu>0){const them=Math.min(thieu,coGK-mucGK);mucGK+=them;thieu-=them}
+        if(thieu>0){const them=Math.min(thieu,coSau-mucSau);mucSau+=them;thieu-=them}
+        ganBai=TT.baiList.map(()=>0);
+        const gGK=phanBoCoTran(dsGK.map(i=>coBai[i]),mucGK,dsGK.map(i=>coBai[i]));
+        dsGK.forEach((bi,k)=>ganBai[bi]=gGK[k]);
+        const gSau=phanBoCoTran(dsSau.map(i=>coBai[i]),mucSau,dsSau.map(i=>coBai[i]));
+        dsSau.forEach((bi,k)=>ganBai[bi]=gSau[k]);
+      }
+    }
+    if(!ganBai)ganBai=phanBoCoTran(coBai,mucTieu,coBai);
+    TT.baiList.forEach((b,i)=>{
+      const coMuc=MUC.map(m=>th[b.key+"|"+d.ma+"|"+m.ma]||0);
+      const ganMuc=phanBoCoTran(coMuc,ganBai[i],coMuc);
+      MUC.forEach((m,k)=>{TT.maTran[b.key+"|"+d.ma+"|"+m.ma]=ganMuc[k]});
     });
   });
   veMaTran();
@@ -1803,7 +1847,7 @@ function veBangTongHopCau(){
     }).join("")+"<td><b>"+qs.length+"</b></td><td>"+coDA+"/"+qs.length+"</td></tr>";
   });
   h+="</table></div>";
-  h+="<div class='ghi'>Ma trận ở bước 2 đã tự áp theo số câu đã có của từng bài (mỗi ô không vượt quá số câu thực có; số chuẩn 7991/TN là khung tham chiếu — bài nào thiếu câu so với chuẩn app báo rõ ở bước 2). Đáp án gắn kèm lấy nguyên văn trong đề cương, giữ nguyên 100%; câu chưa có đáp án ghi rõ để giáo viên bổ sung, app không tự bịa.</div>";
+  h+="<div class='ghi'>Ma trận ở bước 2 được <b>dựng từ chính các câu hỏi trên</b> (số câu từng bài × từng phần × từng mức độ lấy từ câu hỏi thực có; tổng số câu từng phần mặc định theo chuẩn cấu trúc môn/7991/TN trong phạm vi số câu đã có, phân bổ về các bài có câu của phần đó; mỗi ô không vượt quá số câu thực có; phần nào đề cương thiếu/không có câu app báo rõ ở bước 2). Đáp án gắn kèm lấy nguyên văn trong đề cương, giữ nguyên 100%; câu chưa có đáp án ghi rõ để giáo viên bổ sung, app không tự bịa.</div>";
   // Chi tiết từng câu đã gắn, theo bài -> từng phần, kèm đáp án
   h+="<details style='margin-top:8px'><summary>Chi tiết từng câu đã gắn theo bài và từng phần (kèm đáp án)</summary>";
   TT.baiList.forEach(b=>{
@@ -1893,19 +1937,52 @@ function chonCauCoSan(){
   const loi=$("loiSinh"),ok=$("okSinh");
   loi.classList.remove("hien");ok.classList.remove("hien");
   if(!TT.mucDC.length){loi.textContent="Chưa có đề cương (bước 3).";loi.classList.add("hien");return}
-  const {tongCau}=tinhMaTran();
-  if(!tongCau){loi.textContent="Ma trận chưa có câu nào. Hãy chọn số câu ở bước 2.";loi.classList.add("hien");return}
   const pool=bocTachCauHoiCoSan();
+  pool.forEach(q=>{const bk=TT.ganCauTay[khoaCau(q)];if(bk){const b=TT.baiList.find(x=>x.key===bk);if(b){q.baiKey=b.key;q.bai=b.b;q.ganTay=true}}});
   TT.khoCauCoSan=pool;
   if(!pool.length){loi.textContent="Không tìm thấy câu hỏi có sẵn nào trong đề cương. App nhận diện câu bắt đầu bằng “Câu N.” kèm phương án A–D, ý a)–d) hoặc dòng “Đáp án:”. Hãy kiểm tra lại đề cương, hoặc chuyển sang chế độ Sinh câu mới bằng AI (cần key Gemini).";loi.classList.add("hien");return}
+  // ĐẢM BẢO PHẢI CÓ CÂU HỎI: ma trận trống hoặc có phần (trong cấu trúc môn) ma trận chưa có câu
+  // mà đề cương có câu của phần đó thì DỰNG LẠI ma trận từ câu hỏi trong đề cương trước khi chọn
+  let daDungLaiMaTran=false;
+  {
+    const th0=tongHopCauCoSan();
+    const mtDang={},coDang={};
+    dangHienTai().forEach(d=>{mtDang[d.ma]=0;coDang[d.ma]=0;TT.baiList.forEach(b=>MUC.forEach(m=>{const k=b.key+"|"+d.ma+"|"+m.ma;mtDang[d.ma]+=TT.maTran[k]||0;coDang[d.ma]+=th0[k]||0}))});
+    const tongMT=Object.values(mtDang).reduce((a,b)=>a+b,0);
+    const phanTrongCoCau=dangHienTai().filter(d=>coDang[d.ma]>0&&mtDang[d.ma]===0);
+    if(tongMT===0||phanTrongCoCau.length){apMaTranTheoCauCoSan();daDungLaiMaTran=true}
+  }
+  const {tongCau}=tinhMaTran();
+  if(!tongCau){loi.textContent="Ma trận vẫn chưa có câu nào dù đề cương có "+pool.length+" câu hỏi. Hãy kiểm tra lại phạm vi bài ở bước 1 (câu hỏi phải thuộc các bài trong phạm vi đề) hoặc gắn tay các câu chưa gắn được bài ở bước 3.";loi.classList.add("hien");return}
   const {de,baoCao}=chonCauCoSanTheoMaTran(pool);
+  // Tự bổ sung: phần nào đề cương có câu mà đề chưa có câu phần đó thì lấy câu của phần đó
+  // (ưu tiên câu có đáp án, thuộc bài trong phạm vi) tới số câu chuẩn của phần — không để đề trống phần
+  const daDungSet=new Set([].concat(de.NL,de.DS,de.TLN,de.TL));
+  const boSungPhan=[];
+  dangHienTai().forEach(d=>{
+    if(de[d.ma].length>0)return;
+    const ung=pool.filter(q=>q.dang===d.ma&&q.baiKey&&!daDungSet.has(q)).sort((a,b)=>(a.thieuDapAn?1:0)-(b.thieuDapAn?1:0));
+    const can=Math.min(soCauChuanHienTai()[d.ma]||1,ung.length);
+    for(let k=0;k<can;k++){de[d.ma].push(ung[k]);daDungSet.add(ung[k]);if(ung[k].thieuDapAn)baoCao.thieuDapAn.push(ung[k]);(ung[k].canhBao||[]).forEach(cb=>baoCao.canhBao.push({q:ung[k],cb}))}
+    if(can>0)boSungPhan.push(tenPhanHienTai(d.ma)+" ("+can+" câu)");
+  });
+  const tongChonSauBoSung=de.NL.length+de.DS.length+de.TLN.length+de.TL.length;
+  if(!tongChonSauBoSung){loi.textContent="Không chọn được câu nào từ đề cương dù đề cương có "+pool.length+" câu hỏi — các câu chưa gắn được vào bài nào trong phạm vi đề. Hãy gắn tay các câu ở bước 3 (mục “Câu hỏi chưa gắn được bài”) rồi chọn lại.";loi.classList.add("hien");return}
   TT.de=de;
   TT.canhBaoDapAn=baoCao.canhBao;
   veDe();
   const demDang=ma=>pool.filter(q=>q.dang===ma).length;
   const tongChon=de.NL.length+de.DS.length+de.TLN.length+de.TL.length;
   let h="✅ Đã chọn <b>"+tongChon+" câu có sẵn trong đề cương</b> (không cần key): "+DANG.filter(d=>de[d.ma].length).map(d=>tenPhanHienTai(d.ma)+" "+de[d.ma].length+" câu").join(" · ")+".";
-  h+="<br>Đề cương có tổng "+pool.length+" câu hỏi có sẵn (Nhiều lựa chọn: "+demDang("NL")+", Đúng–Sai: "+demDang("DS")+", Trả lời ngắn: "+demDang("TLN")+", Tự luận: "+demDang("TL")+").";
+  h+="<br>Đề cương có tổng "+pool.length+" câu hỏi có sẵn (Nhiều lựa chọn: "+demDang("NL")+", Đúng–Sai: "+demDang("DS")+", Trả lời ngắn: "+demDang("TLN")+", Tự luận: "+demDang("TL")+"). Ma trận được dựng từ chính các câu hỏi này (từng bài × từng phần × từng mức độ).";
+  if(daDungLaiMaTran)h+="<br>ℹ️ Ma trận trước đó trống/thiếu phần nên app đã <b>dựng lại ma trận từ câu hỏi trong đề cương</b> trước khi chọn câu — giáo viên xem lại bảng ma trận ở bước 2.";
+  if(boSungPhan.length)h+="<br>ℹ️ App đã tự bổ sung câu cho phần còn trống (đề cương có câu của phần đó): "+boSungPhan.join("; ")+".";
+  {
+    const phanTrongThat=dangHienTai().filter(d=>de[d.ma].length===0);
+    if(phanTrongThat.length)h+="<br>⚠️ <b>Phần sau vẫn trống vì đề cương không có câu của phần đó:</b> "+phanTrongThat.map(d=>tenPhanHienTai(d.ma)).join("; ")+". Giáo viên bổ sung câu vào đề cương hoặc chuyển sang chế độ Sinh câu mới bằng AI cho phần này.";
+    const ngoaiCT=DANG.filter(d=>!dangHienTai().some(x=>x.ma===d.ma)&&demDang(d.ma)>0);
+    if(ngoaiCT.length)h+="<br>ℹ️ Đề cương có "+ngoaiCT.map(d=>demDang(d.ma)+" câu "+d.ten).join(", ")+" nhưng cấu trúc đề của môn "+TT.mon+" lớp "+TT.lop+" không có phần này nên không đưa vào đề.";
+  }
   if(baoCao.thieu.length){
     const gom={};
     baoCao.thieu.forEach(t=>{const k="Bài "+t.bai.b+". "+t.bai.t+" — "+tenPhanHienTai(t.dang)+", mức "+tenMucMa(t.mucDo);gom[k]=(gom[k]||0)+1});
