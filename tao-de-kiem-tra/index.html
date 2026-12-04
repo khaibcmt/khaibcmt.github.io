@@ -26,6 +26,7 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 select,input[type=text],input[type=password],input[type=number],textarea{font-family:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--vien);border-radius:8px;background:#fff;color:#17352c}
 select:focus,input:focus,textarea:focus{outline:2px solid var(--xanh);border-color:var(--xanh)}
 textarea{width:100%;min-height:110px;resize:vertical}
+#keyGemini.an-key{-webkit-text-security:disc;text-security:disc;font-family:monospace;letter-spacing:1px}
 button{font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border:none;border-radius:9px;cursor:pointer;background:var(--xanh);color:#fff;transition:.15s}
 button:hover{background:var(--xanh2)}
 button.phu{background:#e7f2ee;color:var(--xanh2);border:1.5px solid var(--vien)}
@@ -149,7 +150,8 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <div class="ghi">Phạm vi bài mặc định theo PPCT Trường THPT Mang Thít 2026–2027 (bộ Kết nối tri thức) cho 2 môn nạp sẵn; giáo viên tải PPCT lên thì app dùng PPCT đó thay thế. Chuẩn Công văn 7991 (lớp 10–11): Trắc nghiệm khách quan 7 điểm (Nhiều lựa chọn 3 + Đúng–Sai 2 + Trả lời ngắn 2) + Tự luận 3 điểm; mức độ Biết 40% / Hiểu 30% / Vận dụng 30%. <b>Cấu trúc theo nhóm môn đã chốt:</b> nhóm 1 (Toán, Vật lí, Hoá học, Sinh học, Địa lí) đủ 3 phần + tự luận; nhóm 2 (Lịch sử, KTPL, CNNN, CNCN, Tin học) <b>không có Phần III trả lời ngắn — Phần 3 là Tự luận</b>, điểm trả lời ngắn chuyển sang Đúng–Sai theo chú thích CV 7991 (Nhiều lựa chọn 3 + Đúng–Sai 4 + Tự luận 3); Tiếng Anh 10 câu 1 phần; Ngữ văn tự luận; Quốc phòng 6+2+2; Thể dục 5+2; HĐTN 5 câu/chủ đề. <b>Lớp 12 theo cấu trúc đề thi TN THPT (QĐ 764), không có tự luận</b> — ví dụ Sinh học: Phần I 18 câu nhiều lựa chọn + Phần II 4 câu Đúng–Sai + Phần III 6 câu trả lời ngắn (50 phút); Công nghệ nông nghiệp: Phần I 24 câu + Phần II 4 câu, không có Phần III. Môn nào cấu trúc TN không có Phần III thì ma trận/đề/hồ sơ chỉ có Phần I + Phần II. Số câu trên ma trận được tự động gắn theo chuẩn ngay khi hiện bảng (giáo viên chỉnh tay nếu muốn). Riêng đề cuối kì: kiến thức đã kiểm tra giữa kì khoảng 30% số điểm, kiến thức sau giữa kì khoảng 70% — app tự phân bổ và hiển thị rõ tỉ lệ trên ma trận.</div>
 <div class="hang" style="margin-top:12px">
 <div class="o" style="flex:1;min-width:260px"><label>Key Gemini của giáo viên — có thể dán NHIỀU key để app tự xoay vòng khi key lỗi/hết hạn mức (lưu trên trình duyệt này, không gửi đi nơi khác ngoài Google)</label>
-<textarea id="keyGemini" rows="3" placeholder="Dán key Gemini vào đây — nhiều key thì mỗi key 1 dòng hoặc ngăn cách bằng dấu phẩy"></textarea></div>
+<textarea id="keyGemini" class="an-key" rows="3" autocomplete="off" spellcheck="false" placeholder="Dán key Gemini vào đây — nhiều key thì mỗi key 1 dòng hoặc ngăn cách bằng dấu phẩy"></textarea></div>
+<button class="phu" id="btnHienKey" type="button">👁 Hiện key</button>
 <button class="phu" id="btnKiemKey">Kiểm tra key</button>
 <span id="trangThaiKey" class="ghi" style="margin:0"></span>
 </div>
@@ -1642,7 +1644,8 @@ function khoiTao(){
   if($("btnXuatZip"))$("btnXuatZip").onclick=xuatZipTronBo;
   $("btnSinhDe").onclick=sinhDe;
   $("hienNguon").onchange=veDe;
-  $("btnKiemKey").onclick=async()=>{
+  $("btnHienKey").onclick=()=>{const o=$("keyGemini");const an=o.classList.toggle("an-key");$("btnHienKey").textContent=an?"👁 Hiện key":"🙈 Ẩn key"};
+$("btnKiemKey").onclick=async()=>{
     const dsKey=layDanhSachKey();const el=$("trangThaiKey");
     if(!dsKey.length){el.textContent="Chưa dán key.";return}
     el.textContent="Đang kiểm tra "+dsKey.length+" key…";TT.cacheModel={};TT.model=null;TT.dsModel=null;TT.keyIdx=0;
