@@ -132,7 +132,7 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <div class="ghi">PPCT tải lên được lưu trên trình duyệt này theo môn + lớp, lần sau mở app vẫn dùng lại được. Giáo viên trường khác/môn khác: chọn “Môn khác (tự nhập)” ở trên, nhập tên môn, tải PPCT của mình lên là dựng được ma trận — không bị khóa vào môn/trường nạp sẵn.</div>
 </div>
 <div class="khung" id="khungYCCD">
-<h3>🎯 Tải yêu cầu cần đạt / tài liệu môn học lên</h3>
+<h3>🎯 Yêu cầu cần đạt — app tự lấy từ PPCT (chỉ nhập tay khi PPCT chưa có)</h3>
 <div class="hang">
 <div class="o" style="flex:1;min-width:240px"><label>File yêu cầu cần đạt / tài liệu (.docx, .pdf, .xlsx, .txt, ảnh)</label><input type="file" id="fileYCCD" accept=".docx,.pdf,.xlsx,.xls,.txt,.png,.jpg,.jpeg,.webp"></div>
 <button class="phu" id="btnDocYCCD">Đọc file</button>
@@ -144,11 +144,12 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <span id="trangThaiYCCD" class="ghi" style="margin:0"></span>
 </div>
 <div class="loi" id="loiYCCD"></div>
+<div class="ghi">Bản đặc tả tự dùng yêu cầu cần đạt có sẵn trong PPCT (dữ liệu nạp sẵn theo chương, hoặc file PPCT tải lên có cột yêu cầu cần đạt từng bài/chương) — giáo viên không cần nhập tay. Khung này chỉ để bổ sung/ghi đè khi PPCT chưa có yêu cầu cần đạt.</div>
 </div>
 <div class="ghi">Phạm vi bài mặc định theo PPCT Trường THPT Mang Thít 2026–2027 (bộ Kết nối tri thức) cho 2 môn nạp sẵn; giáo viên tải PPCT lên thì app dùng PPCT đó thay thế. Chuẩn Công văn 7991 (lớp 10–11): Trắc nghiệm khách quan 7 điểm (Nhiều lựa chọn 3 + Đúng–Sai 2 + Trả lời ngắn 2) + Tự luận 3 điểm; mức độ Biết 40% / Hiểu 30% / Vận dụng 30%. <b>Cấu trúc theo nhóm môn đã chốt:</b> nhóm 1 (Toán, Vật lí, Hoá học, Sinh học, Địa lí) đủ 3 phần + tự luận; nhóm 2 (Lịch sử, KTPL, CNNN, CNCN, Tin học) <b>không có Phần III trả lời ngắn — Phần 3 là Tự luận</b>, điểm trả lời ngắn chuyển sang Đúng–Sai theo chú thích CV 7991 (Nhiều lựa chọn 3 + Đúng–Sai 4 + Tự luận 3); Tiếng Anh 10 câu 1 phần; Ngữ văn tự luận; Quốc phòng 6+2+2; Thể dục 5+2; HĐTN 5 câu/chủ đề. <b>Lớp 12 theo cấu trúc đề thi TN THPT (QĐ 764), không có tự luận</b> — ví dụ Sinh học: Phần I 18 câu nhiều lựa chọn + Phần II 4 câu Đúng–Sai + Phần III 6 câu trả lời ngắn (50 phút); Công nghệ nông nghiệp: Phần I 24 câu + Phần II 4 câu, không có Phần III. Môn nào cấu trúc TN không có Phần III thì ma trận/đề/hồ sơ chỉ có Phần I + Phần II. Số câu trên ma trận được tự động gắn theo chuẩn ngay khi hiện bảng (giáo viên chỉnh tay nếu muốn). Riêng đề cuối kì: kiến thức đã kiểm tra giữa kì khoảng 30% số điểm, kiến thức sau giữa kì khoảng 70% — app tự phân bổ và hiển thị rõ tỉ lệ trên ma trận.</div>
 <div class="hang" style="margin-top:12px">
-<div class="o" style="flex:1;min-width:260px"><label>Key Gemini của giáo viên (lưu trên trình duyệt này, không gửi đi nơi khác ngoài Google)</label>
-<input type="password" id="keyGemini" placeholder="Dán key Gemini vào đây"></div>
+<div class="o" style="flex:1;min-width:260px"><label>Key Gemini của giáo viên — có thể dán NHIỀU key để app tự xoay vòng khi key lỗi/hết hạn mức (lưu trên trình duyệt này, không gửi đi nơi khác ngoài Google)</label>
+<textarea id="keyGemini" rows="3" placeholder="Dán key Gemini vào đây — nhiều key thì mỗi key 1 dòng hoặc ngăn cách bằng dấu phẩy"></textarea></div>
 <button class="phu" id="btnKiemKey">Kiểm tra key</button>
 <span id="trangThaiKey" class="ghi" style="margin:0"></span>
 </div>
@@ -172,7 +173,7 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 </section>
 
 <section class="buoc" id="buoc3" style="display:none">
-<h2><span class="so">3</span> Đưa đề cương lên — app chỉ lấy trong đề cương</h2>
+<h2><span class="so">3</span> Đưa đề cương lên — app tự gắn nội dung vào từng bài, chỉ lấy trong đề cương</h2>
 <div class="hang">
 <div class="o" style="flex:1;min-width:240px"><label>File đề cương (.docx, .pdf, .txt, ảnh)</label><input type="file" id="fileDeCuong" accept=".docx,.pdf,.xlsx,.xls,.txt,.png,.jpg,.jpeg,.webp"></div>
 <button class="phu" id="btnDocFile">Đọc file</button>
@@ -180,10 +181,12 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <div class="o" style="margin-top:10px"><label>Hoặc dán nội dung đề cương vào đây</label>
 <textarea id="txtDeCuong" placeholder="Dán nội dung đề cương (ghi rõ từng Bài / từng mục)…"></textarea></div>
 <div class="hang" style="margin-top:10px">
-<button id="btnChiaMuc">Chia đề cương thành mục + gắn vào bài</button>
+<button id="btnChiaMuc">Chia đề cương thành mục + tự gắn vào từng bài</button>
+<button class="phu" id="btnTaiDeCuongDaGan">⬇ Tải đề cương đã gắn theo bài (.doc)</button>
 <span id="trangThaiDC" class="ghi" style="margin:0"></span>
 </div>
 <div class="loi" id="loiDC"></div>
+<div class="ghi">Tải file lên (hoặc dán chữ rồi bấm nút) là app <b>tự chia đề cương thành mục và tự gắn nội dung vào từng bài</b> — khớp theo số bài, tên bài, từ khoá nội dung của bài và thứ tự mục trong đề cương so với thứ tự bài trong PPCT. Đề cương không ghi tiêu đề theo bài thì app tự chọn từng đoạn nội dung khớp nhất với từng bài. Giáo viên chỉ kiểm tra lại các mục đã tự gắn và chỉnh tay nếu cần. Bài nào đề cương không có nội dung khớp thì app báo rõ và để trống — không bịa nội dung ngoài đề cương.</div>
 <div id="danhSachMuc"></div>
 </section>
 
@@ -203,7 +206,9 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <section class="buoc" id="buoc5" style="display:none">
 <h2><span class="so">5</span> Xuất bộ hồ sơ Word</h2>
 <div class="hang">
-<button id="btnXuatHoSo">⬇ Tải trọn bộ hồ sơ (.doc)</button>
+<button id="btnXuatZip">⬇ Tải ZIP trọn bộ (ma trận + đặc tả + đề + đáp án + đề cương đã gắn)</button>
+<button class="phu" id="btnXuatHoSo">Tải trọn bộ hồ sơ 1 file (.doc)</button>
+<button class="phu" id="btnXuatDeCuongDaGan">Đề cương đã gắn theo bài</button>
 <button class="phu" id="btnXuatMaTran">Ma trận</button>
 <button class="phu" id="btnXuatDacTa">Bản đặc tả</button>
 <button class="phu" id="btnXuatDe">Đề kiểm tra</button>
@@ -585,7 +590,7 @@ function capNhatChuanTheoLop(){
     }
   }
 }
-let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},mucDC:[],ganMuc:{},de:null,model:null,truong:"",giaoVien:"",dungTuan:false,tuanTu:1,tuanDen:35,tietTuan:2,duLieuTuyChinh:{}};
+let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},mucDC:[],ganMuc:{},ganMucLyDo:{},ganThuCong:{},keyIdx:0,cacheModel:{},hinhDC:{},hinhTrongFile:{},de:null,model:null,truong:"",giaoVien:"",dungTuan:false,tuanTu:1,tuanDen:35,tietTuan:2,duLieuTuyChinh:{}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function diemCau(d){
@@ -627,7 +632,7 @@ function layBaiList(){
       const pv=b.pv||[];
       if(!(loai==="TX"||pv.includes(loai)))return;
       const tw=tuanMap[b.b]||{};
-      const item={ci,chuong:c.ten,yccd:c.yccd,b:b.b,t:b.t,s:b.s,hk:b.hk,pv:pv,tuanBD:tw.tuanBD,tuanKT:tw.tuanKT,key:mon+"|"+lop+"|"+b.b};
+      const item={ci,chuong:c.ten,yccd:b.yccd||c.yccd,b:b.b,t:b.t,s:b.s,hk:b.hk,pv:pv,tuanBD:tw.tuanBD,tuanKT:tw.tuanKT,key:mon+"|"+lop+"|"+b.b};
       if(TT.dungTuan&&isFinite(TT.tuanTu)&&isFinite(TT.tuanDen)){
         if(item.tuanBD==null||item.tuanKT<TT.tuanTu||item.tuanBD>TT.tuanDen)return;
       }
@@ -662,6 +667,7 @@ function hienMaTran(cuon){
   capNhatChuanTheoLop();
   if(!duLieu||!TT.baiList.length){TT.maTran={};veMaTran();if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});return}
   tuPhanBo(); // tự động gắn số câu theo chuẩn ngay khi hiện ma trận (lớp 12: cấu trúc TN; lớp 10-11: 7991)
+  if(TT.mucDC.length){tuDongGanMuc();veDanhSachMuc();veMaTran()} // đổi phạm vi bài thì tự gắn lại mục đề cương (bài đã chỉnh tay giữ nguyên)
   if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});
 }
 function veMaTran(){
@@ -841,21 +847,98 @@ function tuPhanBo(){
   veMaTran();
 }
 // ===== ĐỀ CƯƠNG =====
+// ===== ĐỌC CÔNG THỨC (OMML) + HÌNH ẢNH TRONG FILE WORD — giữ cấu trúc như Tronde =====
+// Chuyển OMML (Equation trong Word) thành chữ có cấu trúc: phân số (tử)/(mẫu), mũ ^(...), chỉ số _(...),
+// căn √(...), ngoặc hệ {dòng 1; dòng 2}, ma trận [hàng 1; hàng 2] — không trích chữ phẳng làm mất cấu trúc.
+function ommlThanhChu(node){
+  if(!node)return "";
+  const ten=node.nodeName||"";
+  const con=[...(node.childNodes||[])];
+  const timCon=(tenCon)=>con.find(c=>c.nodeName===tenCon);
+  const chuCon=(tenCon)=>{const c=timCon(tenCon);return c?ommlThanhChu(c):""};
+  const attr=(n,tenAttr)=>{try{return n&&n.getAttribute?n.getAttribute(tenAttr):null}catch(e){return null}};
+  if(ten==="m:t")return node.textContent||"";
+  if(ten==="m:f")return "("+chuCon("m:num")+")/("+chuCon("m:den")+")";
+  if(ten==="m:sSup")return chuCon("m:e")+"^("+chuCon("m:sup")+")";
+  if(ten==="m:sSub")return chuCon("m:e")+"_("+chuCon("m:sub")+")";
+  if(ten==="m:sSubSup")return chuCon("m:e")+"_("+chuCon("m:sub")+")^("+chuCon("m:sup")+")";
+  if(ten==="m:rad"){const deg=chuCon("m:deg");return deg?"√["+deg+"]("+chuCon("m:e")+")":"√("+chuCon("m:e")+")"}
+  if(ten==="m:d"){
+    const pr=timCon("m:dPr");let mo="(",dong=")";
+    if(pr){const b=[...(pr.childNodes||[])].find(c=>c.nodeName==="m:begChr");const e=[...(pr.childNodes||[])].find(c=>c.nodeName==="m:endChr");if(b)mo=attr(b,"m:val")||mo;if(e)dong=attr(e,"m:val")||dong}
+    return mo+chuCon("m:e")+dong;
+  }
+  if(ten==="m:m")return "["+con.filter(c=>c.nodeName==="m:mr").map(r=>[...(r.childNodes||[])].filter(c=>c.nodeName==="m:e").map(ommlThanhChu).join(" ")).join("; ")+"]";
+  if(ten==="m:eqArr")return con.filter(c=>c.nodeName==="m:e").map(ommlThanhChu).join("; ");
+  if(ten==="m:func")return chuCon("m:fName")+"("+chuCon("m:e")+")";
+  if(ten==="m:limLow")return chuCon("m:e")+"_("+chuCon("m:lim")+")";
+  if(ten==="m:limUp")return chuCon("m:e")+"^("+chuCon("m:lim")+")";
+  if(ten==="m:nary"){const pr=timCon("m:naryPr");let chr="∑";if(pr){const c=[...(pr.childNodes||[])].find(x=>x.nodeName==="m:chr");if(c)chr=attr(c,"m:val")||chr}return chr+"_("+chuCon("m:sub")+")^("+chuCon("m:sup")+") "+chuCon("m:e")}
+  if(ten==="m:acc"||ten==="m:bar"||ten==="m:groupChr"||ten==="m:borderBox"||ten==="m:box"||ten==="m:phant")return chuCon("m:e");
+  return con.map(ommlThanhChu).join("");
+}
+function chuCuaNode(node,layHinh){
+  // Đi theo thứ tự tài liệu: chữ thường (w:t) + công thức OMML (m:oMath) + hình ảnh (a:blip -> token [Hình Hn])
+  let out="";
+  const di=(n)=>{
+    if(!n)return;
+    const ten=n.nodeName||"";
+    if(ten==="m:oMath"||ten==="m:oMathPara"){out+=ommlThanhChu(n);return}
+    if(ten==="w:t"){out+=n.textContent||"";return}
+    if(ten==="a:blip"){const rid=n.getAttribute?n.getAttribute("r:embed"):null;const tok=layHinh?layHinh(rid):"";if(tok)out+=tok;return}
+    if(ten==="w:tab"){out+="\t";return}
+    if(ten==="w:br"||ten==="w:cr"){out+="\n";return}
+    [...(n.childNodes||[])].forEach(di);
+  };
+  di(node);
+  return out;
+}
+function thayHinh(html){
+  return String(html||"").replace(/\[Hình (H\d+)\]/g,(m,id)=>{const src=TT.hinhDC&&TT.hinhDC[id];return src?"<img src='"+src+"' alt='Hình "+id+"' style='max-width:100%;height:auto;display:block;margin:6px auto'>":m});
+}
 async function docFileThanhChu(f){
+  TT.hinhTrongFile={};
   const ten=f.name.toLowerCase();
   if(ten.endsWith(".txt"))return await f.text();
   if(ten.endsWith(".docx")){
     const zip=await JSZip.loadAsync(await f.arrayBuffer());
     const xml=await zip.file("word/document.xml").async("string");
     const doc=new DOMParser().parseFromString(xml,"text/xml");
+    // Quan hệ hình ảnh: rId -> đường dẫn file ảnh trong gói .docx
+    const relMap={};
+    try{
+      const relFile=zip.file("word/_rels/document.xml.rels");
+      if(relFile){
+        const relDoc=new DOMParser().parseFromString(await relFile.async("string"),"text/xml");
+        [...relDoc.getElementsByTagName("Relationship")].forEach(r=>{relMap[r.getAttribute("Id")]=r.getAttribute("Target")});
+      }
+    }catch(e){}
+    let soHinh=0;
+    const layHinh=(rid)=>{
+      if(!rid||!relMap[rid])return "";
+      const target=String(relMap[rid]).replace(/^\.\.\//,"").replace(/^\//,"");
+      const path=target.startsWith("word/")?target:"word/"+target;
+      const entry=zip.file(path)||zip.file(target);
+      if(!entry)return "";
+      soHinh++;const id="H"+soHinh;
+      TT.hinhTrongFile[id]={entry,path};
+      return " [Hình "+id+"] ";
+    };
     const body=doc.getElementsByTagName("w:body")[0];
     const lines=[];
-    const textOf=node=>[...node.getElementsByTagName("w:t")].map(t=>t.textContent).join("");
+    const textOf=node=>chuCuaNode(node,layHinh);
     if(body){[...body.childNodes].forEach(node=>{
       if(node.nodeName==="w:p"){const t=textOf(node);if(t.trim())lines.push(t)}
       else if(node.nodeName==="w:tbl"){[...node.getElementsByTagName("w:tr")].forEach(tr=>{const cells=[...tr.getElementsByTagName("w:tc")].map(tc=>textOf(tc).trim());if(cells.join("").trim())lines.push(cells.join(" | "))})}
     })}else{
       [...doc.getElementsByTagName("w:p")].forEach(p=>{const t=textOf(p);if(t.trim())lines.push(t)});
+    }
+    // Nạp dữ liệu ảnh thành data URI để hiển thị trên màn hình và xuất Word
+    for(const id of Object.keys(TT.hinhTrongFile)){
+      const {entry,path}=TT.hinhTrongFile[id];
+      const ext=(path.split(".").pop()||"png").toLowerCase();
+      const mime=ext==="jpg"||ext==="jpeg"?"image/jpeg":ext==="gif"?"image/gif":ext==="bmp"?"image/bmp":"image/png";
+      try{TT.hinhTrongFile[id]="data:"+mime+";base64,"+(await entry.async("base64"))}catch(e){TT.hinhTrongFile[id]=""}
     }
     return lines.join("\n");
   }
@@ -877,10 +960,10 @@ async function docFileThanhChu(f){
     return lines.join("\n");
   }
   if(/\.(png|jpe?g|webp)$/.test(ten)){
-    const key=layKey();if(!key)throw new Error("Đọc file từ ảnh cần key Gemini (bước 1).");
+    if(!layDanhSachKey().length)throw new Error("Đọc file từ ảnh cần key Gemini (bước 1).");
     const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
-    const model=await timModel(key);
-    return await goiGemini(key,model,[{text:"Chép lại toàn bộ nội dung chữ trong ảnh này, giữ nguyên cấu trúc từng dòng, từng cột (ngăn cách các cột bằng dấu |). Chỉ trả về nội dung đã chép."},{inline_data:{mime_type:f.type,data:b64}}]);
+    const kq=await goiGeminiXoayKey([{text:"Chép lại toàn bộ nội dung trong ảnh này, giữ nguyên cấu trúc từng dòng, từng cột (ngăn cách các cột bằng dấu |). Công thức phải giữ đúng cấu trúc: phân số ghi (tử)/(mẫu), mũ ghi ^(...), chỉ số ghi _(...), căn ghi √(...), hệ phương trình ghi {dòng 1; dòng 2}. Hình vẽ/sơ đồ trong ảnh ghi [Hình ảnh trong tài liệu]. Chỉ trả về nội dung đã chép."},{inline_data:{mime_type:f.type,data:b64}}]);
+    return kq.txt;
   }
   throw new Error("Định dạng chưa hỗ trợ. Dùng .docx, .pdf, .xlsx, .xls, .txt hoặc ảnh.");
 }
@@ -891,18 +974,97 @@ async function docFileDeCuong(){
   $("trangThaiDC").textContent="Đang đọc file…";
   try{
     $("txtDeCuong").value=await docFileThanhChu(f);
-    $("trangThaiDC").textContent="Đã đọc file: "+f.name+" ("+$("txtDeCuong").value.length+" ký tự). Bấm “Chia đề cương thành mục”.";
+    chiaMucDeCuong(); // tự chia mục + tự gắn vào từng bài ngay khi tải lên
+    const chua=TT.baiList.filter(b=>!TT.ganMuc[b.key]);
+    $("trangThaiDC").textContent="Đã đọc file: "+f.name+" ("+$("txtDeCuong").value.length+" ký tự). Đã tự chia "+TT.mucDC.length+" mục và tự gắn "+(TT.baiList.length-chua.length)+"/"+TT.baiList.length+" bài."+(chua.length?" Còn "+chua.length+" bài chưa khớp được mục nào trong đề cương: "+chua.map(b=>"Bài "+b.b).join(", ")+" — kiểm tra lại bên dưới hoặc bổ sung đề cương.":"");
   }catch(e){loi.textContent="Không đọc được file: "+e.message;loi.classList.add("hien");$("trangThaiDC").textContent=""}
 }
-function chiaMucDeCuong(){
-  const txt=$("txtDeCuong").value.trim();
-  const loi=$("loiDC");loi.classList.remove("hien");
-  if(txt.length<50){loi.textContent="Nội dung đề cương quá ngắn hoặc trống.";loi.classList.add("hien");return}
+// ===== TỰ ĐỘNG GẮN MỤC ĐỀ CƯƠNG VÀO TỪNG BÀI =====
+// Chấm điểm khớp giữa 1 bài (PPCT) và 1 mục đề cương theo: số bài "Bài N", nguyên tên bài,
+// tỉ lệ từ khoá tên bài trong tiêu đề/nội dung mục, thứ tự mục so với thứ tự bài.
+const TU_DUNG_GAN=new Set(["va","cua","o","trong","cho","cac","mot","so","ve","voi","la","duoc","the","co","khong","nhung","nay","do","tu","den","theo","khi","de","bi","thi","ma","neu","bai","chuong","phan","muc"]);
+function tuKhoaBai(t){
+  return [...new Set(chuanHoaTenMon(t).split(" ").filter(w=>w.length>=3&&!TU_DUNG_GAN.has(w)))];
+}
+// Trọng số từ khoá: từ có trong tên nhiều bài (vd "chăn nuôi", "vật nuôi") ít phân biệt -> trọng số thấp;
+// từ chỉ có ở 1-2 bài (vd "phương thức", "bảo quản") phân biệt mạnh -> trọng số cao.
+function trongSoTuKhoa(){
+  const df={};
+  TT.baiList.forEach(b=>{tuKhoaBai(b.t).forEach(w=>{df[w]=(df[w]||0)+1})});
+  const ts={};Object.keys(df).forEach(w=>{ts[w]=1/Math.sqrt(df[w])});
+  return ts;
+}
+function diemKhopBaiMuc(b,m,iBai,nBai,iMuc,nMuc,ts){
+  ts=ts||trongSoTuKhoa();
+  const tdCh=chuanHoaTenMon(m.tieuDe),ndCh=chuanHoaTenMon(m.noiDung);
+  // Mục ghi rõ "Bài M" trong tiêu đề mà M khác bài đang xét -> tuyệt đối không gắn (chặn gắn nhầm mục của bài khác)
+  const mSoBaiTD=tdCh.match(/\bbai\s*0*(\d+)\b/);
+  if(mSoBaiTD&&parseInt(mSoBaiTD[1])!==b.b)return{diem:0,lyDo:[]};
+  let diem=0;const lyDo=[];let duDieuKien=false;
+  if(mSoBaiTD){diem+=1000;duDieuKien=true;lyDo.push("khớp số bài trong tiêu đề mục")}
+  else{
+    const dongDau=chuanHoaTenMon((m.noiDung||"").split("\n")[0]);
+    const mSoBaiDau=dongDau.length<200?dongDau.match(/\bbai\s*0*(\d+)\b/):null;
+    if(mSoBaiDau&&parseInt(mSoBaiDau[1])!==b.b)return{diem:0,lyDo:[]};
+    if(mSoBaiDau){diem+=700;duDieuKien=true;lyDo.push("khớp số bài ở đầu nội dung mục")}
+  }
+  const tenCh=chuanHoaTenMon(b.t);
+  if(tenCh.length>=10&&tdCh.includes(tenCh)){diem+=500;duDieuKien=true;lyDo.push("tiêu đề mục chứa nguyên tên bài")}
+  else if(tenCh.length>=10&&ndCh.slice(0,600).includes(tenCh)){diem+=350;duDieuKien=true;lyDo.push("đầu mục chứa nguyên tên bài")}
+  const tk=tuKhoaBai(b.t);
+  if(tk.length){
+    const tdSet=new Set(tdCh.split(" ")),ndSet=new Set(ndCh.split(" "));
+    let tongTS=0,khopTDw=0,khopNDw=0,khopTD=0,khopND=0,tuDacTrungThieu=false;
+    tk.forEach(w=>{const tr=ts[w]||1;tongTS+=tr;if(tdSet.has(w)){khopTDw+=tr;khopTD++}if(ndSet.has(w)){khopNDw+=tr;khopND++}});
+    const tiLeTD=tongTS?khopTDw/tongTS:0,tiLeND=tongTS?khopNDw/tongTS:0;
+    diem+=tiLeTD*400+tiLeND*150;
+    // Từ đặc trưng của bài (chiếm >= 30% trọng số tên bài) mà vắng mặt trong cả tiêu đề lẫn nội dung mục -> không gắn theo từ khoá
+    tk.forEach(w=>{if(tongTS&&(ts[w]||1)/tongTS>=0.3&&!tdSet.has(w)&&!ndSet.has(w))tuDacTrungThieu=true});
+    if(!tuDacTrungThieu){
+      if(tiLeTD>=0.5){duDieuKien=true;lyDo.push("khớp tên bài ("+khopTD+"/"+tk.length+" từ khoá trong tiêu đề mục)")}
+      else if(tiLeND>=0.5&&tiLeTD>=0.15){duDieuKien=true;lyDo.push("khớp từ khoá nội dung bài ("+khopND+"/"+tk.length+" từ trong nội dung mục)")}
+    }
+  }
+  if(nBai>1&&nMuc>1){
+    const lech=Math.abs(iBai/(nBai-1)-iMuc/(nMuc-1));
+    diem+=Math.max(0,1-lech)*60;
+  }
+  return{diem:duDieuKien?diem:0,lyDo};
+}
+// Gán toàn cục: cặp điểm cao nhất được gắn trước; mục đã dùng cho bài khác bị trừ 120 điểm
+// (trừ khớp số bài mạnh >= 700) để ưu tiên mục riêng cho từng bài nhưng mục theo chương vẫn gắn được nhiều bài.
+// Bài giáo viên đã chỉnh tay (TT.ganThuCong) được giữ nguyên, không tự gắn đè.
+function tuDongGanMuc(){
+  const ts=trongSoTuKhoa();
+  const baiCanGan=TT.baiList.filter(b=>!(b.key in TT.ganThuCong));
+  baiCanGan.forEach(b=>{delete TT.ganMuc[b.key];delete TT.ganMucLyDo[b.key]});
+  const cap=[];
+  baiCanGan.forEach(b=>{
+    const iBai=TT.baiList.indexOf(b);
+    TT.mucDC.forEach((m,iMuc)=>{
+      const r=diemKhopBaiMuc(b,m,iBai,TT.baiList.length,iMuc,TT.mucDC.length,ts);
+      if(r.diem>0)cap.push({b,m,diem:r.diem,lyDo:r.lyDo});
+    });
+  });
+  cap.sort((x,y)=>y.diem-x.diem);
+  const mucDaDung=new Set(Object.values(TT.ganMuc));
+  const laMucChuong=m=>/^(chuong|phan|chu de)\b/.test(chuanHoaTenMon(m.tieuDe));
+  cap.forEach(c=>{
+    if(TT.ganMuc[c.b.key])return;
+    // Mục cấp chương chứa nội dung nhiều bài nên chỉ trừ nhẹ 40 điểm khi gắn tiếp cho bài khác cùng chương
+    const eff=c.diem-((mucDaDung.has(c.m.id)&&c.diem<700)?(laMucChuong(c.m)?40:120):0);
+    if(eff>=150){TT.ganMuc[c.b.key]=c.m.id;TT.ganMucLyDo[c.b.key]=c.lyDo.join("; ")||"khớp nội dung";mucDaDung.add(c.m.id)}
+  });
+  return TT.baiList.filter(b=>!TT.ganMuc[b.key]);
+}
+// Tách đề cương thành các mục theo tiêu đề (Bài/Chương/Phần/Mục/Chủ đề/dòng đánh số)
+function tachMucDeCuong(txt){
   const dong=txt.split(/\n/).map(s=>s.trim()).filter(s=>s.length>0);
   const reTieuDe=/^(bài\s*\d+|chương\s*[\divxIVX]+|phần\s*[\divxIVX]+|mục\s*\d+|chủ đề\s*\d+|[IVX]+\.\s|\d+\.\s+[A-ZÀ-Ỹ])/i;
   const muc=[];let cur=null;
   dong.forEach(d=>{
-    if(reTieuDe.test(d)&&d.length<160){cur={id:"M"+(muc.length+1),tieuDe:d,noiDung:d};muc.push(cur)}
+    const dSach=d.replace(/^[\s\-•*+>#]+/,"");
+    if(reTieuDe.test(dSach)&&d.length<160){cur={id:"M"+(muc.length+1),tieuDe:dSach,noiDung:dSach};muc.push(cur)}
     else if(cur){cur.noiDung+="\n"+d}
     else{cur={id:"M1",tieuDe:"Phần mở đầu",noiDung:d};muc.push(cur)}
   });
@@ -910,32 +1072,69 @@ function chiaMucDeCuong(){
     muc.length=0;
     txt.split(/\n\s*\n/).forEach((p,i)=>{p=p.trim();if(p)muc.push({id:"M"+(i+1),tieuDe:p.slice(0,80),noiDung:p})});
   }
-  TT.mucDC=muc;
-  // tự gắn: khớp "Bài N" trong tiêu đề mục
-  TT.ganMuc={};
-  TT.baiList.forEach(b=>{
-    const re=new RegExp("bài\\s*0*"+b.b+"\\b","i");
-    const m=muc.find(x=>re.test(x.tieuDe))||muc.find(x=>re.test(x.noiDung.slice(0,200)));
-    if(m)TT.ganMuc[b.key]=m.id;
+  return muc;
+}
+// Đề cương TỔNG HỢP (gộp nhiều bài, không tách sẵn từng bài): tách theo mục/đoạn rồi gắn từng đoạn
+// vào ĐÚNG BÀI + ĐÚNG NỘI DUNG của bài đó theo từ khoá nội dung (nội dung nguyên văn, không bịa thêm).
+// Mục ghi rõ "Bài M" thì gắn thẳng cho bài M; đoạn không có số bài thì chấm điểm nội dung với từng bài.
+function chiaMucTheoBaiTuKhoa(txt){
+  const ts=trongSoTuKhoa();
+  const theoBai={};
+  const themDoan=(b,d)=>{(theoBai[b.key]=theoBai[b.key]||[]).push(d)};
+  tachMucDeCuong(txt).forEach(sec=>{
+    const mSo=chuanHoaTenMon(sec.tieuDe).match(/\bbai\s*0*(\d+)\b/);
+    const baiSo=mSo?TT.baiList.find(b=>b.b===parseInt(mSo[1])):null;
+    if(baiSo){themDoan(baiSo,sec.noiDung);return}
+    let doan=sec.noiDung.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+    if(doan.length<2)doan=sec.noiDung.split(/\n/).map(s=>s.trim()).filter(Boolean);
+    doan.forEach(d=>{
+      const fake={tieuDe:d.split("\n")[0].slice(0,160),noiDung:d};
+      let best=null,bestDiem=0;
+      TT.baiList.forEach((b,i)=>{
+        const r=diemKhopBaiMuc(b,fake,i,TT.baiList.length,0,1,ts);
+        if(r.diem>bestDiem){bestDiem=r.diem;best=b}
+      });
+      if(best&&bestDiem>=150)themDoan(best,d);
+    });
   });
+  const muc=[],gan={},lyDo={};
+  TT.baiList.forEach(b=>{
+    const ds=theoBai[b.key];
+    if(ds&&ds.length){const id="M"+(muc.length+1);muc.push({id,tieuDe:"Bài "+b.b+". "+b.t+" (tự chọn từ đề cương)",noiDung:ds.join("\n")});gan[b.key]=id;lyDo[b.key]="tự chọn "+ds.length+" đoạn nội dung khớp nội dung bài"}
+  });
+  return{muc,gan,lyDo};
+}
+function chiaMucDeCuong(){
+  const txt=$("txtDeCuong").value.trim();
+  const loi=$("loiDC");loi.classList.remove("hien");
+  if(txt.length<50){loi.textContent="Nội dung đề cương quá ngắn hoặc trống.";loi.classList.add("hien");return}
+  TT.mucDC=tachMucDeCuong(txt);
+  TT.hinhDC=TT.hinhTrongFile||{};
+  TT.ganMuc={};TT.ganMucLyDo={};TT.ganThuCong={};
+  let chua=tuDongGanMuc();
+  if(chua.length&&TT.baiList.length){ // còn bài chưa gắn: thử cách chọn đoạn nội dung theo từ khoá, cách nào gắn được nhiều bài hơn thì dùng
+    const kq2=chiaMucTheoBaiTuKhoa(txt);
+    if(Object.keys(kq2.gan).length>TT.baiList.length-chua.length){TT.mucDC=kq2.muc;TT.ganMuc=kq2.gan;TT.ganMucLyDo=kq2.lyDo;chua=TT.baiList.filter(b=>!TT.ganMuc[b.key])}
+  }
   veDanhSachMuc();veMaTran();
-  const chua=TT.baiList.filter(b=>!TT.ganMuc[b.key]);
-  $("trangThaiDC").textContent="Đã chia "+muc.length+" mục. Gắn tự động "+(TT.baiList.length-chua.length)+"/"+TT.baiList.length+" bài."+(chua.length?" Còn "+chua.length+" bài chưa có mục đề cương (ô hồng ở ma trận) — chọn mục thủ công bên dưới hoặc bổ sung đề cương.":"");
+  $("trangThaiDC").textContent="Đã chia "+TT.mucDC.length+" mục. Tự gắn "+(TT.baiList.length-chua.length)+"/"+TT.baiList.length+" bài (khớp theo số bài, tên bài, từ khoá nội dung và thứ tự mục)."+(chua.length?" Còn "+chua.length+" bài chưa khớp được mục nào trong đề cương: "+chua.map(b=>"Bài "+b.b+". "+b.t).join("; ")+" — app để trống các bài này, không bịa nội dung ngoài đề cương; giáo viên chọn mục thủ công bên dưới hoặc bổ sung đề cương.":" Giáo viên kiểm tra lại các mục đã tự gắn bên dưới, chỉnh tay nếu cần.");
   $("buoc4").style.display="block";
 }
 function veDanhSachMuc(){
   let h="<details open><summary>Các mục đề cương ("+TT.mucDC.length+") và gắn mục cho từng bài</summary>";
   TT.mucDC.forEach(m=>{h+=`<div class='mucdc'><b>${m.id}.</b> ${esc(m.tieuDe)} <span class='ghi'>(${m.noiDung.length} ký tự)</span></div>`});
-  h+="<div style='margin-top:12px'><b>Gắn mục đề cương cho từng bài:</b></div>";
+  h+="<div style='margin-top:12px'><b>Gắn mục đề cương cho từng bài:</b> <span class='ghi'>app đã tự gắn theo số bài, tên bài, từ khoá nội dung và thứ tự mục — giáo viên kiểm tra lại, chỉnh tay nếu cần.</span></div>";
   TT.baiList.forEach(b=>{
+    const daGan=TT.ganMuc[b.key];
+    const nhan=daGan?`<span class='chip' style='font-size:11px'>✓ Đã gắn ${daGan}${TT.ganThuCong[b.key]?" (giáo viên chọn)":" — "+esc(TT.ganMucLyDo[b.key]||"tự gắn")}</span>`:`<span class='chip do' style='font-size:11px'>⚠ Chưa gắn — đề cương chưa có nội dung khớp bài này</span>`;
     h+=`<div class='hang' style='margin-top:6px;align-items:center'><span style='min-width:300px;font-size:13px'><b>Bài ${b.b}.</b> ${esc(b.t)}</span><select onchange='ganMucThuCong("${b.key}",this.value)'><option value=''>— Chưa gắn (trống) —</option>`;
     TT.mucDC.forEach(m=>{h+=`<option value='${m.id}' ${TT.ganMuc[b.key]===m.id?"selected":""}>${m.id}. ${esc(m.tieuDe.slice(0,60))}</option>`});
-    h+="</select></div>";
+    h+="</select>"+nhan+"</div>";
   });
   h+="</details>";
   $("danhSachMuc").innerHTML=h;
 }
-function ganMucThuCong(key,val){if(val)TT.ganMuc[key]=val;else delete TT.ganMuc[key];veMaTran()}
+function ganMucThuCong(key,val){TT.ganThuCong[key]=val;if(val)TT.ganMuc[key]=val;else delete TT.ganMuc[key];veMaTran();veDanhSachMuc()}
 // ===== PPCT TẢI LÊN + YÊU CẦU CẦN ĐẠT (mở cho giáo viên trường khác/môn khác) =====
 function luuHoSo(){
   try{localStorage.setItem("tdk_ho_so",JSON.stringify({truong:TT.truong||"",giaoVien:TT.giaoVien||"",tietTuan:TT.tietTuan||2}))}catch(e){}
@@ -1007,11 +1206,17 @@ function phanTichPPCT(text){
       }
       if(!s)s=tietThuBD?(tietThuKT-tietThuBD+1):2;
       if(s<1)s=1;if(s>20)s=20;
-      const baiMoi={b:soBai,t:tenBai||("Bài "+soBai),s:s,hk:hkHienTai,pv:[]};
+      // Cột yêu cầu cần đạt từng bài trong PPCT (ô chữ dài sau ô Bài, không phải số/tiết/tuần)
+      let yccdBai="";
+      if(idxBai>=0){
+        const cellYCCD=cells.slice(idxBai+1).find(c=>c.length>25&&!/^\d+$/.test(c)&&!/tiết|tuần/i.test(c));
+        if(cellYCCD)yccdBai=cellYCCD.replace(/^yêu cầu cần đạt\s*[:\-]?\s*/i,"").trim();
+      }
+      const baiMoi={b:soBai,t:tenBai||("Bài "+soBai),s:s,hk:hkHienTai,pv:[],yccd:yccdBai};
       if(tuanBD){baiMoi.tuanBD=tuanBD;baiMoi.tuanKT=tuanKT||tuanBD;baiMoi.tuanCoDinh=true}
       if(tietThuBD){baiMoi.tietThuBD=tietThuBD;baiMoi.tietThuKT=tietThuKT||tietThuBD}
       const daCo=cur.bai.find(x=>x.b===soBai);
-      if(daCo){daCo.s+=s;if(baiMoi.tietThuKT)daCo.tietThuKT=baiMoi.tietThuKT;if(baiMoi.tuanKT)daCo.tuanKT=baiMoi.tuanKT}
+      if(daCo){daCo.s+=s;if(baiMoi.tietThuKT)daCo.tietThuKT=baiMoi.tietThuKT;if(baiMoi.tuanKT)daCo.tuanKT=baiMoi.tuanKT;if(yccdBai&&!daCo.yccd)daCo.yccd=yccdBai}
       else cur.bai.push(baiMoi);
       return;
     }
@@ -1034,7 +1239,7 @@ function phanTichPPCT(text){
       cum+=(b.s||1);
     });
   });
-  ds.forEach(c=>{if(!c.yccd)c.yccd="Theo yêu cầu cần đạt của chương trình môn học (giáo viên tải yêu cầu cần đạt lên ở khung 🎯 để gắn chi tiết vào bản đặc tả)."});
+  ds.forEach(c=>{if(!c.yccd)c.yccd="Theo yêu cầu cần đạt của chương trình môn học (PPCT chưa có cột yêu cầu cần đạt — giáo viên bổ sung ở khung 🎯 nếu muốn chi tiết)."});
   return{chuong:ds};
 }
 function veXemTruocPPCT(duLieu){
@@ -1099,9 +1304,19 @@ function ganYCCD(){
   docThongTinBuoc1();
   const loi=$("loiYCCD");loi.classList.remove("hien");
   const txt=$("txtYCCD").value.trim();
-  if(txt.length<20){loi.textContent="Nội dung yêu cầu cần đạt quá ngắn hoặc trống.";loi.classList.add("hien");return}
   const {duLieu}=layDuLieuMon();
   if(!duLieu){loi.textContent="Chưa có dữ liệu PPCT cho môn/lớp đã chọn. Hãy tải PPCT lên trước.";loi.classList.add("hien");return}
+  if(txt.length<20){
+    // Ô trống: app tự lấy yêu cầu cần đạt có sẵn trong PPCT (nạp sẵn hoặc file tải lên) — không bắt nhập tay
+    const soChuongCoYCCD=duLieu.chuong.filter(c=>c.yccd&&!/^Theo yêu cầu cần đạt của chương trình/.test(c.yccd)).length;
+    const soBaiCoYCCD=duLieu.chuong.reduce((a,c)=>a+c.bai.filter(b=>b.yccd).length,0);
+    if(soChuongCoYCCD||soBaiCoYCCD){
+      $("trangThaiYCCD").textContent="✅ App đã tự lấy yêu cầu cần đạt từ PPCT ("+soBaiCoYCCD+" bài có yêu cầu cần đạt riêng, "+soChuongCoYCCD+" chương có yêu cầu cần đạt) gắn vào bản đặc tả — giáo viên không cần nhập tay. Chỉ dán bổ sung vào ô trên nếu muốn ghi đè.";
+      if(TT.baiList.length){TT.baiList=layBaiList();veMaTran()}
+      return;
+    }
+    loi.textContent="PPCT hiện tại chưa có yêu cầu cần đạt. Hãy dán yêu cầu cần đạt vào ô trên (chia theo chương) rồi bấm gắn.";loi.classList.add("hien");return;
+  }
   const dong=txt.split(/\n/).map(s=>s.trim()).filter(s=>s.length>0);
   const reChuong=/^(chương|phần|chủ đề)\s*(?:[\divxIVX]+\s*[\.:]?|mở đầu\b|[\.:])\s*(.*)$/i;
   const khoi=[];let cur=null;
@@ -1126,20 +1341,25 @@ function ganYCCD(){
   if(TT.baiList.length){TT.baiList=layBaiList();veMaTran()}
 }
 // ===== GEMINI =====
-function layKey(){return ($("keyGemini").value||"").trim()}
+function layDanhSachKey(){
+  const raw=($("keyGemini")?$("keyGemini").value:"")||"";
+  return [...new Set(raw.split(/[\n,;]+/).map(s=>s.trim()).filter(s=>s.length>=10))];
+}
+function layKey(){const ds=layDanhSachKey();return ds[TT.keyIdx||0]||ds[0]||""}
+function cheKey(k){return k?"••••"+String(k).slice(-4):""}
 async function timModel(key){
-  if(TT.model)return TT.model;
-  if(!TT.dsModel){
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?key="+encodeURIComponent(key)+"&pageSize=100");
-    if(!r.ok)throw new Error("Key không hợp lệ hoặc bị từ chối (HTTP "+r.status+")");
-    const j=await r.json();
-    const ds=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&!/tts|image|embedding|aqa|transcribe|omni/i.test(m.name)).map(m=>m.name.replace("models/",""));
-    const uuTien=["gemini-flash-latest","gemini-3.5-flash-lite","gemini-3.5-flash","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-flash-lite-latest","gemini-pro-latest","gemini-2.5-pro"];
-    TT.dsModel=[...uuTien.filter(u=>ds.includes(u)),...ds.filter(x=>!uuTien.includes(x))];
-    TT.modelIdx=0;
-  }
-  if(TT.modelIdx>=TT.dsModel.length)throw new Error("Key này không có model sinh chữ khả dụng (các model đều bị chặn hoặc hết hạn mức).");
-  TT.model=TT.dsModel[TT.modelIdx];
+  TT.cacheModel=TT.cacheModel||{};
+  const cache=TT.cacheModel[key];
+  if(cache&&cache.model){TT.dsModel=cache.dsModel;TT.modelIdx=cache.modelIdx;TT.model=cache.model;return TT.model}
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?key="+encodeURIComponent(key)+"&pageSize=100");
+  if(!r.ok){const e=new Error("Key không hợp lệ hoặc bị từ chối (HTTP "+r.status+")");e.maLoi="KEY_LOI";throw e}
+  const j=await r.json();
+  const ds=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&!/tts|image|embedding|aqa|transcribe|omni/i.test(m.name)).map(m=>m.name.replace("models/",""));
+  const uuTien=["gemini-flash-latest","gemini-3.5-flash-lite","gemini-3.5-flash","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-flash-lite-latest","gemini-pro-latest","gemini-2.5-pro"];
+  const dsModel=[...uuTien.filter(u=>ds.includes(u)),...ds.filter(x=>!uuTien.includes(x))];
+  if(!dsModel.length){const e=new Error("Key này không có model sinh chữ khả dụng (các model đều bị chặn hoặc hết hạn mức).");e.maLoi="KEY_LOI";throw e}
+  TT.cacheModel[key]={dsModel,modelIdx:0,model:dsModel[0]};
+  TT.dsModel=dsModel;TT.modelIdx=0;TT.model=dsModel[0];
   return TT.model;
 }
 async function goiGemini(key,model,parts,jsonMode){
@@ -1148,24 +1368,50 @@ async function goiGemini(key,model,parts,jsonMode){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
   if(!r.ok){
     const t=await r.text();
-    // Model bị chặn theo key (404/no longer available) -> tự chuyển model kế tiếp
+    // Model bị chặn theo key (404/no longer available) -> tự chuyển model kế tiếp của cùng key
     if((r.status===404||/no longer available|not_found/i.test(t))&&TT.dsModel&&TT.modelIdx<TT.dsModel.length-1){
       TT.modelIdx++;TT.model=TT.dsModel[TT.modelIdx];
+      if(TT.cacheModel&&TT.cacheModel[key]){TT.cacheModel[key].modelIdx=TT.modelIdx;TT.cacheModel[key].model=TT.model}
       return goiGemini(key,TT.model,parts,jsonMode);
     }
-    throw new Error("Gemini lỗi HTTP "+r.status+": "+t.slice(0,300));
+    const e=new Error("Gemini lỗi HTTP "+r.status+": "+t.slice(0,300));
+    e.maLoi=(r.status===429||r.status===403)?"HET_HAN_MUC":(r.status===404?"HET_MODEL":"LOI_KHAC");
+    throw e;
   }
   const j=await r.json();
   const txt=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join("");
-  if(!txt)throw new Error("Gemini không trả nội dung (có thể bị chặn an toàn hoặc hết hạn mức).");
+  if(!txt){const e=new Error("Gemini không trả nội dung (có thể bị chặn an toàn hoặc hết hạn mức).");e.maLoi="HET_HAN_MUC";throw e}
   return txt;
+}
+// Gọi Gemini với XOAY VÒNG KEY: key lỗi/hết hạn mức (429, 403)/model không khả dụng -> tự chuyển key tiếp theo,
+// không dừng giữa chừng; báo rõ key nào đang dùng/lỗi (che key, chỉ hiện 4 ký tự cuối).
+async function goiGeminiXoayKey(parts,jsonMode,baoTrangThai){
+  const dsKey=layDanhSachKey();
+  if(!dsKey.length)throw new Error("Chưa dán key Gemini ở bước 1.");
+  const loiTungKey=[];
+  for(let vong=0;vong<dsKey.length;vong++){
+    const i=(TT.keyIdx+vong)%dsKey.length;
+    const key=dsKey[i];
+    try{
+      const model=await timModel(key);
+      if(baoTrangThai)baoTrangThai("Đang dùng key "+(i+1)+"/"+dsKey.length+" ("+cheKey(key)+") · model "+model);
+      const txt=await goiGemini(key,model,parts,jsonMode);
+      TT.keyIdx=i;
+      return{txt,model,keyIdx:i};
+    }catch(e){
+      loiTungKey.push("Key "+(i+1)+" ("+cheKey(key)+"): "+e.message);
+      if(e.maLoi&&e.maLoi!=="HET_HAN_MUC"&&e.maLoi!=="HET_MODEL"&&e.maLoi!=="KEY_LOI")throw e;
+      if(baoTrangThai&&vong<dsKey.length-1)baoTrangThai("⚠️ Key "+(i+1)+" ("+cheKey(key)+") lỗi: "+String(e.message).slice(0,120)+" — tự chuyển sang key tiếp theo…");
+    }
+  }
+  throw new Error("Tất cả "+dsKey.length+" key đều lỗi:\n"+loiTungKey.join("\n"));
 }
 function moTaMucDo(m){return {B:"Biết (nhận biết, nhắc lại kiến thức)",H:"Hiểu (giải thích, phân tích, so sánh)",VD:"Vận dụng (áp dụng vào tình huống, bài tập, thực tiễn)"}[m]}
 function dungPrompt(dangMa,spec){
   const tenDang={NL:"trắc nghiệm nhiều lựa chọn (4 phương án A, B, C, D, chỉ 1 đáp án đúng)",DS:"trắc nghiệm Đúng – Sai (1 ngữ cảnh + 4 ý, mỗi ý đúng hoặc sai)",TLN:"trắc nghiệm trả lời ngắn (đáp án là một số/cụm từ ngắn)",TL:"tự luận (kèm gợi ý đáp án chấm theo ý)"}[dangMa];
   const ctNhom=cauTrucNhom();
   let p="Bạn là giáo viên "+TT.mon+" lớp "+TT.lop+(dungCauTrucTN()?" soạn câu hỏi theo cấu trúc đề thi tốt nghiệp THPT (Quyết định 764), "+tenPhanHienTai(dangMa):(nhomCauTruc()==="NGU_VAN"&&laLop12()?" soạn câu hỏi theo cấu trúc đề thi tốt nghiệp THPT môn Ngữ văn (tự luận: đọc hiểu + viết)":" soạn câu hỏi kiểm tra theo Công văn 7991 và cấu trúc đề đã chốt theo môn"+(ctNhom?" ("+ctNhom.ten+")":"")))+". Hãy soạn câu hỏi dạng "+tenDang+".\n\n";
-  p+="QUY TẮC BẮT BUỘC:\n- CHỈ được dùng nội dung trong ĐỀ CƯƠNG dưới đây. TUYỆT ĐỐI không đưa kiến thức ngoài đề cương, không bịa số liệu ngoài đề cương.\n- Mỗi câu hỏi phải gắn mã nguồn là ID của mục đề cương chứa nội dung đó.\n- Soạn ĐÚNG số câu yêu cầu cho từng bài và từng mức độ. Nếu một mục đề cương không đủ nội dung để soạn đủ số câu, hãy soạn số câu tối đa có thể và ghi rõ vào trường \"thieu\".\n- Câu hỏi rõ ràng, đáp án chính xác, phương án nhiễu hợp lí. Tiếng Việt chuẩn.\n\n";
+  p+="QUY TẮC BẮT BUỘC:\n- CHỈ được dùng nội dung trong ĐỀ CƯƠNG dưới đây. TUYỆT ĐỐI không đưa kiến thức ngoài đề cương, không bịa số liệu ngoài đề cương.\n- Mỗi câu hỏi phải gắn mã nguồn là ID của mục đề cương chứa nội dung đó.\n- Soạn ĐÚNG số câu yêu cầu cho từng bài và từng mức độ. Nếu một mục đề cương không đủ nội dung để soạn đủ số câu, hãy soạn số câu tối đa có thể và ghi rõ vào trường \"thieu\".\n- Câu hỏi rõ ràng, đáp án chính xác, phương án nhiễu hợp lí. Tiếng Việt chuẩn.\n- Công thức trong đề cương được ghi dạng chữ có cấu trúc: phân số (tử)/(mẫu), mũ ^(...), chỉ số _(...), căn √(...), hệ phương trình {dòng 1; dòng 2}. Khi soạn câu hỏi có công thức, giữ đúng dạng ghi này.\n- Ký hiệu [Hình Hn] trong đề cương là hình ảnh đính kèm: chỉ soạn câu hỏi dựa trên phần chữ mô tả hình, và ghi [Hình Hn] vào câu hỏi để giáo viên chèn đúng hình đó.\n\n";
   p+="ĐỀ CƯƠNG (nguồn duy nhất được dùng):\n";
   const mucDung=[...new Set(spec.map(s=>s.mucId))];
   mucDung.forEach(id=>{const m=TT.mucDC.find(x=>x.id===id);if(m)p+="\n["+m.id+"] "+m.tieuDe+"\n"+m.noiDung+"\n"});
@@ -1179,9 +1425,9 @@ function dungPrompt(dangMa,spec){
   return p;
 }
 async function sinhDe(){
-  const key=layKey();const loi=$("loiSinh"),ok=$("okSinh");
+  const dsKey=layDanhSachKey();const loi=$("loiSinh"),ok=$("okSinh");
   loi.classList.remove("hien");ok.classList.remove("hien");
-  if(!key){loi.textContent="Chưa dán key Gemini ở bước 1.";loi.classList.add("hien");return}
+  if(!dsKey.length){loi.textContent="Chưa dán key Gemini ở bước 1.";loi.classList.add("hien");return}
   if(!TT.mucDC.length){loi.textContent="Chưa có đề cương (bước 3).";loi.classList.add("hien");return}
   const {tongCau}=tinhMaTran();
   if(!tongCau){loi.textContent="Ma trận chưa có câu nào. Hãy chọn số câu ở bước 2.";loi.classList.add("hien");return}
@@ -1196,15 +1442,15 @@ async function sinhDe(){
   const tien=$("thanhTien");tien.style.display="block";const thanh=tien.firstElementChild;
   const de={NL:[],DS:[],TLN:[],TL:[]};const ghiChuThieu=[];
   try{
-    const model=await timModel(key);
     const dangCo=DANG.filter(d=>TT.baiList.some(b=>MUC.some(m=>(TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0)>0)));
     for(let i=0;i<dangCo.length;i++){
       const d=dangCo[i];
       const spec=[];
       TT.baiList.forEach(b=>MUC.forEach(m=>{const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;if(n>0)spec.push({bai:b.b,tenBai:b.t,mucDo:m.ma,mucId:TT.ganMuc[b.key],soCau:n})}));
-      $("trangThaiSinh").textContent="Đang sinh dạng "+d.ten+" ("+(i+1)+"/"+dangCo.length+") bằng model "+model+"…";
+      $("trangThaiSinh").textContent="Đang sinh dạng "+d.ten+" ("+(i+1)+"/"+dangCo.length+")…";
       thanh.style.width=Math.round(i/dangCo.length*100)+"%";
-      const txt=await goiGemini(key,model,[{text:dungPrompt(d.ma,spec)}],true);
+      const kqGemini=await goiGeminiXoayKey([{text:dungPrompt(d.ma,spec)}],true,(msg)=>{$("trangThaiSinh").textContent="Đang sinh dạng "+d.ten+" ("+(i+1)+"/"+dangCo.length+") — "+msg+"…"});
+      const txt=kqGemini.txt;
       let j;try{j=JSON.parse(txt)}catch(e){const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error("Gemini trả về không đúng định dạng JSON ở dạng "+d.ten);j=JSON.parse(m[0])}
       de[d.ma]=(j.cauHoi||[]).map(q=>{
         const md=String(q.mucDo||"").trim();
@@ -1258,7 +1504,7 @@ function veDe(){
     de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: <span class='dapan'>${esc(q.dapAn)}</span>${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
   if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
     de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
-  const el=$("ketQuaDe");el.innerHTML=h;el.style.display="block";
+  const el=$("ketQuaDe");el.innerHTML=thayHinh(h);el.style.display="block";
   el.scrollIntoView({behavior:"smooth"});
 }
 // ===== XUẤT WORD (.doc) =====
@@ -1331,7 +1577,37 @@ function deDoc(chiDapAn){
     if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
       de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
   }
-  return h;
+  return thayHinh(h);
+}
+function deCuongDaGanDoc(){
+  let h=(TT.truong?`<p style='text-align:center'><b>${esc(TT.truong)}</b></p>`:"")+`<h2>ĐỀ CƯƠNG ĐÃ GẮN THEO TỪNG BÀI — ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`;
+  h+=`<p style='text-align:center'>Bản tổng hợp do app tự tách nội dung đề cương giáo viên đưa lên và gắn vào từng bài (khớp theo số bài, tên bài và nội dung). Nội dung lấy nguyên văn trong đề cương; bài chưa có nội dung được ghi rõ để giáo viên bổ sung.</p>`;
+  let chuongCu=null;
+  TT.baiList.forEach(b=>{
+    if(b.chuong!==chuongCu){chuongCu=b.chuong;h+=`<p class='phan'>${esc(b.chuong)}</p>`}
+    const m=TT.mucDC.find(x=>x.id===TT.ganMuc[b.key]);
+    h+=`<p><b>Bài ${b.b}. ${esc(b.t)}</b>${m?" <i>(nguồn: mục "+m.id+" — "+esc(m.tieuDe)+")</i>":""}</p>`;
+    if(m)h+=m.noiDung.split("\n").map(d=>`<p>${esc(d)}</p>`).join("");
+    else h+=`<p><i>— Chưa có nội dung trong đề cương —</i></p>`;
+  });
+  const mucChuaGan=TT.mucDC.filter(m=>!Object.values(TT.ganMuc).includes(m.id));
+  if(mucChuaGan.length){
+    h+=`<p class='phan'>Mục đề cương chưa gắn vào bài nào (giáo viên kiểm tra lại)</p>`;
+    mucChuaGan.forEach(m=>{h+=`<p><b>${m.id}. ${esc(m.tieuDe)}</b></p>`+m.noiDung.split("\n").map(d=>`<p>${esc(d)}</p>`).join("")});
+  }
+  return thayHinh(h);
+}
+async function xuatZipTronBo(){
+  if(typeof JSZip==="undefined"){alert("Thư viện ZIP chưa tải được (cần mạng). Hãy thử lại.");return}
+  const zip=new JSZip();
+  const them=(ten,than)=>zip.file(ten,"\ufeff"+khungDoc(ten,than));
+  them(tenFile("MA_TRAN"),bangMaTranDoc(false));
+  them(tenFile("BAN_DAC_TA"),bangMaTranDoc(true));
+  them(tenFile("DE_KIEM_TRA"),deDoc(false));
+  them(tenFile("DAP_AN"),deDoc(true));
+  them(tenFile("DE_CUONG_DA_GAN"),deCuongDaGanDoc());
+  const blob=await zip.generateAsync({type:"blob"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=tenFile("HO_SO_TRON_BO").replace(/\.doc$/,".zip");a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 }
 function tenFile(goc){return goc+"_"+TT.mon.replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"")+"_"+TT.lop+"_"+TT.loai+".doc"}
 // ===== KHỞI TẠO =====
@@ -1342,7 +1618,7 @@ function khoiTao(){
   if($("tenGiaoVien"))$("tenGiaoVien").value=TT.giaoVien||"";
   if($("tietTuan"))$("tietTuan").value=TT.tietTuan||2;
   const keyCu=localStorage.getItem("tdk_gemini_key");if(keyCu)$("keyGemini").value=keyCu;
-  $("keyGemini").addEventListener("change",()=>localStorage.setItem("tdk_gemini_key",layKey()));
+  $("keyGemini").addEventListener("change",()=>localStorage.setItem("tdk_gemini_key",$("keyGemini").value));
   $("btnMaTran").onclick=hienMaTran;
   ["chonMon","chonLop","chonLoai","tuanTu","tuanDen","tietTuan"].forEach(id=>{const el=$(id);if(el)el.addEventListener("change",()=>{capNhatOMonKhac();if($("buoc2").style.display!=="none")hienMaTran(false)})});
   const dt=$("dungTuan");if(dt)dt.addEventListener("change",()=>{if($("buoc2").style.display!=="none")hienMaTran(false)});
@@ -1361,14 +1637,21 @@ function khoiTao(){
   ["diemNL","diemDS","diemTLN","diemTL"].forEach(id=>$(id).addEventListener("change",tinhMaTran));
   $("btnDocFile").onclick=docFileDeCuong;
   $("btnChiaMuc").onclick=chiaMucDeCuong;
+  if($("btnTaiDeCuongDaGan"))$("btnTaiDeCuongDaGan").onclick=()=>{if(!TT.mucDC.length){alert("Chưa có đề cương đã gắn (bước 3).");return}taiFile(tenFile("DE_CUONG_DA_GAN"),khungDoc("Đề cương đã gắn theo bài",deCuongDaGanDoc()))};
+  if($("btnXuatDeCuongDaGan"))$("btnXuatDeCuongDaGan").onclick=()=>{if(!TT.mucDC.length){alert("Chưa có đề cương đã gắn (bước 3).");return}taiFile(tenFile("DE_CUONG_DA_GAN"),khungDoc("Đề cương đã gắn theo bài",deCuongDaGanDoc()))};
+  if($("btnXuatZip"))$("btnXuatZip").onclick=xuatZipTronBo;
   $("btnSinhDe").onclick=sinhDe;
   $("hienNguon").onchange=veDe;
   $("btnKiemKey").onclick=async()=>{
-    const key=layKey();const el=$("trangThaiKey");
-    if(!key){el.textContent="Chưa dán key.";return}
-    el.textContent="Đang kiểm tra…";TT.model=null;
-    try{const m=await timModel(key);el.textContent="✅ Key dùng được. Model sinh chữ: "+m}
-    catch(e){el.textContent="❌ "+e.message}
+    const dsKey=layDanhSachKey();const el=$("trangThaiKey");
+    if(!dsKey.length){el.textContent="Chưa dán key.";return}
+    el.textContent="Đang kiểm tra "+dsKey.length+" key…";TT.cacheModel={};TT.model=null;TT.dsModel=null;TT.keyIdx=0;
+    const kq=[];
+    for(let i=0;i<dsKey.length;i++){
+      try{const m=await timModel(dsKey[i]);kq.push("Key "+(i+1)+" ("+cheKey(dsKey[i])+"): ✅ dùng được — model "+m)}
+      catch(e){kq.push("Key "+(i+1)+" ("+cheKey(dsKey[i])+"): ❌ "+e.message)}
+    }
+    el.innerHTML=kq.join("<br>");
   };
   $("btnXuatMaTran").onclick=()=>taiFile(tenFile("MA_TRAN"),khungDoc("Ma trận",bangMaTranDoc(false)));
   $("btnXuatDacTa").onclick=()=>taiFile(tenFile("BAN_DAC_TA"),khungDoc("Bản đặc tả",bangMaTranDoc(true)));
