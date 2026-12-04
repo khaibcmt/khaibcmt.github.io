@@ -1568,7 +1568,10 @@ function phanLoaiMucDoCau(noiDung){
 function tachKhoiCauHoi(txt){
   const khoi=[];let cur=null;
   const reCau=/^\s*(?:Câu|Bài tập|Question)\s*0*(\d+)\s*[\.:\)]\s*/i;
-  String(txt||"").split(/\n/).forEach(d=>{
+  // File Word trích chữ hay dính 2 câu trên 1 dòng ("...nào? Câu 85 Về...") — tách mốc "Câu N"
+  // nằm giữa dòng (sau dấu kết câu . ? ! :) thành dòng riêng để không dính nội dung câu khác vào thân câu
+  const txtSach=String(txt||"").replace(/([.?!:]\s+)((?:Câu|Bài tập|Question)\s*0*\d+\s*(?:[\.:\)]\s*|\s+)(?=[A-ZÀ-ỸĐ0-9]))/gi,"$1\n$2");
+  txtSach.split(/\n/).forEach(d=>{
     const m=d.match(reCau);
     if(m){cur={so:parseInt(m[1]),dong:[d]};khoi.push(cur)}
     else if(cur)cur.dong.push(d);
@@ -1576,7 +1579,7 @@ function tachKhoiCauHoi(txt){
   if(khoi.length)return khoi;
   // Dự phòng: câu đánh số "1. 2. 3." không có chữ "Câu" — chỉ lấy khối có phương án/ý/dấu hỏi/đáp án
   const khoi2=[];let cur2=null;
-  String(txt||"").split(/\n/).forEach(d=>{
+  txtSach.split(/\n/).forEach(d=>{
     const m=d.match(/^\s*0*(\d+)\s*[\.\)]\s+\S/);
     if(m){cur2={so:parseInt(m[1]),dong:[d]};khoi2.push(cur2)}
     else if(cur2)cur2.dong.push(d);
@@ -1589,9 +1592,9 @@ function phanTichKhoiCau(khoi){
   if(!dong.length)return null;
   const reDapAn=/^(đáp án đúng|đáp án|đ\.a\.|đa|hướng dẫn chấm|gợi ý đáp án|gợi ý trả lời|trả lời)\s*[:\-–]\s*(.*)$/i;
   const reDapAnGiua=/^(.*?)\s+(đáp án đúng|đáp án|gợi ý đáp án)\s*[:\-–]\s*(.+)$/i;
-  const reGiaiThich=/^(giải thích|lời giải|hướng dẫn giải)\s*[:\-–]\s*(.*)$/i;
+  const reGiaiThich=/^(giải thích|lời giải|hướng dẫn giải|lý do)\s*[:\-–]\s*(.*)$/i;
   const rePA=/^\s*([A-D])\s*[\.\)]\s*(.+)$/;
-  const reY=/^\s*([a-d])\s*\)\s*(.+)$/;
+  const reY=/^\s*([a-z])\s*\)\s*(.+)$/;
   let dapAnRaw="",dapAnKieu="",giaiThich="";
   const dongSach=[];
   for(let i=0;i<dong.length;i++){
@@ -1630,6 +1633,9 @@ function phanTichKhoiCau(khoi){
     else dongStem2.push(d);
   });
   let stem=dongStem2.join(" ").replace(/^\s*(?:Câu|Bài tập|Question)\s*0*\d+\s*[\.:\)]\s*/i,"").replace(/^\s*0*\d+\s*[\.\)]\s+/,"").trim();
+  // Phòng thủ: nếu thân câu vẫn dính mốc "Câu N" của câu khác ở giữa thì cắt tại mốc đó,
+  // thân câu chỉ gồm đúng nội dung của câu này
+  stem=stem.split(/\s+(?:Câu|Bài tập|Question)\s*0*\d+\s*(?:[\.:\)]\s*|\s+(?=[A-ZÀ-ỸĐ]))/i)[0].trim();
   const soPA=Object.keys(phuongAn).length;
   let dang=null;
   if(soPA>=3)dang="NL";
@@ -1657,17 +1663,17 @@ function phanTichKhoiCau(khoi){
   }else if(dang==="DS"){
     q.nguCanh=stem;
     const verdict={};
-    let mm;const reV=/([a-d])\)\s*(đúng|sai|đ|s)\b/gi;
+    let mm;const reV=/([a-z])\)\s*(đúng|sai|đ|s)\b/gi;
     while((mm=reV.exec(dapAnRaw))!==null)verdict[mm[1].toLowerCase()]=/^(đúng|đ)$/i.test(mm[2]);
     if(!Object.keys(verdict).length&&dapAnRaw){
       const seq=dapAnRaw.split(/[\s,;–\-]+/).map(s=>s.trim().toLowerCase()).filter(s=>s==="đ"||s==="s"||s==="đúng"||s==="sai");
-      seq.forEach((s,i)=>{if(i<yDS.length)verdict["abcd"[i]]=(s==="đ"||s==="đúng")});
+      seq.forEach((s,i)=>{if(i<yDS.length)verdict[String.fromCharCode(97+i)]=(s==="đ"||s==="đúng")});
     }
-    q.y=yDS.map((y,i)=>{const k="abcd"[i];return{noiDung:y.noiDung,dungSai:(k in verdict)?verdict[k]:null}});
+    q.y=yDS.map((y,i)=>{const k=String.fromCharCode(97+i);return{noiDung:y.noiDung,dungSai:(k in verdict)?verdict[k]:null}});
     if(q.y.some(y=>y.dungSai===null))q.thieuDapAn=true;
     if(q.y.length>=3&&q.y.every(y=>y.dungSai===true))q.canhBao.push("cả "+q.y.length+" ý đều ghi Đúng — kiểm tra lại đáp án");
     if(q.y.length>=3&&q.y.every(y=>y.dungSai===false))q.canhBao.push("cả "+q.y.length+" ý đều ghi Sai — kiểm tra lại đáp án");
-    if(yDS.length!==4)q.canhBao.push("câu Đúng–Sai đọc được "+yDS.length+" ý (chuẩn là 4 ý)");
+    if(yDS.length!==4)q.canhBao.push("câu Đúng–Sai đọc được "+yDS.length+" ý (chuẩn cấu trúc là 4 ý a–d) — giáo viên kiểm tra và sửa lại câu này trong tài liệu");
   }else{
     q.cauHoi=stem;q.dapAn=dapAnRaw;
     if(!dapAnRaw)q.thieuDapAn=true;
@@ -1734,7 +1740,7 @@ function dapAnCauChu(q){
   if(q.dang==="NL")return q.dapAn?("Đáp án: "+q.dapAn):"Chưa có đáp án — giáo viên bổ sung";
   if(q.dang==="DS"){
     if(!q.y||q.y.some(y=>y.dungSai===null))return "Chưa có đáp án — giáo viên bổ sung";
-    return "Đáp án: "+q.y.map((y,i)=>"abcd"[i]+") "+(y.dungSai?"Đúng":"Sai")).join("; ");
+    return "Đáp án: "+q.y.map((y,i)=>String.fromCharCode(97+i)+") "+(y.dungSai?"Đúng":"Sai")).join("; ");
   }
   return q.dapAn?("Đáp án: "+q.dapAn):"Chưa có đáp án — giáo viên bổ sung";
 }
@@ -2034,7 +2040,7 @@ function veDe(){
   if(de.NL.length){h+="<p class='phan'>"+tieuDePhan("NL",de.NL.length)+". Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>";
     de.NL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}${paHtml(q,false)}</div>`});}
   if(de.DS.length){h+="<p class='phan'>"+tieuDePhan("DS",de.DS.length)+". Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>";
-    de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}${nguon(q)}<div class='pa'>${(q.y||[]).map((y,k)=>"abcd"[k]+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
+    de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}${nguon(q)}<div class='pa'>${(q.y||[]).map((y,k)=>String.fromCharCode(97+k)+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
   if(de.TLN.length){h+="<p class='phan'>"+tieuDePhan("TLN",de.TLN.length)+".</p>";
     de.TLN.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}</div>`});}
   if(de.TL.length){h+="<p class='phan'>"+tieuDePhan("TL",de.TL.length)+".</p>";
@@ -2044,7 +2050,7 @@ function veDe(){
   if(de.NL.length){h+="<p class='phan'>"+tenPhanHienTai("NL")+"</p><p>"+de.NL.map((q,i)=>(i+1)+". "+(q.dapAn?"<u><span class='dapan'>"+esc(q.dapAn)+"</span></u>":"<span class='dapan'>⚠ chưa có đáp án</span>")).join(" &nbsp; ")+"</p>";
     de.NL.forEach((q,i)=>{if(q.giaiThich)h+=`<div class='cau'>Câu ${i+1}: ${esc(q.giaiThich)}</div>`});}
   if(de.DS.length){h+="<p class='phan'>"+tenPhanHienTai("DS")+" (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
-    de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>"abcd"[k]+") "+verdictDS(y)).join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
+    de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>String.fromCharCode(97+k)+") "+verdictDS(y)).join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
   if(de.TLN.length){h+="<p class='phan'>"+tenPhanHienTai("TLN")+"</p>";
     de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${q.dapAn?danhDauDapAn(q.dapAn):"<span class='dapan'>⚠ Chưa có đáp án trong tài liệu — giáo viên bổ sung</span>"}${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
   if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
@@ -2107,7 +2113,7 @@ function deDoc(chiDapAn){
     if(de.NL.length){h+="<p class='phan'>"+tieuDePhan("NL",de.NL.length)+". Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>";
       de.NL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${paHtml(q,false)}</div>`});}
     if(de.DS.length){h+="<p class='phan'>"+tieuDePhan("DS",de.DS.length)+". Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>";
-      de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}<div class='pa'>${(q.y||[]).map((y,k)=>"abcd"[k]+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
+      de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}<div class='pa'>${(q.y||[]).map((y,k)=>String.fromCharCode(97+k)+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
     if(de.TLN.length){h+="<p class='phan'>"+tieuDePhan("TLN",de.TLN.length)+".</p>";
       de.TLN.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}</div>`});}
     if(de.TL.length){h+="<p class='phan'>"+tieuDePhan("TL",de.TL.length)+".</p>";
@@ -2118,7 +2124,7 @@ function deDoc(chiDapAn){
     if(de.NL.length){h+="<p class='phan'>"+tenPhanHienTai("NL")+"</p><p>"+de.NL.map((q,i)=>(i+1)+". "+(q.dapAn?"<u><span style='color:red;font-weight:bold'>"+esc(q.dapAn)+"</span></u>":"<span style='color:red'>⚠ chưa có đáp án</span>")).join(" &nbsp; ")+"</p>";
       de.NL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${paHtml(q,true)}${q.dapAn?"":"<div><i>⚠ Chưa có đáp án trong tài liệu — giáo viên bổ sung (app không tự bịa đáp án).</i></div>"}${q.giaiThich?"<div>"+esc(q.giaiThich)+"</div>":""}</div>`});}
     if(de.DS.length){h+="<p class='phan'>"+tenPhanHienTai("DS")+" (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
-      de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}<div class='pa'>${(q.y||[]).map((y,k)=>"abcd"[k]+") "+esc(y.noiDung)+" — "+verdictDS(y)).join("<br>")}</div>${q.giaiThich?"<div>"+esc(q.giaiThich)+"</div>":""}</div>`});}
+      de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}<div class='pa'>${(q.y||[]).map((y,k)=>String.fromCharCode(97+k)+") "+esc(y.noiDung)+" — "+verdictDS(y)).join("<br>")}</div>${q.giaiThich?"<div>"+esc(q.giaiThich)+"</div>":""}</div>`});}
     if(de.TLN.length){h+="<p class='phan'>"+tenPhanHienTai("TLN")+"</p>";
       de.TLN.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}<div>Đáp án: ${q.dapAn?danhDauDapAn(q.dapAn):"<i>⚠ Chưa có đáp án trong tài liệu — giáo viên bổ sung (app không tự bịa đáp án).</i>"}${q.giaiThich?" — "+esc(q.giaiThich):""}</div></div>`});}
     if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
