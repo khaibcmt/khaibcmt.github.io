@@ -166,12 +166,13 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <div class="o" id="oDiemTLN"><label>Điểm / câu Trả lời ngắn</label><input type="number" id="diemTLN" value="0.25" step="0.05" min="0" style="width:90px"></div>
 <div class="o" id="oDiemTL"><label>Điểm / câu Tự luận</label><input type="number" id="diemTL" value="1" step="0.25" min="0" style="width:90px"></div>
 <button class="vang" id="btnTuDong">Tự phân bổ theo chuẩn 7991</button>
+<button class="vang" id="btnApMaTranCoSan">Áp ma trận theo số câu đã có trong đề cương</button>
 <button class="phu" id="btnXoaMaTran">Xoá hết số câu</button>
 </div>
 <div id="tongQuanMaTran" style="margin-top:12px"></div>
 <div class="canhbao" id="canhBaoLech"></div>
 <div class="bangcuon"><table id="bangMaTran"></table></div>
-<div class="ghi">Ô tô hồng = bài chưa được gắn mục đề cương (bước 3) — đề cương không có nội dung thì app báo trống, không bịa câu hỏi ngoài đề cương. Đề cuối kì: bài gắn nhãn “Đã kiểm tra giữa kì” được phân bổ khoảng 30% số điểm, bài “Sau giữa kì” khoảng 70% — tỉ lệ hiện rõ ở dòng tổng quan phía trên bảng.</div>
+<div class="ghi">Sau khi đưa đề cương lên (bước 3), app áp hết câu hỏi có sẵn vào từng bài kèm đáp án, chia theo từng phần, rồi <b>tự áp ma trận theo số câu đã có của từng bài</b> — mỗi ô hiện số “có N” là số câu thực có trong đề cương, số câu chọn không vượt quá số đó; chuẩn 7991/TN là khung tham chiếu, bài nào thiếu câu so với chuẩn app báo rõ phía trên bảng. Ô tô hồng = bài chưa được gắn mục đề cương (bước 3) — đề cương không có nội dung thì app báo trống, không bịa câu hỏi ngoài đề cương. Đề cuối kì: bài gắn nhãn “Đã kiểm tra giữa kì” được phân bổ khoảng 30% số điểm, bài “Sau giữa kì” khoảng 70% — tỉ lệ hiện rõ ở dòng tổng quan phía trên bảng.</div>
 </section>
 
 <section class="buoc" id="buoc3" style="display:none">
@@ -188,8 +189,9 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <span id="trangThaiDC" class="ghi" style="margin:0"></span>
 </div>
 <div class="loi" id="loiDC"></div>
-<div class="ghi">Tải file lên (hoặc dán chữ rồi bấm nút) là app <b>tự chia đề cương thành mục và tự gắn nội dung vào từng bài</b> — khớp theo số bài, tên bài, từ khoá nội dung của bài và thứ tự mục trong đề cương so với thứ tự bài trong PPCT. Đề cương không ghi tiêu đề theo bài thì app tự chọn từng đoạn nội dung khớp nhất với từng bài. Giáo viên chỉ kiểm tra lại các mục đã tự gắn và chỉnh tay nếu cần. Bài nào đề cương không có nội dung khớp thì app báo rõ và để trống — không bịa nội dung ngoài đề cương.</div>
+<div class="ghi">Tải file lên (hoặc dán chữ rồi bấm nút) là app <b>tự chia đề cương thành mục và tự gắn nội dung vào từng bài</b> — khớp theo số bài, tên bài, từ khoá nội dung của bài và thứ tự mục trong đề cương so với thứ tự bài trong PPCT. Đề cương không ghi tiêu đề theo bài thì app tự chọn từng đoạn nội dung khớp nhất với từng bài. Giáo viên chỉ kiểm tra lại các mục đã tự gắn và chỉnh tay nếu cần. Bài nào đề cương không có nội dung khớp thì app báo rõ và để trống — không bịa nội dung ngoài đề cương. Câu hỏi có sẵn trong đề cương được app <b>áp hết vào từng bài kèm đáp án nguyên văn, chia theo từng phần</b> (bảng tổng hợp bên dưới); câu nào chưa gắn được bài app liệt kê riêng để giáo viên gắn tay; sau đó ma trận ở bước 2 tự áp theo số câu đã có của từng bài.</div>
 <div id="danhSachMuc"></div>
+<div id="bangTongHopCau"></div>
 </section>
 
 <section class="buoc" id="buoc4" style="display:none">
@@ -600,7 +602,7 @@ function capNhatChuanTheoLop(){
     }
   }
 }
-let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},mucDC:[],ganMuc:{},ganMucLyDo:{},ganThuCong:{},keyIdx:0,cacheModel:{},hinhDC:{},hinhTrongFile:{},de:null,model:null,truong:"",giaoVien:"",dungTuan:false,tuanTu:1,tuanDen:35,tietTuan:2,duLieuTuyChinh:{},khoCauCoSan:null,canhBaoDapAn:[]};
+let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},maTranChuan:{},ganCauTay:{},mucDC:[],ganMuc:{},ganMucLyDo:{},ganThuCong:{},keyIdx:0,cacheModel:{},hinhDC:{},hinhTrongFile:{},de:null,model:null,truong:"",giaoVien:"",dungTuan:false,tuanTu:1,tuanDen:35,tietTuan:2,duLieuTuyChinh:{},khoCauCoSan:null,canhBaoDapAn:[]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function diemCau(d){
@@ -677,12 +679,14 @@ function hienMaTran(cuon){
   capNhatChuanTheoLop();
   if(!duLieu||!TT.baiList.length){TT.maTran={};veMaTran();if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});return}
   tuPhanBo(); // tự động gắn số câu theo chuẩn ngay khi hiện ma trận (lớp 12: cấu trúc TN; lớp 10-11: 7991)
-  if(TT.mucDC.length){tuDongGanMuc();veDanhSachMuc();veMaTran()} // đổi phạm vi bài thì tự gắn lại mục đề cương (bài đã chỉnh tay giữ nguyên)
+  if(TT.mucDC.length){tuDongGanMuc();veDanhSachMuc();capNhatKhoCau(false)} // đổi phạm vi bài thì tự gắn lại mục + bóc tách lại câu hỏi theo bài mới (bài đã chỉnh tay giữ nguyên)
   if(cuon!==false)$("buoc2").scrollIntoView({behavior:"smooth"});
 }
 function veMaTran(){
   const tb=$("bangMaTran");
   const dsDang=dangHienTai();
+  const thCoSan=TT.khoCauCoSan?tongHopCauCoSan():null;
+  const gioiHan=apGioiHanCoSan();
   const soCot=2+dsDang.length*3+3+1;
   let h="<tr><th rowspan='3' style='width:34px'>TT</th><th rowspan='3' style='min-width:230px'>Chủ đề / Chương<br>Nội dung / đơn vị kiến thức</th>";
   h+="<th colspan='"+(dsDang.length*3)+"'>Mức độ đánh giá (số câu)</th><th colspan='3'>Tổng (số câu)</th><th rowspan='3'>Tỉ lệ<br>% điểm</th></tr>";
@@ -698,7 +702,8 @@ function veMaTran(){
     h+=`<tr><td>${tt}</td><td class='trai ${chuaGan&&TT.mucDC.length?"trong":""}'><b>Bài ${b.b}.</b> ${esc(b.t)} <span class='ghi'>(${b.s} tiết${b.tuanBD?" · Tuần "+b.tuanBD+(b.tuanKT&&b.tuanKT!==b.tuanBD?"–"+b.tuanKT:""):""})</span>${nhanNhom}</td>`;
     dsDang.forEach(d=>MUC.forEach(m=>{
       const k=b.key+"|"+d.ma+"|"+m.ma;
-      h+=`<td><input type='number' min='0' max='60' value='${TT.maTran[k]||0}' data-k='${k}' onchange='doiO(this)'></td>`;
+      const co=thCoSan?(thCoSan[k]||0):null;
+      h+=`<td><input type='number' min='0' max='${gioiHan?co:60}' value='${TT.maTran[k]||0}' data-k='${k}' onchange='doiO(this)'>${co!==null?`<div class='ghi' style='font-size:10px;margin:0'>có ${co}</div>`:""}</td>`;
     }));
     h+=`<td id='tongB${i}'></td><td id='tongH${i}'></td><td id='tongVD${i}'></td><td id='tile${i}'></td></tr>`;
   });
@@ -708,7 +713,12 @@ function veMaTran(){
   tb.innerHTML=h;
   tinhMaTran();
 }
-function doiO(inp){TT.maTran[inp.dataset.k]=Math.max(0,parseInt(inp.value)||0);tinhMaTran()}
+function doiO(inp){
+  let v=Math.max(0,parseInt(inp.value)||0);
+  const k=inp.dataset.k;
+  if(apGioiHanCoSan()){const co=tongHopCauCoSan()[k]||0;if(v>co){v=co;inp.value=co}}
+  TT.maTran[k]=v;tinhMaTran();
+}
 function tinhMaTran(){
   const tc={},td={};let tongCau=0,tongDiem=0;
   DANG.forEach(d=>MUC.forEach(m=>{tc[d.ma+"_"+m.ma]=0;td[d.ma+"_"+m.ma]=0}));
@@ -757,8 +767,27 @@ function tinhMaTran(){
     if(Math.abs(tongDiem-10)>0.01||lechDang.length||lechMuc.length||lechNhom){
       cb.innerHTML="⚠️ <b>"+(dungCauTrucTN()?"Lệch cấu trúc đề TN (QĐ 764)":"Lệch cấu trúc đề đã chốt theo môn (CV 7991)")+":</b> "+(Math.abs(tongDiem-10)>0.01?"tổng điểm hiện "+tongDiem.toFixed(2).replace(/\.?0+$/,"")+" (thang 10). ":"")+(lechDang.length?"Phần lệch: "+lechDang.join("; ")+". ":"")+(lechMuc.length?"Mức độ lệch: "+lechMuc.join("; ")+". ":"")+(lechNhom?"Tỉ lệ cuối kì lệch: "+lechNhom+".":"")+(dungCauTrucTN()?" (Lớp 12 theo cấu trúc đề thi TN THPT — không có tự luận.)":" (Công văn 7991 ghi tỉ lệ là mức “khoảng” — giáo viên cân đối lại cho phù hợp.)");
       cb.classList.add("hien");
-    }else cb.classList.remove("hien");
-  }else cb.classList.remove("hien");
+    }else{cb.classList.remove("hien");cb.innerHTML=""}
+  }else{cb.classList.remove("hien");cb.innerHTML=""}
+  // Báo rõ bài nào đề cương thiếu câu so với chuẩn (số câu đã có theo từng bài) + ô vượt số đã có
+  if(TT.khoCauCoSan&&TT.khoCauCoSan.length){
+    const th=tongHopCauCoSan();
+    const thieuBai=[];
+    TT.baiList.forEach(b=>{
+      let chuanB=0,coB=0;
+      DANG.forEach(d=>MUC.forEach(m=>{chuanB+=TT.maTranChuan[b.key+"|"+d.ma+"|"+m.ma]||0;coB+=th[b.key+"|"+d.ma+"|"+m.ma]||0}));
+      if(chuanB>0&&coB<chuanB)thieuBai.push("Bài "+b.b+". "+b.t+" (chuẩn "+chuanB+" câu, đề cương có "+coB+" câu — thiếu "+(chuanB-coB)+")");
+    });
+    const vuotO=[];
+    TT.baiList.forEach(b=>DANG.forEach(d=>MUC.forEach(m=>{
+      const k=b.key+"|"+d.ma+"|"+m.ma;const n=TT.maTran[k]||0;const co=th[k]||0;
+      if(n>co)vuotO.push("Bài "+b.b+" — "+tenPhanHienTai(d.ma)+", mức "+m.ten+": ma trận "+n+" câu nhưng đề cương chỉ có "+co+" câu");
+    })));
+    if(thieuBai.length||vuotO.length){
+      cb.innerHTML=(cb.innerHTML?cb.innerHTML+"<br>":"")+"⚠️ <b>Số câu đã có trong đề cương so với chuẩn:</b> "+(thieuBai.length?"Bài thiếu câu: "+thieuBai.join("; ")+". ":"")+(vuotO.length?"Ô ma trận vượt số câu đã có: "+vuotO.join("; ")+".":"");
+      cb.classList.add("hien");
+    }
+  }
   return{tongCau,tongDiem,diemGK,diemSau};
 }
 function phanBo(weights,total){
@@ -828,8 +857,8 @@ function mucDoTheoDang(tongCauDang){
   }
   return kq;
 }
-function tuPhanBo(){
-  TT.maTran={};
+function tinhPhanBoChuan(){
+  const kq={};
   const mucTieuCau=soCauChuanHienTai(); // lớp 12: số câu từng phần theo cấu trúc TN; lớp 10-11: 7991
   const laCK=(TT.loai==="CK1"||TT.loai==="CK2");
   const dsGK=laCK?TT.baiList.filter(b=>nhomBai(b)==="GK"):[];
@@ -851,9 +880,14 @@ function tuPhanBo(){
     mucArr.sort(()=>0.5-Math.random());
     pool.forEach((b,k)=>{
       const key=b.key+"|"+d.ma+"|"+mucArr[k];
-      TT.maTran[key]=(TT.maTran[key]||0)+1;
+      kq[key]=(kq[key]||0)+1;
     });
   });
+  return kq;
+}
+function tuPhanBo(){
+  TT.maTranChuan=tinhPhanBoChuan();
+  TT.maTran=Object.assign({},TT.maTranChuan);
   veMaTran();
 }
 // ===== ĐỀ CƯƠNG =====
@@ -1129,12 +1163,13 @@ function chiaMucDeCuong(){
   veDanhSachMuc();veMaTran();
   $("trangThaiDC").textContent="Đã chia "+TT.mucDC.length+" mục. Tự gắn "+(TT.baiList.length-chua.length)+"/"+TT.baiList.length+" bài (khớp theo số bài, tên bài, từ khoá nội dung và thứ tự mục)."+(chua.length?" Còn "+chua.length+" bài chưa khớp được mục nào trong đề cương: "+chua.map(b=>"Bài "+b.b+". "+b.t).join("; ")+" — app để trống các bài này, không bịa nội dung ngoài đề cương; giáo viên chọn mục thủ công bên dưới hoặc bổ sung đề cương.":" Giáo viên kiểm tra lại các mục đã tự gắn bên dưới, chỉnh tay nếu cần.");
   try{
-    const pool=bocTachCauHoiCoSan();TT.khoCauCoSan=pool;
+    const pool=capNhatKhoCau(true); // bóc tách + áp hết câu hỏi vào từng bài (kèm đáp án) + áp ma trận theo số câu đã có
     if(pool.length){
       const dem=ma=>pool.filter(q=>q.dang===ma).length;
       const thieuDA=pool.filter(q=>q.thieuDapAn).length;
       const batThuong=pool.filter(q=>(q.canhBao||[]).length).length;
-      $("trangThaiDC").textContent+=" Trong đề cương tìm thấy "+pool.length+" câu hỏi có sẵn (Nhiều lựa chọn: "+dem("NL")+", Đúng–Sai: "+dem("DS")+", Trả lời ngắn: "+dem("TLN")+", Tự luận: "+dem("TL")+")"+(thieuDA?"; trong đó "+thieuDA+" câu chưa có đáp án trong tài liệu":"")+(batThuong?"; "+batThuong+" câu có dấu hiệu bất thường về đáp án (app sẽ cảnh báo khi chọn câu, không tự sửa)":"")+" — dùng chế độ “Chọn câu có sẵn” ở bước 4, không cần key.";
+      const chuaGanBai=pool.filter(q=>!q.baiKey).length;
+      $("trangThaiDC").textContent+=" Trong đề cương tìm thấy "+pool.length+" câu hỏi có sẵn (Nhiều lựa chọn: "+dem("NL")+", Đúng–Sai: "+dem("DS")+", Trả lời ngắn: "+dem("TLN")+", Tự luận: "+dem("TL")+")"+(thieuDA?"; trong đó "+thieuDA+" câu chưa có đáp án trong tài liệu":"")+(batThuong?"; "+batThuong+" câu có dấu hiệu bất thường về đáp án (app sẽ cảnh báo khi chọn câu, không tự sửa)":"")+(chuaGanBai?"; "+chuaGanBai+" câu chưa gắn được bài (liệt kê riêng bên dưới để giáo viên gắn tay)":"")+" — đã áp hết câu hỏi vào từng bài kèm đáp án nguyên văn, chia theo từng phần, và ma trận ở bước 2 đã tự áp theo số câu đã có của từng bài (bài nào thiếu câu so với chuẩn app báo rõ ở bước 2). Dùng chế độ “Chọn câu có sẵn” ở bước 4, không cần key.";
     }
   }catch(e){}
   $("buoc4").style.display="block";
@@ -1153,7 +1188,7 @@ function veDanhSachMuc(){
   h+="</details>";
   $("danhSachMuc").innerHTML=h;
 }
-function ganMucThuCong(key,val){TT.ganThuCong[key]=val;if(val)TT.ganMuc[key]=val;else delete TT.ganMuc[key];veMaTran();veDanhSachMuc()}
+function ganMucThuCong(key,val){TT.ganThuCong[key]=val;if(val)TT.ganMuc[key]=val;else delete TT.ganMuc[key];capNhatKhoCau(false);veDanhSachMuc()}
 // ===== PPCT TẢI LÊN + YÊU CẦU CẦN ĐẠT (mở cho giáo viên trường khác/môn khác) =====
 function luuHoSo(){
   try{localStorage.setItem("tdk_ho_so",JSON.stringify({truong:TT.truong||"",giaoVien:TT.giaoVien||"",tietTuan:TT.tietTuan||2}))}catch(e){}
@@ -1681,6 +1716,131 @@ function bocTachCauHoiCoSan(){
   });
   return pool;
 }
+// ===== ÁP CÂU HỎI ĐÃ CÓ VÀO BẢNG MA TRẬN (luồng 12:06-12:08 ngày 04/12/2026) =====
+// Luồng: (1) bóc tách câu hỏi có sẵn trong đề cương và áp HẾT vào từng bài kèm ĐÁP ÁN nguyên văn
+// (giữ nguyên 100%; câu chưa có đáp án ghi rõ, không tự bịa), chia theo từng PHẦN theo cấu trúc đề
+// của môn; (2) dựa vào SỐ CÂU ĐÃ CÓ của từng bài (theo phần + mức độ) mà áp vào bảng ma trận —
+// chuẩn 7991/TN giữ làm khung tham chiếu, bài nào thiếu câu so với chuẩn thì báo rõ.
+function khoaCau(q){return (q.so||"")+"|"+(q.cauHoi||q.nguCanh||"").slice(0,60)}
+// Đáp án của câu dạng chữ (nguyên văn trong đề cương) để gắn kèm khi áp câu vào bài/phần
+function dapAnCauChu(q){
+  if(q.dang==="NL")return q.dapAn?("Đáp án: "+q.dapAn):"Chưa có đáp án — giáo viên bổ sung";
+  if(q.dang==="DS"){
+    if(!q.y||q.y.some(y=>y.dungSai===null))return "Chưa có đáp án — giáo viên bổ sung";
+    return "Đáp án: "+q.y.map((y,i)=>"abcd"[i]+") "+(y.dungSai?"Đúng":"Sai")).join("; ");
+  }
+  return q.dapAn?("Đáp án: "+q.dapAn):"Chưa có đáp án — giáo viên bổ sung";
+}
+// Đếm số câu đã có theo từng ô ma trận (bài|phần|mức độ)
+function tongHopCauCoSan(){
+  const th={};
+  (TT.khoCauCoSan||[]).forEach(q=>{
+    if(!q.baiKey)return;
+    const k=q.baiKey+"|"+q.dang+"|"+q.mucDo;
+    th[k]=(th[k]||0)+1;
+  });
+  return th;
+}
+// Áp giới hạn "không vượt quá số câu thực có" khi công tắc bắt buộc bật + chế độ chọn câu có sẵn
+function apGioiHanCoSan(){return !!(TT.khoCauCoSan&&TT.khoCauCoSan.length&&laBatBuocDeCuong()&&cheDoSinhHienTai()==="coSan")}
+// Kẹp các ô ma trận xuống số câu đã có (khi áp giới hạn)
+function apDungGioiHanCoSan(){
+  if(!apGioiHanCoSan())return;
+  const th=tongHopCauCoSan();
+  Object.keys(TT.maTran).forEach(k=>{const co=th[k]||0;if(TT.maTran[k]>co)TT.maTran[k]=co});
+}
+// Áp ma trận theo số câu đã có: từng bài x từng phần, tổng số câu = min(tổng chuẩn 7991/TN của
+// phần đó ở bài, tổng số câu đã có của phần đó ở bài) — bài nào có bao nhiêu câu dạng gì thì ma
+// trận hiện đúng bấy nhiêu; trong phần, số câu từng mức độ theo số đã có từng mức (không vượt quá
+// số đã có từng mức), bù chéo mức trong cùng phần để giữ đủ tổng số câu của phần
+function apMaTranTheoCauCoSan(){
+  if(!TT.baiList.length)return;
+  TT.maTranChuan=tinhPhanBoChuan();
+  const th=tongHopCauCoSan();
+  TT.maTran={};
+  TT.baiList.forEach(b=>{
+    DANG.forEach(d=>{
+      const chuanMuc={},coMuc={};let chuanTong=0,coTong=0;
+      MUC.forEach(m=>{
+        const k=b.key+"|"+d.ma+"|"+m.ma;
+        chuanMuc[m.ma]=TT.maTranChuan[k]||0;coMuc[m.ma]=th[k]||0;
+        chuanTong+=chuanMuc[m.ma];coTong+=coMuc[m.ma];
+      });
+      const mucTieu=Math.min(chuanTong,coTong);
+      const gan={};let daGan=0;
+      MUC.forEach(m=>{gan[m.ma]=Math.min(chuanMuc[m.ma],coMuc[m.ma]);daGan+=gan[m.ma]});
+      let con=mucTieu-daGan;
+      for(const m of MUC){if(con<=0)break;const them=Math.min(con,coMuc[m.ma]-gan[m.ma]);gan[m.ma]+=them;con-=them}
+      MUC.forEach(m=>{TT.maTran[b.key+"|"+d.ma+"|"+m.ma]=gan[m.ma]});
+    });
+  });
+  veMaTran();
+}
+// Giáo viên gắn tay 1 câu chưa gắn được bài (giữ gắn tay qua các lần bóc tách lại)
+function ganCauThuCong(idx,baiKey){
+  const q=(TT.khoCauCoSan||[])[idx];if(!q)return;
+  const b=TT.baiList.find(x=>x.key===baiKey);
+  if(b){q.baiKey=b.key;q.bai=b.b;q.ganTay=true;TT.ganCauTay[khoaCau(q)]=b.key}
+  else{delete TT.ganCauTay[khoaCau(q)];q.baiKey=null;q.bai=null;q.ganTay=false}
+  veBangTongHopCau();apDungGioiHanCoSan();veMaTran();
+}
+// Bảng tổng hợp: số câu đã có theo từng bài x từng phần (kèm trạng thái đáp án) + chi tiết từng câu
+// kèm đáp án + danh sách câu chưa gắn được bài để giáo viên gắn tay
+function veBangTongHopCau(){
+  const el=$("bangTongHopCau");if(!el)return;
+  const pool=TT.khoCauCoSan||[];
+  if(!pool.length){el.innerHTML="";return}
+  const dsDang=dangHienTai();
+  let h="<details open style='margin-top:14px'><summary><b>Bảng tổng hợp câu hỏi đã có trong đề cương — đã áp hết vào từng bài, chia theo từng phần, kèm đáp án</b> ("+pool.length+" câu)</summary>";
+  h+="<div class='bangcuon' style='margin-top:8px'><table><tr><th>Bài</th>"+dsDang.map(d=>"<th>"+tenPhanHienTai(d.ma)+"<br><span style='font-weight:normal;font-size:11px'>Biết/Hiểu/Vận dụng</span></th>").join("")+"<th>Tổng câu đã có</th><th>Câu có đáp án</th></tr>";
+  TT.baiList.forEach(b=>{
+    const qs=pool.filter(q=>q.baiKey===b.key);
+    const coDA=qs.filter(q=>!q.thieuDapAn).length;
+    h+="<tr><td class='trai'><b>Bài "+b.b+".</b> "+esc(b.t)+"</td>"+dsDang.map(d=>{
+      const qd=qs.filter(q=>q.dang===d.ma);
+      const dem=m=>qd.filter(q=>q.mucDo===m).length;
+      return "<td>"+(qd.length?("<b>"+qd.length+"</b> <span class='ghi' style='font-size:11px'>("+dem("B")+"/"+dem("H")+"/"+dem("VD")+")</span>"):"0")+"</td>";
+    }).join("")+"<td><b>"+qs.length+"</b></td><td>"+coDA+"/"+qs.length+"</td></tr>";
+  });
+  h+="</table></div>";
+  h+="<div class='ghi'>Ma trận ở bước 2 đã tự áp theo số câu đã có của từng bài (mỗi ô không vượt quá số câu thực có; số chuẩn 7991/TN là khung tham chiếu — bài nào thiếu câu so với chuẩn app báo rõ ở bước 2). Đáp án gắn kèm lấy nguyên văn trong đề cương, giữ nguyên 100%; câu chưa có đáp án ghi rõ để giáo viên bổ sung, app không tự bịa.</div>";
+  // Chi tiết từng câu đã gắn, theo bài -> từng phần, kèm đáp án
+  h+="<details style='margin-top:8px'><summary>Chi tiết từng câu đã gắn theo bài và từng phần (kèm đáp án)</summary>";
+  TT.baiList.forEach(b=>{
+    const qs=pool.filter(q=>q.baiKey===b.key);if(!qs.length)return;
+    h+="<div style='margin-top:8px'><b>Bài "+b.b+". "+esc(b.t)+"</b> — "+qs.length+" câu</div>";
+    dsDang.forEach(d=>{
+      const qd=qs.filter(q=>q.dang===d.ma);if(!qd.length)return;
+      h+="<div style='margin-left:14px'><b>"+tenPhanHienTai(d.ma)+"</b> ("+qd.length+" câu)</div>";
+      qd.forEach((q,i)=>{h+="<div style='margin-left:28px;font-size:13px'>- Câu "+(i+1)+" (mức "+tenMucMa(q.mucDo)+")"+(q.ganTay?" [giáo viên gắn tay]":"")+": "+esc((q.cauHoi||q.nguCanh||"").slice(0,140))+"… — <b>"+esc(dapAnCauChu(q))+"</b></div>"});
+    });
+  });
+  h+="</details>";
+  // Câu chưa gắn được bài: liệt kê riêng để giáo viên gắn tay
+  const chua=pool.map((q,i)=>({q,i})).filter(x=>!x.q.baiKey);
+  if(chua.length){
+    h+="<div style='margin-top:12px'><b>⚠️ Câu hỏi chưa gắn được bài ("+chua.length+" câu) — giáo viên chọn bài để gắn tay:</b></div>";
+    chua.forEach(({q,i})=>{
+      h+="<div class='hang' style='margin-top:6px;align-items:center'><span style='flex:1;min-width:280px;font-size:13px'>- "+esc(moTaCauNgan(q))+" — <b>"+esc(dapAnCauChu(q))+"</b></span><select onchange='ganCauThuCong("+i+",this.value)'><option value=''>— Chọn bài để gắn —</option>"+TT.baiList.map(b=>"<option value='"+b.key+"'>Bài "+b.b+". "+esc(b.t.slice(0,50))+"</option>").join("")+"</select></div>";
+    });
+  }
+  h+="</details>";
+  el.innerHTML=h;
+}
+// Bóc tách lại toàn bộ câu hỏi + áp hết vào từng bài (giữ gắn tay) + cập nhật bảng tổng hợp;
+// apMatran=true thì áp lại ma trận theo số câu đã có, ngược lại chỉ kẹp các ô vượt số đã có
+function capNhatKhoCau(apMatran){
+  const pool=bocTachCauHoiCoSan();
+  pool.forEach(q=>{
+    const bk=TT.ganCauTay[khoaCau(q)];
+    if(bk){const b=TT.baiList.find(x=>x.key===bk);if(b){q.baiKey=b.key;q.bai=b.b;q.ganTay=true}}
+  });
+  TT.khoCauCoSan=pool;
+  veBangTongHopCau();
+  if(apMatran&&pool.length)apMaTranTheoCauCoSan();
+  else{apDungGioiHanCoSan();veMaTran()}
+  return pool;
+}
 function nhomBaiCuaKey(key){
   const b=TT.baiList.find(x=>x.key===key);
   return b?nhomBai(b):null;
@@ -1904,6 +2064,25 @@ function deCuongDaGanDoc(){
     if(m)h+=m.noiDung.split("\n").map(d=>`<p>${esc(d)}</p>`).join("");
     else h+=`<p><i>— Chưa có nội dung trong đề cương —</i></p>`;
   });
+  const poolDC=TT.khoCauCoSan||[];
+  if(poolDC.length){
+    h+=`<p class='phan'>Câu hỏi có sẵn trong đề cương đã gắn theo bài và từng phần — kèm đáp án nguyên văn</p>`;
+    h+=`<p>Đáp án lấy nguyên văn trong đề cương, giữ nguyên 100%; câu chưa có đáp án được ghi rõ để giáo viên bổ sung — app không tự bịa đáp án.</p>`;
+    TT.baiList.forEach(b=>{
+      const qs=poolDC.filter(q=>q.baiKey===b.key);if(!qs.length)return;
+      h+=`<p><b>Bài ${b.b}. ${esc(b.t)}</b> — ${qs.length} câu</p>`;
+      dangHienTai().forEach(d=>{
+        const qd=qs.filter(q=>q.dang===d.ma);if(!qd.length)return;
+        h+=`<p><b>${tenPhanHienTai(d.ma)}</b> (${qd.length} câu)</p>`;
+        qd.forEach((q,i)=>{h+=`<p>- Câu ${i+1} (mức ${tenMucMa(q.mucDo)}): ${esc((q.cauHoi||q.nguCanh||"").slice(0,250))} — <b>${esc(dapAnCauChu(q))}</b></p>`});
+      });
+    });
+    const chuaDC=poolDC.filter(q=>!q.baiKey);
+    if(chuaDC.length){
+      h+=`<p class='phan'>Câu hỏi chưa gắn được bài (giáo viên gắn tay trong app)</p>`;
+      chuaDC.forEach((q,i)=>{h+=`<p>- Câu ${i+1} (${tenDangMa(q.dang)}, mức ${tenMucMa(q.mucDo)}): ${esc((q.cauHoi||q.nguCanh||"").slice(0,250))} — <b>${esc(dapAnCauChu(q))}</b></p>`});
+    }
+  }
   const mucChuaGan=TT.mucDC.filter(m=>!Object.values(TT.ganMuc).includes(m.id));
   if(mucChuaGan.length){
     h+=`<p class='phan'>Mục đề cương chưa gắn vào bài nào (giáo viên kiểm tra lại)</p>`;
@@ -1948,6 +2127,7 @@ function khoiTao(){
   $("btnDocYCCD").onclick=docFileYCCD;
   $("btnGanYCCD").onclick=ganYCCD;
   $("btnTuDong").onclick=tuPhanBo;
+  if($("btnApMaTranCoSan"))$("btnApMaTranCoSan").onclick=()=>{if(!TT.khoCauCoSan||!TT.khoCauCoSan.length){alert("Chưa có câu hỏi có sẵn trong đề cương (bước 3). Hãy đưa đề cương lên trước.");return}apMaTranTheoCauCoSan()};
   $("btnXoaMaTran").onclick=()=>{TT.maTran={};veMaTran()};
   ["diemNL","diemDS","diemTLN","diemTL"].forEach(id=>$(id).addEventListener("change",tinhMaTran));
   $("btnDocFile").onclick=docFileDeCuong;
