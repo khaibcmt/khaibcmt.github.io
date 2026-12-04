@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tạo Đề Kiểm Tra — Ma Trận Đặc Tả 7991</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+:root{--xanh:#0e7a5f;--xanh2:#0a5c48;--vang:#f5a623;--nen:#f4f8f6;--vien:#d5e5de;--do:#c62828;--cam:#e65100}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',sans-serif;background:var(--nen);color:#17352c;font-size:15px;line-height:1.5}
+header{background:linear-gradient(135deg,var(--xanh2),var(--xanh));color:#fff;padding:18px 20px;text-align:center}
+header h1{font-size:24px;font-weight:900;letter-spacing:.3px}
+header p{font-size:13px;opacity:.92;margin-top:4px}
+main{max-width:1280px;margin:0 auto;padding:16px}
+.buoc{background:#fff;border:1px solid var(--vien);border-radius:14px;padding:18px;margin-bottom:16px;box-shadow:0 2px 8px rgba(10,92,72,.06)}
+.buoc h2{font-size:17px;font-weight:800;color:var(--xanh2);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.so{background:var(--xanh);color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.hang{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.o{display:flex;flex-direction:column;gap:4px}
+.o label{font-size:12.5px;font-weight:700;color:#3d6b5c}
+select,input[type=text],input[type=password],input[type=number],textarea{font-family:inherit;font-size:14px;padding:8px 10px;border:1.5px solid var(--vien);border-radius:8px;background:#fff;color:#17352c}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--xanh);border-color:var(--xanh)}
+textarea{width:100%;min-height:110px;resize:vertical}
+button{font-family:inherit;font-size:14px;font-weight:700;padding:9px 16px;border:none;border-radius:9px;cursor:pointer;background:var(--xanh);color:#fff;transition:.15s}
+button:hover{background:var(--xanh2)}
+button.phu{background:#e7f2ee;color:var(--xanh2);border:1.5px solid var(--vien)}
+button.phu:hover{background:#d8ebe3}
+button.vang{background:var(--vang);color:#4a2f00}
+button:disabled{opacity:.5;cursor:not-allowed}
+.ghi{font-size:12.5px;color:#5b7d70;margin-top:8px}
+.canhbao{background:#fff3e0;border:1.5px solid #ffb74d;color:#7a3c00;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:10px;display:none}
+.canhbao.hien{display:block}
+.loi{background:#fdecea;border:1.5px solid #ef9a9a;color:#7f1414;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:10px;display:none}
+.loi.hien{display:block}
+.ok{background:#e8f5e9;border:1.5px solid #a5d6a7;color:#1b5e20;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-top:10px;display:none}
+.ok.hien{display:block}
+.bangcuon{overflow-x:auto;margin-top:12px;border:1px solid var(--vien);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:1080px}
+th,td{border:1px solid #cfe0d8;padding:4px 5px;text-align:center;vertical-align:middle}
+th{background:#e7f2ee;font-weight:700;color:var(--xanh2)}
+th.dang{background:#cde8dc}
+td.trai{text-align:left}
+tr.chuong td{background:#eef6f2;font-weight:800;text-align:left;color:var(--xanh2)}
+tr.tong td{background:#fff8e1;font-weight:800}
+td input{width:42px;padding:4px 2px;text-align:center;font-size:13px;border:1px solid #cfe0d8;border-radius:6px}
+td input:focus{outline:2px solid var(--xanh)}
+.trong{background:#fdecea!important}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#e7f2ee;color:var(--xanh2);margin-right:6px}
+.chip.do{background:#fdecea;color:var(--do)}
+.chip.cam{background:#fff3e0;color:var(--cam)}
+.tien{height:10px;background:#e7f2ee;border-radius:6px;overflow:hidden;margin-top:8px;display:none}
+.tien>div{height:100%;width:0;background:var(--xanh);transition:width .3s}
+#ketQuaDe{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:22px;margin-top:12px;font-family:'Times New Roman',serif;font-size:15.5px;line-height:1.6}
+#ketQuaDe h3{text-align:center;font-size:17px;margin:14px 0 8px}
+#ketQuaDe .phan{font-weight:bold;margin-top:16px}
+#ketQuaDe .cau{margin:10px 0}
+#ketQuaDe .pa{margin-left:26px}
+#ketQuaDe .nguon{font-family:'Be Vietnam Pro',sans-serif;font-size:11px;color:#0e7a5f;background:#e7f2ee;border-radius:6px;padding:1px 7px;margin-left:8px}
+#ketQuaDe .dapan{color:#b71c1c;font-weight:bold}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
+.mucdc{border:1px solid var(--vien);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:13px;background:#fbfefd}
+.mucdc b{color:var(--xanh2)}
+@media print{header,.buoc:not(.in){display:none!important}main{max-width:100%}#ketQuaDe{border:none}}
+@media(max-width:640px){header h1{font-size:19px}main{padding:10px}.buoc{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+<h1>📝 TẠO ĐỀ KIỂM TRA — MA TRẬN ĐẶC TẢ 7991</h1>
+<p>Chọn môn → lớp → loại đề · Chọn số câu trên ma trận · Đưa đề cương lên · Sinh đề chỉ lấy trong đề cương · Xuất hồ sơ Word</p>
+</header>
+<main>
+
+<section class="buoc" id="buoc1">
+<h2><span class="so">1</span> Chọn môn — lớp — loại đề kiểm tra</h2>
+<div class="hang">
+<div class="o"><label>Môn học</label><select id="chonMon"></select></div>
+<div class="o"><label>Lớp</label><select id="chonLop"><option value="10">Lớp 10</option><option value="11" selected>Lớp 11</option><option value="12">Lớp 12</option></select></div>
+<div class="o"><label>Loại đề kiểm tra</label><select id="chonLoai">
+<option value="GK1">Giữa kì I</option><option value="CK1">Cuối kì I</option>
+<option value="GK2">Giữa kì II</option><option value="CK2">Cuối kì II</option>
+<option value="TX">Thường xuyên (tự chọn bài)</option></select></div>
+<div class="o"><label>Thời gian làm bài (phút)</label><input type="number" id="thoiGian" value="45" min="5" max="180" style="width:90px"></div>
+<button id="btnMaTran">Hiện bảng ma trận</button>
+</div>
+<div class="ghi">Phạm vi bài theo PPCT Trường THPT Mang Thít 2026–2027 (bộ Kết nối tri thức). Chuẩn Công văn 7991: Trắc nghiệm khách quan 7 điểm (Nhiều lựa chọn 3 + Đúng–Sai 2 + Trả lời ngắn 2) + Tự luận 3 điểm; mức độ Biết 40% / Hiểu 30% / Vận dụng 30%.</div>
+<div class="hang" style="margin-top:12px">
+<div class="o" style="flex:1;min-width:260px"><label>Key Gemini của giáo viên (lưu trên trình duyệt này, không gửi đi nơi khác ngoài Google)</label>
+<input type="password" id="keyGemini" placeholder="Dán key Gemini vào đây"></div>
+<button class="phu" id="btnKiemKey">Kiểm tra key</button>
+<span id="trangThaiKey" class="ghi" style="margin:0"></span>
+</div>
+</section>
+
+<section class="buoc" id="buoc2" style="display:none">
+<h2><span class="so">2</span> Bảng ma trận đặc tả — chọn số câu từng ô</h2>
+<div class="hang">
+<div class="o"><label>Điểm / câu Nhiều lựa chọn</label><input type="number" id="diemNL" value="0.25" step="0.05" min="0" style="width:90px"></div>
+<div class="o"><label>Điểm / câu Đúng–Sai</label><input type="number" id="diemDS" value="1" step="0.25" min="0" style="width:90px"></div>
+<div class="o"><label>Điểm / câu Trả lời ngắn</label><input type="number" id="diemTLN" value="0.25" step="0.05" min="0" style="width:90px"></div>
+<div class="o"><label>Điểm / câu Tự luận</label><input type="number" id="diemTL" value="1" step="0.25" min="0" style="width:90px"></div>
+<button class="vang" id="btnTuDong">Tự phân bổ theo chuẩn 7991</button>
+<button class="phu" id="btnXoaMaTran">Xoá hết số câu</button>
+</div>
+<div id="tongQuanMaTran" style="margin-top:12px"></div>
+<div class="canhbao" id="canhBaoLech"></div>
+<div class="bangcuon"><table id="bangMaTran"></table></div>
+<div class="ghi">Ô tô hồng = bài chưa được gắn mục đề cương (bước 3) — đề cương không có nội dung thì app báo trống, không bịa câu hỏi ngoài đề cương.</div>
+</section>
+
+<section class="buoc" id="buoc3" style="display:none">
+<h2><span class="so">3</span> Đưa đề cương lên — app chỉ lấy trong đề cương</h2>
+<div class="hang">
+<div class="o" style="flex:1;min-width:240px"><label>File đề cương (.docx, .pdf, .txt, ảnh)</label><input type="file" id="fileDeCuong" accept=".docx,.pdf,.txt,.png,.jpg,.jpeg,.webp"></div>
+<button class="phu" id="btnDocFile">Đọc file</button>
+</div>
+<div class="o" style="margin-top:10px"><label>Hoặc dán nội dung đề cương vào đây</label>
+<textarea id="txtDeCuong" placeholder="Dán nội dung đề cương (ghi rõ từng Bài / từng mục)…"></textarea></div>
+<div class="hang" style="margin-top:10px">
+<button id="btnChiaMuc">Chia đề cương thành mục + gắn vào bài</button>
+<span id="trangThaiDC" class="ghi" style="margin:0"></span>
+</div>
+<div class="loi" id="loiDC"></div>
+<div id="danhSachMuc"></div>
+</section>
+
+<section class="buoc" id="buoc4" style="display:none">
+<h2><span class="so">4</span> Sinh đề theo ma trận</h2>
+<div class="hang">
+<button id="btnSinhDe">🤖 Sinh đề bằng Gemini</button>
+<label style="font-size:13px;font-weight:600"><input type="checkbox" id="hienNguon" checked> Hiện mã nguồn từng câu (cho giáo viên kiểm chứng)</label>
+</div>
+<div class="tien" id="thanhTien"><div></div></div>
+<div class="ghi" id="trangThaiSinh"></div>
+<div class="loi" id="loiSinh"></div>
+<div class="ok" id="okSinh"></div>
+<div id="ketQuaDe" style="display:none"></div>
+</section>
+
+<section class="buoc" id="buoc5" style="display:none">
+<h2><span class="so">5</span> Xuất bộ hồ sơ Word</h2>
+<div class="hang">
+<button id="btnXuatHoSo">⬇ Tải trọn bộ hồ sơ (.doc)</button>
+<button class="phu" id="btnXuatMaTran">Ma trận</button>
+<button class="phu" id="btnXuatDacTa">Bản đặc tả</button>
+<button class="phu" id="btnXuatDe">Đề kiểm tra</button>
+<button class="phu" id="btnXuatDapAn">Đáp án + Hướng dẫn chấm</button>
+<button class="phu" id="btnIn">🖨 In đề</button>
+</div>
+<div class="ghi">File .doc mở bằng Microsoft Word (lưu lại thành .docx nếu cần). Giáo viên kiểm tra lại đề và đáp án trước khi dùng — giáo viên là người quyết định cuối cùng về đáp án.</div>
+</section>
+
+</main>
+<script>
+// ===== DỮ LIỆU PPCT (Trường THPT Mang Thít 2026–2027, bộ Kết nối tri thức) =====
+// pv: phạm vi kiểm tra — GK1 giữa kì I, CK1 cuối kì I, GK2 giữa kì II, CK2 cuối kì II
+const DU_LIEU={
+"Sinh học":{
+10:{chuong:[
+{ten:"Phần mở đầu",yccd:"Nêu được đối tượng, mục tiêu, vai trò của môn Sinh học; các cấp tổ chức của thế giới sống; phương pháp nghiên cứu và học tập môn Sinh học.",bai:[
+{b:1,t:"Giới thiệu khái quát môn Sinh học",s:2,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Phương pháp nghiên cứu và học tập môn Sinh học",s:2,hk:1,pv:["GK1","CK1"]},
+{b:3,t:"Các cấp tổ chức thế giới sống",s:1,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương 1. Thành phần hóa học tế bào",yccd:"Trình bày được các nguyên tố hoá học, vai trò của nước và các phân tử sinh học (carbohydrate, lipid, protein, nucleic acid) trong tế bào; đặc điểm tế bào nhân sơ.",bai:[
+{b:4,t:"Các nguyên tố hoá học và nước",s:2,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Các phân tử sinh học",s:4,hk:1,pv:["GK1","CK1"]},
+{b:6,t:"Thực hành: Nhận biết một số phân tử sinh học",s:1,hk:1,pv:["GK1","CK1"]},
+{b:7,t:"Tế bào nhân sơ",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương 2. Cấu trúc tế bào",yccd:"Mô tả được cấu trúc và chức năng các thành phần của tế bào nhân thực; phân biệt tế bào nhân sơ – nhân thực, tế bào thực vật – động vật.",bai:[
+{b:8,t:"Tế bào nhân thực",s:4,hk:1,pv:["CK1"]},
+{b:9,t:"Thực hành: Quan sát tế bào",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương 3. Trao đổi chất qua màng và truyền tin tế bào",yccd:"Giải thích được các hình thức vận chuyển qua màng (thụ động, chủ động, xuất – nhập bào); cơ chế truyền tin tế bào và thí nghiệm co, phản co nguyên sinh.",bai:[
+{b:10,t:"Trao đổi chất qua màng tế bào",s:2,hk:1,pv:["CK1"]},
+{b:11,t:"Thực hành: Thí nghiệm co và phản co nguyên sinh",s:1,hk:1,pv:["CK1"]},
+{b:12,t:"Truyền tin tế bào",s:1,hk:1,pv:["CK1"]}]},
+{ten:"Chương 4. Chuyển hóa năng lượng trong tế bào",yccd:"Trình bày được khái quát chuyển hoá vật chất và năng lượng; hô hấp tế bào, quang hợp ở mức tế bào; vai trò và các yếu tố ảnh hưởng đến hoạt tính enzyme.",bai:[
+{b:13,t:"Khái quát chuyển hóa vật chất và năng lượng",s:3,hk:1,pv:["CK1"]},
+{b:14,t:"Phân giải và tổng hợp các chất trong tế bào",s:3,hk:1,pv:["CK1"]},
+{b:15,t:"Thực hành: Thí nghiệm phân tích yếu tố ảnh hưởng đến hoạt tính của enzyme và kiểm tra hoạt tính của enzyme amylase",s:1,hk:1,pv:["CK1"]}]},
+{ten:"Chương 5. Chu kì tế bào và phân bào",yccd:"Mô tả được chu kì tế bào, nguyên phân, giảm phân và ý nghĩa; một số thành tựu công nghệ tế bào.",bai:[
+{b:16,t:"Chu kì tế bào và nguyên phân",s:3,hk:2,pv:["GK2","CK2"]},
+{b:17,t:"Giảm phân",s:3,hk:2,pv:["GK2","CK2"]},
+{b:18,t:"Thực hành: Làm và quan sát tiêu bản quá trình nguyên phân và giảm phân",s:2,hk:2,pv:["GK2","CK2"]},
+{b:19,t:"Công nghệ tế bào",s:2,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương 6. Sinh học vi sinh vật",yccd:"Trình bày được sự đa dạng, trao đổi chất, sinh trưởng, sinh sản của vi sinh vật; vai trò và ứng dụng của vi sinh vật trong thực tiễn.",bai:[
+{b:20,t:"Sự đa dạng và phương pháp nghiên cứu vi sinh vật",s:2,hk:2,pv:["GK2","CK2"]},
+{b:21,t:"Trao đổi chất, sinh trưởng và sinh sản ở vi sinh vật",s:4,hk:2,pv:["CK2"]},
+{b:22,t:"Vai trò và ứng dụng của vi sinh vật",s:4,hk:2,pv:["CK2"]},
+{b:23,t:"Thực hành: một số phương pháp nghiên cứu VSV thông dụng, tìm hiểu các sản phẩm công nghệ VSV và làm một số sản phẩm lên men từ vi sinh vật",s:2,hk:2,pv:["CK2"]}]},
+{ten:"Chương 7. Virus",yccd:"Trình bày được khái quát về virus, quá trình nhân lên; một số bệnh do virus và thành tựu nghiên cứu, ứng dụng của virus.",bai:[
+{b:24,t:"Khái quát về virus",s:2,hk:2,pv:["CK2"]},
+{b:25,t:"Một số bệnh do virus và các thành tựu nghiên cứu ứng dụng của virus",s:4,hk:2,pv:["CK2"]},
+{b:26,t:"Thực hành: Điều tra một số bệnh do virus và tuyên truyền phòng chống bệnh",s:1,hk:2,pv:["CK2"]}]}
+]},
+11:{chuong:[
+{ten:"Chương 1. Trao đổi chất và chuyển hoá năng lượng ở sinh vật",yccd:"Giải thích được trao đổi nước và khoáng, quang hợp, hô hấp ở thực vật; dinh dưỡng – tiêu hoá, hô hấp, tuần hoàn, miễn dịch, bài tiết và cân bằng nội môi ở động vật; vận dụng vào thực tiễn sản xuất và bảo vệ sức khoẻ.",bai:[
+{b:1,t:"Khái quát về trao đổi chất và chuyển hóa năng lượng trong sinh giới",s:2,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Trao đổi nước và khoáng ở thực vật",s:4,hk:1,pv:["GK1","CK1"]},
+{b:3,t:"Thực hành: Trao đổi nước và khoáng ở thực vật",s:1,hk:1,pv:["GK1","CK1"]},
+{b:4,t:"Quang hợp ở thực vật",s:3,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Thực hành: Quang hợp ở thực vật",s:1,hk:1,pv:["GK1","CK1"]},
+{b:6,t:"Hô hấp ở thực vật",s:4,hk:1,pv:["GK1","CK1"]},
+{b:7,t:"Thực hành: Hô hấp ở thực vật",s:1,hk:1,pv:["GK1","CK1"]},
+{b:8,t:"Dinh dưỡng và tiêu hoá ở động vật",s:2,hk:1,pv:["CK1"]},
+{b:9,t:"Hô hấp ở động vật",s:2,hk:1,pv:["CK1"]},
+{b:10,t:"Tuần hoàn ở động vật",s:3,hk:1,pv:["CK1"]},
+{b:11,t:"Thực hành: Một số thí nghiệm về hệ tuần hoàn",s:1,hk:1,pv:["CK1"]},
+{b:12,t:"Miễn dịch ở động vật",s:2,hk:1,pv:["CK1"]},
+{b:13,t:"Bài tiết và cân bằng nội môi",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương 2. Cảm ứng ở sinh vật",yccd:"Trình bày được khái quát cảm ứng, cảm ứng ở thực vật và động vật; tập tính ở động vật và ứng dụng trong đời sống, sản xuất.",bai:[
+{b:14,t:"Khái quát về cảm ứng ở sinh vật",s:1,hk:1,pv:["CK1"]},
+{b:15,t:"Cảm ứng ở thực vật",s:2,hk:1,pv:["GK2","CK2"]},
+{b:16,t:"Thực hành: Cảm ứng ở thực vật",s:1,hk:2,pv:["GK2","CK2"]},
+{b:17,t:"Cảm ứng ở động vật",s:4,hk:2,pv:["GK2","CK2"]},
+{b:18,t:"Tập tính ở động vật",s:3,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương 3. Sinh trưởng và phát triển ở sinh vật",yccd:"Trình bày được khái quát sinh trưởng và phát triển; sinh trưởng, phát triển ở thực vật và động vật; ứng dụng trong sản xuất nông nghiệp.",bai:[
+{b:19,t:"Khái quát về sinh trưởng và phát triển ở sinh vật",s:2,hk:2,pv:["GK2","CK2"]},
+{b:20,t:"Sinh trưởng và phát triển ở thực vật",s:4,hk:2,pv:["GK2","CK2"]},
+{b:21,t:"Thực hành: Bấm ngọn, tỉa cành, tính tuổi cây",s:1,hk:2,pv:["GK2","CK2"]},
+{b:22,t:"Sinh trưởng và phát triển ở động vật",s:3,hk:2,pv:["CK2"]},
+{b:23,t:"Thực hành: Quan sát quá trình biến thái ở động vật",s:1,hk:2,pv:["CK2"]}]},
+{ten:"Chương 4. Sinh sản ở sinh vật",yccd:"Trình bày được khái quát sinh sản; sinh sản ở thực vật và động vật; ứng dụng nhân giống và điều khiển sinh sản trong sản xuất.",bai:[
+{b:24,t:"Khái quát về sinh sản ở sinh vật",s:1,hk:2,pv:["CK2"]},
+{b:25,t:"Sinh sản ở thực vật",s:2,hk:2,pv:["CK2"]},
+{b:26,t:"Thực hành: Nhân giống bằng sinh sản sinh dưỡng và thụ phấn cho cây",s:1,hk:2,pv:["CK2"]},
+{b:27,t:"Sinh sản ở động vật",s:2,hk:2,pv:["CK2"]}]},
+{ten:"Chương 5. Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật và một số ngành nghề liên quan",yccd:"Phân tích được mối quan hệ giữa các quá trình sinh lí trong cơ thể; kể tên được một số ngành nghề liên quan đến sinh học cơ thể.",bai:[
+{b:28,t:"Mối quan hệ giữa các quá trình sinh lí trong cơ thể sinh vật",s:1,hk:2,pv:["CK2"]},
+{b:29,t:"Một số ngành nghề liên quan đến sinh học cơ thể",s:1,hk:2,pv:["CK2"]}]}
+]},
+12:{chuong:[
+{ten:"Chương I. Di truyền phân tử",yccd:"Trình bày được cấu trúc DNA, cơ chế tái bản; gene, quá trình truyền đạt thông tin di truyền; điều hoà biểu hiện gene; đột biến gene; công nghệ gene và ứng dụng.",bai:[
+{b:1,t:"DNA và cơ chế tái bản",s:2,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Gene, quá trình truyền đạt thông tin di truyền và hệ gene",s:3,hk:1,pv:["GK1","CK1"]},
+{b:3,t:"Điều hòa biểu hiện gene",s:1,hk:1,pv:["GK1","CK1"]},
+{b:4,t:"Đột biến gene",s:2,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Công nghệ gene",s:2,hk:1,pv:["GK1","CK1"]},
+{b:6,t:"Thực hành: Tách chiết DNA",s:1,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương II. Di truyền nhiễm sắc thể",yccd:"Trình bày được cấu trúc, chức năng nhiễm sắc thể; học thuyết Mendel và mở rộng; di truyền giới tính, liên kết gene, hoán vị gene; đột biến nhiễm sắc thể; di truyền học người.",bai:[
+{b:7,t:"Cấu trúc và chức năng của nhiễm sắc thể",s:1,hk:1,pv:["GK1","CK1"]},
+{b:12,t:"Đột biến nhiễm sắc thể",s:3,hk:1,pv:["GK1","CK1"]},
+{b:14,t:"Thực hành: Quan sát một số dạng đột biến nhiễm sắc thể",s:1,hk:1,pv:["GK1","CK1"]},
+{b:8,t:"Học thuyết di truyền của Mendel",s:2,hk:1,pv:["CK1"]},
+{b:9,t:"Mở rộng học thuyết Mendel",s:2,hk:1,pv:["CK1"]},
+{b:10,t:"Di truyền giới tính và di truyền liên kết với giới tính",s:2,hk:1,pv:["CK1"]},
+{b:11,t:"Liên kết gene và hoán vị gene",s:2,hk:1,pv:["CK1"]},
+{b:13,t:"Di truyền học người và di truyền y học",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương III. Mở rộng học thuyết di truyền nhiễm sắc thể",yccd:"Trình bày được di truyền gene ngoài nhân; tương tác kiểu gene – môi trường; thành tựu chọn giống; thường biến.",bai:[
+{b:15,t:"Di truyền gene ngoài nhân",s:1,hk:1,pv:["CK1"]},
+{b:16,t:"Tương tác giữa kiểu gen với môi trường và thành tựu chọn giống",s:1,hk:1,pv:["CK1"]},
+{b:17,t:"Thực hành: Thí nghiệm về thường biến ở cây trồng",s:1,hk:1,pv:["GK2","CK2"]}]},
+{ten:"Chương IV. Di truyền quần thể",yccd:"Trình bày được cấu trúc di truyền quần thể, định luật Hardy–Weinberg và các nhân tố làm thay đổi tần số allele.",bai:[
+{b:18,t:"Di truyền học quần thể",s:2,hk:2,pv:["GK2"]}]},
+{ten:"Chương V. Bằng chứng và các học thuyết tiến hóa",yccd:"Trình bày được các bằng chứng tiến hoá; quan niệm của Darwin; học thuyết tiến hoá tổng hợp hiện đại; tiến hoá lớn và phát sinh chủng loại.",bai:[
+{b:19,t:"Các bằng chứng tiến hóa",s:1,hk:2,pv:["GK2","CK2"]},
+{b:20,t:"Quan niệm của Đacuyn về chọn lọc tự nhiên và hình thành loài",s:1,hk:2,pv:["GK2","CK2"]},
+{b:21,t:"Học thuyết tiến hóa tổng hợp hiện đại",s:2,hk:2,pv:["GK2","CK2"]},
+{b:22,t:"Tiến hóa và quá trình phát sinh chủng loại",s:2,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương VI. Môi trường và sinh thái học quần thể",yccd:"Trình bày được môi trường, các nhân tố sinh thái; sinh thái học quần thể và các đặc trưng cơ bản của quần thể.",bai:[
+{b:23,t:"Môi trường và các nhân tố sinh thái",s:2,hk:2,pv:["GK2","CK2"]},
+{b:24,t:"Sinh thái học quần thể",s:3,hk:2,pv:["GK2","CK2"]},
+{b:25,t:"Thực hành: Xác định một số đặc trưng cơ bản của quần thể sinh vật",s:1,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương VII. Sinh thái học quần xã",yccd:"Trình bày được quần xã sinh vật, hệ sinh thái, trao đổi chất và chuyển hoá năng lượng, diễn thế sinh thái, sinh quyển và các chu trình sinh – địa – hoá.",bai:[
+{b:26,t:"Quần xã sinh vật",s:3,hk:2,pv:["CK2"]},
+{b:27,t:"Thực hành: Tìm hiểu cấu trúc dinh dưỡng của quần xã trong tự nhiên",s:1,hk:2,pv:["CK2"]},
+{b:28,t:"Hệ sinh thái",s:1,hk:2,pv:["CK2"]},
+{b:29,t:"Trao đổi chất và chuyển hóa năng lượng trong hệ sinh thái",s:2,hk:2,pv:["CK2"]},
+{b:30,t:"Diễn thế sinh thái",s:1,hk:2,pv:["CK2"]},
+{b:31,t:"Sinh quyển, khu sinh học và chu trình sinh - địa - hóa",s:2,hk:2,pv:["CK2"]},
+{b:32,t:"Thực hành: Thiết kế hệ sinh thái nhân tạo",s:1,hk:2,pv:["CK2"]}]},
+{ten:"Chương VIII. Sinh thái học phục hồi, bảo tồn và phát triển bền vững",yccd:"Trình bày được sinh thái học phục hồi, bảo tồn đa dạng sinh vật và phát triển bền vững; đề xuất giải pháp bảo tồn tại địa phương.",bai:[
+{b:33,t:"Sinh thái học phục hồi và bảo tồn đa dạng sinh vật",s:1,hk:2,pv:["CK2"]},
+{b:34,t:"Phát triển bền vững",s:1,hk:2,pv:["CK2"]},
+{b:35,t:"Dự án: Tìm hiểu thực trạng bảo tồn sinh thái tại địa phương và đề xuất giải pháp bảo tồn",s:1,hk:2,pv:["CK2"]}]}
+]}
+},
+"Công nghệ nông nghiệp":{
+10:{chuong:[
+{ten:"Chương I. Giới thiệu chung về trồng trọt",yccd:"Trình bày được vai trò, triển vọng của trồng trọt; cây trồng và các yếu tố chính trong trồng trọt.",bai:[
+{b:1,t:"Giới thiệu về trồng trọt",s:3,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Cây trồng và các yếu tố chính trong trồng trọt",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương II. Đất trồng",yccd:"Trình bày được đặc điểm đất trồng, biện pháp sử dụng, cải tạo, bảo vệ đất; giá thể trồng cây; xác định độ chua, độ mặn của đất.",bai:[
+{b:3,t:"Giới thiệu về đất trồng",s:2,hk:1,pv:["GK1","CK1"]},
+{b:4,t:"Sử dụng, cải tạo và bảo vệ đất trồng",s:2,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Giá thể trồng cây",s:3,hk:1,pv:["GK1","CK1"]},
+{b:6,t:"Thực hành: Xác định độ chua và độ mặn của đất",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương III. Phân bón",yccd:"Trình bày được các loại phân bón, cách sử dụng và bảo quản; ứng dụng công nghệ vi sinh trong sản xuất phân bón; nhận biết một số loại phân bón hoá học.",bai:[
+{b:7,t:"Giới thiệu về phân bón",s:2,hk:1,pv:["GK1","CK1"]},
+{b:8,t:"Sử dụng và bảo quản phân bón",s:2,hk:1,pv:["CK1"]},
+{b:9,t:"Ứng dụng công nghệ vi sinh trong sản xuất phân bón",s:2,hk:1,pv:["CK1"]},
+{b:10,t:"Thực hành nhận biết một số loại phân bón hóa học",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương IV. Công nghệ giống cây trồng",yccd:"Trình bày được khái niệm, vai trò của giống cây trồng; một số phương pháp chọn tạo và nhân giống cây trồng.",bai:[
+{b:11,t:"Khái niệm và vai trò của giống cây trồng",s:2,hk:1,pv:["CK1"]},
+{b:12,t:"Một số phương pháp chọn tạo giống cây trồng",s:3,hk:1,pv:["CK1"]},
+{b:13,t:"Nhân giống cây trồng",s:2,hk:1,pv:["CK1"]},
+{b:14,t:"Thực hành: nhân giống cây ăn quả bằng phương pháp ghép",s:1,hk:1,pv:["CK1"]}]},
+{ten:"Chương V. Phòng trừ sâu, bệnh hại cây trồng",yccd:"Trình bày được một số sâu, bệnh hại cây trồng thường gặp và biện pháp phòng trừ; ứng dụng công nghệ vi sinh trong phòng trừ sâu, bệnh.",bai:[
+{b:15,t:"Sâu, bệnh hại cây trồng và ý nghĩa của việc phòng trừ",s:2,hk:2,pv:["GK2","CK2"]},
+{b:16,t:"Một số sâu hại cây trồng thường gặp và biện pháp phòng trừ",s:3,hk:2,pv:["GK2","CK2"]},
+{b:17,t:"Một số bệnh hại cây trồng thường gặp và biện pháp phòng trừ",s:3,hk:2,pv:["GK2","CK2"]},
+{b:18,t:"Ứng dụng công nghệ vi sinh trong phòng trừ sâu, bệnh hại cây trồng",s:2,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương VI. Kĩ thuật trồng trọt",yccd:"Trình bày được quy trình trồng trọt, cơ giới hoá; công nghệ cao trong thu hoạch, bảo quản và chế biến sản phẩm trồng trọt.",bai:[
+{b:19,t:"Quy trình trồng trọt và cơ giới hóa trong trồng trọt",s:2,hk:2,pv:["GK2","CK2"]},
+{b:20,t:"Công nghệ cao trong thu hoạch và bảo quản sản phẩm trồng trọt",s:2,hk:2,pv:["GK2","CK2"]},
+{b:21,t:"Chế biến sản phẩm trồng trọt",s:2,hk:2,pv:["GK2","CK2"]},
+{b:22,t:"Dự án trồng hoa trong chậu",s:2,hk:2,pv:["CK2"]}]},
+{ten:"Chương VII. Trồng trọt công nghệ cao",yccd:"Trình bày được một số công nghệ cao trong trồng trọt và công nghệ trồng cây không dùng đất.",bai:[
+{b:23,t:"Giới thiệu về trồng trọt công nghệ cao",s:2,hk:2,pv:["CK2"]},
+{b:24,t:"Một số công nghệ cao trong trồng trọt",s:2,hk:2,pv:["CK2"]},
+{b:25,t:"Công nghệ trồng cây không dùng đất",s:2,hk:2,pv:["CK2"]}]},
+{ten:"Chương VIII. Bảo vệ môi trường trong trồng trọt",yccd:"Trình bày được sự cần thiết bảo vệ môi trường trong trồng trọt; ứng dụng công nghệ vi sinh trong bảo vệ môi trường và xử lí chất thải trồng trọt.",bai:[
+{b:26,t:"Sự cần thiết phải bảo vệ môi trường trong trồng trọt",s:1,hk:2,pv:["CK2"]},
+{b:27,t:"Ứng dụng công nghệ vi sinh trong bảo vệ môi trường và xử lí chất thải trồng trọt",s:2,hk:2,pv:["CK2"]},
+{b:28,t:"Thực hành: Sử dụng rơm, rạ để trồng nấm rơm",s:1,hk:2,pv:["CK2"]}]}
+]},
+11:{chuong:[
+{ten:"Chương 1. Giới thiệu chung về chăn nuôi",yccd:"Trình bày được vai trò, triển vọng của chăn nuôi; vật nuôi và các phương thức chăn nuôi.",bai:[
+{b:1,t:"Vai trò và triển vọng của chăn nuôi",s:2,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Vật nuôi và phương thức chăn nuôi",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương 2. Công nghệ giống vật nuôi",yccd:"Trình bày được khái niệm, vai trò của giống; chọn giống, nhân giống vật nuôi; ứng dụng công nghệ sinh học trong chọn và nhân giống.",bai:[
+{b:3,t:"Khái niệm, vai trò của giống trong chăn nuôi",s:1,hk:1,pv:["GK1","CK1"]},
+{b:4,t:"Chọn giống vật nuôi",s:2,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Nhân giống vật nuôi",s:2,hk:1,pv:["GK1","CK1"]},
+{b:6,t:"Ứng dụng công nghệ sinh học trong chọn và nhân giống vật nuôi",s:4,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương 3. Công nghệ thức ăn chăn nuôi",yccd:"Trình bày được thức ăn và nhu cầu dinh dưỡng của vật nuôi; sản xuất, chế biến và bảo quản thức ăn chăn nuôi.",bai:[
+{b:7,t:"Thức ăn và nhu cầu dinh dưỡng của vật nuôi",s:3,hk:1,pv:["CK1"]},
+{b:8,t:"Sản xuất và chế biến thức ăn chăn nuôi",s:3,hk:1,pv:["CK1"]},
+{b:9,t:"Bảo quản thức ăn chăn nuôi",s:2,hk:1,pv:["CK1"]},
+{b:10,t:"Thực hành: Chế biến, bảo quản thức ăn cho vật nuôi",s:1,hk:1,pv:["CK1"]}]},
+{ten:"Chương 4. Phòng, trị bệnh cho vật nuôi",yccd:"Trình bày được vai trò phòng, trị bệnh; một số bệnh phổ biến ở lợn, gia cầm, trâu bò và biện pháp phòng, trị; ứng dụng công nghệ sinh học trong phòng, trị bệnh.",bai:[
+{b:11,t:"Vai trò của phòng, trị bệnh trong chăn nuôi",s:2,hk:1,pv:["CK1"]},
+{b:12,t:"Một số bệnh phổ biến ở lợn và biện pháp phòng, trị",s:3,hk:1,pv:["CK1"]},
+{b:13,t:"Một số bệnh phổ biến ở gia cầm và biện pháp phòng, trị",s:2,hk:1,pv:["GK2","CK2"]},
+{b:14,t:"Một số bệnh phổ biến ở trâu, bò và biện pháp phòng, trị",s:3,hk:2,pv:["GK2","CK2"]},
+{b:15,t:"Ứng dụng công nghệ sinh học trong phòng, trị bệnh vật nuôi",s:3,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương 5. Công nghệ chăn nuôi",yccd:"Trình bày được chuồng nuôi, vệ sinh trong chăn nuôi; nuôi dưỡng, chăm sóc vật nuôi; chăn nuôi VietGAP, chăn nuôi công nghệ cao; bảo quản, chế biến sản phẩm chăn nuôi.",bai:[
+{b:16,t:"Chuồng nuôi và biện pháp vệ sinh trong chăn nuôi",s:3,hk:2,pv:["GK2","CK2"]},
+{b:17,t:"Nuôi dưỡng và chăm sóc vật nuôi",s:4,hk:2,pv:["GK2","CK2"]},
+{b:18,t:"Chăn nuôi theo tiêu chuẩn VietGAP",s:2,hk:2,pv:["CK2"]},
+{b:19,t:"Chăn nuôi công nghệ cao",s:2,hk:2,pv:["CK2"]},
+{b:20,t:"Bảo quản và chế biến sản phẩm chăn nuôi",s:4,hk:2,pv:["CK2"]}]},
+{ten:"Chương 6. Bảo vệ môi trường trong chăn nuôi",yccd:"Trình bày được sự cần thiết bảo vệ môi trường trong chăn nuôi và xử lý chất thải chăn nuôi.",bai:[
+{b:21,t:"Sự cần thiết bảo vệ môi trường trong chăn nuôi",s:3,hk:2,pv:["CK2"]},
+{b:22,t:"Xử lý chất thải chăn nuôi",s:3,hk:2,pv:["CK2"]}]}
+]},
+12:{chuong:[
+{ten:"Chương I. Giới thiệu chung về lâm nghiệp",yccd:"Trình bày được vai trò, triển vọng của lâm nghiệp; các hoạt động lâm nghiệp cơ bản và nguyên nhân suy thoái tài nguyên rừng.",bai:[
+{b:1,t:"Vai trò và triển vọng của lâm nghiệp",s:2,hk:1,pv:["GK1","CK1"]},
+{b:2,t:"Các hoạt động lâm nghiệp cơ bản và nguyên nhân chủ yếu làm suy thoái tài nguyên rừng",s:3,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương II. Trồng và chăm sóc rừng",yccd:"Trình bày được vai trò, nhiệm vụ trồng và chăm sóc rừng; quy luật sinh trưởng, phát triển của cây rừng; kĩ thuật trồng và chăm sóc rừng.",bai:[
+{b:3,t:"Vai trò, nhiệm vụ của trồng và chăm sóc rừng",s:2,hk:1,pv:["GK1","CK1"]},
+{b:4,t:"Quy luật sinh trưởng và phát triển của cây rừng",s:2,hk:1,pv:["GK1","CK1"]},
+{b:5,t:"Kĩ thuật trồng và chăm sóc rừng",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương III. Bảo vệ và khai thác tài nguyên rừng bền vững",yccd:"Trình bày được ý nghĩa, nhiệm vụ, thực trạng bảo vệ và khai thác rừng; các biện pháp bảo vệ, khai thác tài nguyên rừng bền vững.",bai:[
+{b:6,t:"Ý nghĩa, nhiệm vụ, thực trạng của việc bảo vệ và khai thác rừng",s:2,hk:1,pv:["GK1","CK1"]},
+{b:7,t:"Biện pháp bảo vệ và khai thác tài nguyên rừng",s:2,hk:1,pv:["GK1","CK1"]}]},
+{ten:"Chương IV. Giới thiệu chung về thuỷ sản",yccd:"Trình bày được vai trò, triển vọng của thuỷ sản; các nhóm thuỷ sản và một số phương thức nuôi phổ biến.",bai:[
+{b:8,t:"Vai trò và triển vọng của thuỷ sản",s:2,hk:1,pv:["CK1"]},
+{b:9,t:"Các nhóm thuỷ sản và một số phương thức nuôi phổ biến",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương V. Môi trường nuôi thuỷ sản",yccd:"Trình bày được môi trường nuôi thuỷ sản; quản lí và biện pháp xử lí môi trường nuôi thuỷ sản.",bai:[
+{b:10,t:"Giới thiệu về môi trường nuôi thuỷ sản",s:2,hk:1,pv:["CK1"]},
+{b:11,t:"Quản lí môi trường nuôi thuỷ sản",s:2,hk:1,pv:["CK1"]},
+{b:12,t:"Biện pháp xử lí môi trường nuôi thuỷ sản",s:2,hk:1,pv:["CK1"]}]},
+{ten:"Chương VI. Công nghệ giống thuỷ sản",yccd:"Trình bày được vai trò của giống thuỷ sản; sinh sản của cá và tôm; ứng dụng công nghệ sinh học trong chọn và nhân giống thuỷ sản.",bai:[
+{b:13,t:"Vai trò của giống thuỷ sản",s:1,hk:1,pv:["CK1"]},
+{b:14,t:"Sinh sản của cá và tôm",s:3,hk:1,pv:["CK1"]},
+{b:15,t:"Ứng dụng công nghệ sinh học trong chọn và nhân giống thuỷ sản",s:2,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương VII. Công nghệ thức ăn thuỷ sản",yccd:"Trình bày được thức ăn thuỷ sản; phương pháp bảo quản, chế biến thức ăn; ứng dụng công nghệ sinh học trong bảo quản, chế biến thức ăn thuỷ sản.",bai:[
+{b:16,t:"Thức ăn thuỷ sản",s:2,hk:2,pv:["GK2","CK2"]},
+{b:17,t:"Phương pháp bảo quản và chế biến thức ăn thuỷ sản",s:2,hk:2,pv:["GK2","CK2"]},
+{b:18,t:"Ứng dụng công nghệ sinh học trong bảo quản, chế biến thức ăn thuỷ sản",s:2,hk:2,pv:["GK2","CK2"]}]},
+{ten:"Chương VIII. Công nghệ nuôi thuỷ sản",yccd:"Trình bày được công nghệ nuôi một số loài thuỷ sản phổ biến; nuôi thuỷ sản VietGAP, ứng dụng công nghệ cao; bảo quản và chế biến sản phẩm thuỷ sản.",bai:[
+{b:19,t:"Công nghệ nuôi một số loài thuỷ sản phổ biến ở Việt Nam",s:3,hk:2,pv:["GK2","CK2"]},
+{b:20,t:"Nuôi thuỷ sản theo tiêu chuẩn VietGAP",s:2,hk:2,pv:["GK2","CK2"]},
+{b:21,t:"Một số ứng dụng công nghệ cao trong nuôi thuỷ sản",s:2,hk:2,pv:["CK2"]},
+{b:22,t:"Bảo quản và chế biến sản phẩm thuỷ sản",s:3,hk:2,pv:["CK2"]}]},
+{ten:"Chương IX. Phòng, trị bệnh thuỷ sản",yccd:"Trình bày được vai trò phòng, trị bệnh thuỷ sản; một số bệnh thuỷ sản phổ biến và biện pháp phòng, trị; ứng dụng công nghệ sinh học trong phòng, trị bệnh.",bai:[
+{b:23,t:"Vai trò của phòng, trị bệnh thuỷ sản",s:1,hk:2,pv:["CK2"]},
+{b:24,t:"Một số bệnh thuỷ sản phổ biến và biện pháp phòng, trị",s:3,hk:2,pv:["CK2"]},
+{b:25,t:"Ứng dụng công nghệ sinh học trong phòng, trị bệnh thuỷ sản",s:2,hk:2,pv:["CK2"]}]},
+{ten:"Chương X. Bảo vệ và khai thác nguồn lợi thuỷ sản",yccd:"Trình bày được bảo vệ và khai thác nguồn lợi thuỷ sản.",bai:[
+{b:26,t:"Bảo vệ nguồn lợi thuỷ sản",s:2,hk:2,pv:["CK2"]},
+{b:27,t:"Khai thác nguồn lợi thuỷ sản",s:2,hk:2,pv:["CK2"]}]}
+]}
+}
+};
+// ===== TRẠNG THÁI =====
+const DANG=[{ma:"NL",ten:"Nhiều lựa chọn"},{ma:"DS",ten:"Đúng – Sai"},{ma:"TLN",ten:"Trả lời ngắn"},{ma:"TL",ten:"Tự luận"}];
+const MUC=[{ma:"B",ten:"Biết"},{ma:"H",ten:"Hiểu"},{ma:"VD",ten:"Vận dụng"}];
+const CHUAN_DIEM={NL:3,DS:2,TLN:2,TL:3};
+const CHUAN_MUC={B:40,H:30,VD:30};
+let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},mucDC:[],ganMuc:{},de:null,model:null};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+function diemCau(d){return parseFloat({NL:$("diemNL").value,DS:$("diemDS").value,TLN:$("diemTLN").value,TL:$("diemTL").value}[d])||0}
+function layBaiList(){
+  const mon=TT.mon,lop=TT.lop,loai=TT.loai;
+  const ds=[];
+  DU_LIEU[mon][lop].chuong.forEach((c,ci)=>{
+    c.bai.forEach(b=>{
+      if(loai==="TX"||b.pv.includes(loai)) ds.push({ci,chuong:c.ten,yccd:c.yccd,b:b.b,t:b.t,s:b.s,hk:b.hk,key:mon+"|"+lop+"|"+b.b});
+    });
+  });
+  return ds;
+}
+function hienMaTran(){
+  TT.mon=$("chonMon").value;TT.lop=parseInt($("chonLop").value);TT.loai=$("chonLoai").value;
+  TT.baiList=layBaiList();TT.maTran={};
+  $("buoc2").style.display="block";$("buoc3").style.display="block";
+  veMaTran();
+  $("buoc2").scrollIntoView({behavior:"smooth"});
+}
+function veMaTran(){
+  const tb=$("bangMaTran");
+  let h="<tr><th rowspan='3' style='width:34px'>TT</th><th rowspan='3' style='min-width:230px'>Chủ đề / Chương<br>Nội dung / đơn vị kiến thức</th>";
+  h+="<th colspan='12'>Mức độ đánh giá (số câu)</th><th colspan='3'>Tổng (số câu)</th><th rowspan='3'>Tỉ lệ<br>% điểm</th></tr>";
+  h+="<tr>"+DANG.map(d=>`<th colspan='3' class='dang'>${d.ten}</th>`).join("")+"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th></tr>";
+  h+="<tr>"+DANG.map(()=>MUC.map(m=>`<th>${m.ten}</th>`).join("")).join("")+"</tr>";
+  let tt=0,chuongCu=null;
+  TT.baiList.forEach((b,i)=>{
+    if(b.chuong!==chuongCu){chuongCu=b.chuong;h+=`<tr class='chuong'><td colspan='17'>${esc(b.chuong)}</td></tr>`}
+    tt++;
+    const chuaGan=!TT.ganMuc[b.key];
+    h+=`<tr><td>${tt}</td><td class='trai ${chuaGan&&TT.mucDC.length?"trong":""}'><b>Bài ${b.b}.</b> ${esc(b.t)} <span class='ghi'>(${b.s} tiết)</span></td>`;
+    DANG.forEach(d=>MUC.forEach(m=>{
+      const k=b.key+"|"+d.ma+"|"+m.ma;
+      h+=`<td><input type='number' min='0' max='30' value='${TT.maTran[k]||0}' data-k='${k}' onchange='doiO(this)'></td>`;
+    }));
+    h+=`<td id='tongB${i}'></td><td id='tongH${i}'></td><td id='tongVD${i}'></td><td id='tile${i}'></td></tr>`;
+  });
+  h+="<tr class='tong'><td colspan='2'>Tổng số câu</td>"+DANG.map(d=>MUC.map(m=>`<td id='tc_${d.ma}_${m.ma}'></td>`).join("")).join("")+"<td id='tc_B'></td><td id='tc_H'></td><td id='tc_VD'></td><td id='tc_all'></td></tr>";
+  h+="<tr class='tong'><td colspan='2'>Tổng số điểm</td>"+DANG.map(d=>MUC.map(m=>`<td id='td_${d.ma}_${m.ma}'></td>`).join("")).join("")+"<td id='td_B'></td><td id='td_H'></td><td id='td_VD'></td><td id='td_all'></td></tr>";
+  h+="<tr class='tong'><td colspan='2'>Tỉ lệ %</td>"+DANG.map(d=>MUC.map(m=>`<td id='tl_${d.ma}_${m.ma}'></td>`).join("")).join("")+"<td id='tl_B'></td><td id='tl_H'></td><td id='tl_VD'></td><td>100%</td></tr>";
+  tb.innerHTML=h;
+  tinhMaTran();
+}
+function doiO(inp){TT.maTran[inp.dataset.k]=Math.max(0,parseInt(inp.value)||0);tinhMaTran()}
+function tinhMaTran(){
+  const tc={},td={};let tongCau=0,tongDiem=0;
+  DANG.forEach(d=>MUC.forEach(m=>{tc[d.ma+"_"+m.ma]=0;td[d.ma+"_"+m.ma]=0}));
+  const theoMucC={B:0,H:0,VD:0},theoMucD={B:0,H:0,VD:0},theoDangD={NL:0,DS:0,TLN:0,TL:0};
+  TT.baiList.forEach((b,i)=>{
+    let rb=0,rh=0,rvd=0,rd=0;
+    DANG.forEach(d=>MUC.forEach(m=>{
+      const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;
+      tc[d.ma+"_"+m.ma]+=n;td[d.ma+"_"+m.ma]+=n*diemCau(d.ma);
+      theoMucC[m.ma]+=n;theoMucD[m.ma]+=n*diemCau(d.ma);theoDangD[d.ma]+=n*diemCau(d.ma);
+      tongCau+=n;tongDiem+=n*diemCau(d.ma);rd+=n*diemCau(d.ma);
+      if(m.ma==="B")rb+=n;if(m.ma==="H")rh+=n;if(m.ma==="VD")rvd+=n;
+    }));
+    const e1=$("tongB"+i),e2=$("tongH"+i),e3=$("tongVD"+i),e4=$("tile"+i);
+    if(e1){e1.textContent=rb||"";e2.textContent=rh||"";e3.textContent=rvd||"";e4.textContent=tongDiem&&rd?"" :"";}
+    b._diem=rd;
+  });
+  TT.baiList.forEach((b,i)=>{const e=$("tile"+i);if(e)e.textContent=tongDiem&&b._diem?(b._diem/tongDiem*100).toFixed(1)+"%":""});
+  DANG.forEach(d=>MUC.forEach(m=>{
+    const a=$("tc_"+d.ma+"_"+m.ma),bb=$("td_"+d.ma+"_"+m.ma),c=$("tl_"+d.ma+"_"+m.ma);
+    if(a){a.textContent=tc[d.ma+"_"+m.ma]||0;bb.textContent=td[d.ma+"_"+m.ma].toFixed(2).replace(/\.?0+$/,"");c.textContent=tongDiem?(td[d.ma+"_"+m.ma]/tongDiem*100).toFixed(1)+"%":"0%"}
+  }));
+  MUC.forEach(m=>{
+    const a=$("tc_"+m.ma),bb=$("td_"+m.ma),c=$("tl_"+m.ma);
+    if(a){a.textContent=theoMucC[m.ma];bb.textContent=theoMucD[m.ma].toFixed(2).replace(/\.?0+$/,"");c.textContent=tongDiem?(theoMucD[m.ma]/tongDiem*100).toFixed(1)+"%":"0%"}
+  });
+  const ta=$("tc_all"),tb2=$("td_all");if(ta){ta.textContent=tongCau;tb2.textContent=tongDiem.toFixed(2).replace(/\.?0+$/,"")}
+  let chips=`<span class='chip'>Tổng: ${tongCau} câu · ${tongDiem.toFixed(2).replace(/\.?0+$/,"")} điểm</span>`;
+  DANG.forEach(d=>{const lech=Math.abs(theoDangD[d.ma]-CHUAN_DIEM[d.ma]);chips+=`<span class='chip ${tongDiem&&lech>0.5?"cam":""}'>${d.ten}: ${theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")}đ / chuẩn ${CHUAN_DIEM[d.ma]}đ</span>`});
+  MUC.forEach(m=>{const tl=tongDiem?theoMucD[m.ma]/tongDiem*100:0;const lech=Math.abs(tl-CHUAN_MUC[m.ma]);chips+=`<span class='chip ${tongDiem&&lech>5?"cam":""}'>${m.ten}: ${tl.toFixed(1)}% / chuẩn ${CHUAN_MUC[m.ma]}%</span>`});
+  $("tongQuanMaTran").innerHTML=chips;
+  const cb=$("canhBaoLech");
+  if(tongDiem>0){
+    const lechDang=DANG.filter(d=>Math.abs(theoDangD[d.ma]-CHUAN_DIEM[d.ma])>0.5).map(d=>d.ten+" ("+theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")+"đ, chuẩn khoảng "+CHUAN_DIEM[d.ma]+"đ)");
+    const lechMuc=MUC.filter(m=>Math.abs(theoMucD[m.ma]/tongDiem*100-CHUAN_MUC[m.ma])>5).map(m=>m.ten+" ("+(theoMucD[m.ma]/tongDiem*100).toFixed(1)+"%, chuẩn khoảng "+CHUAN_MUC[m.ma]+"%)");
+    if(Math.abs(tongDiem-10)>0.01||lechDang.length||lechMuc.length){
+      cb.innerHTML="⚠️ <b>Lệch chuẩn 7991:</b> "+(Math.abs(tongDiem-10)>0.01?"tổng điểm hiện "+tongDiem.toFixed(2).replace(/\.?0+$/,"")+" (thang 10). ":"")+(lechDang.length?"Dạng lệch: "+lechDang.join("; ")+". ":"")+(lechMuc.length?"Mức độ lệch: "+lechMuc.join("; ")+".":"")+" (Công văn 7991 ghi tỉ lệ là mức “khoảng” — giáo viên cân đối lại cho phù hợp.)";
+      cb.classList.add("hien");
+    }else cb.classList.remove("hien");
+  }else cb.classList.remove("hien");
+  return{tongCau,tongDiem};
+}
+function phanBo(weights,total){
+  const sum=weights.reduce((a,b)=>a+b,0)||1;
+  const raw=weights.map(w=>w/sum*total);
+  const base=raw.map(Math.floor);
+  let con=total-base.reduce((a,b)=>a+b,0);
+  const order=raw.map((r,i)=>[r-Math.floor(r),i]).sort((a,b)=>b[0]-a[0]);
+  for(let k=0;k<order.length&&con>0;k++){base[order[k][1]]++;con--}
+  return base;
+}
+function tuPhanBo(){
+  TT.maTran={};
+  const mucTieuCau={NL:12,DS:2,TLN:8,TL:3};
+  const w=TT.baiList.map(b=>b.s);
+  DANG.forEach(d=>{
+    const soCauBai=phanBo(w,mucTieuCau[d.ma]);
+    const theoMuc=phanBo([40,30,30],mucTieuCau[d.ma]);
+    const pool=[];
+    soCauBai.forEach((n,i)=>{for(let k=0;k<n;k++)pool.push(i)});
+    // gán mức độ: rải đều theo tỉ lệ
+    let idx=0;const mucArr=[];
+    theoMuc.forEach((n,mi)=>{for(let k=0;k<n;k++)mucArr.push(MUC[mi].ma)});
+    // trộn nhẹ để mức độ rải khắp các bài
+    mucArr.sort(()=>0.5-Math.random());
+    pool.forEach((bi,k)=>{
+      const key=TT.baiList[bi].key+"|"+d.ma+"|"+mucArr[k];
+      TT.maTran[key]=(TT.maTran[key]||0)+1;
+    });
+  });
+  veMaTran();
+}
+// ===== ĐỀ CƯƠNG =====
+async function docFileDeCuong(){
+  const f=$("fileDeCuong").files[0];
+  const loi=$("loiDC");loi.classList.remove("hien");
+  if(!f){loi.textContent="Chưa chọn file đề cương.";loi.classList.add("hien");return}
+  $("trangThaiDC").textContent="Đang đọc file…";
+  try{
+    const ten=f.name.toLowerCase();
+    if(ten.endsWith(".txt")){$("txtDeCuong").value=await f.text()}
+    else if(ten.endsWith(".docx")){
+      const zip=await JSZip.loadAsync(await f.arrayBuffer());
+      const xml=await zip.file("word/document.xml").async("string");
+      const doc=new DOMParser().parseFromString(xml,"text/xml");
+      const paras=[...doc.getElementsByTagName("w:p")].map(p=>[...p.getElementsByTagName("w:t")].map(t=>t.textContent).join(""));
+      $("txtDeCuong").value=paras.join("\n");
+    }
+    else if(ten.endsWith(".pdf")){
+      pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+      let txt="";
+      for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();txt+=tc.items.map(x=>x.str).join(" ")+"\n"}
+      $("txtDeCuong").value=txt;
+    }
+    else if(/\.(png|jpe?g|webp)$/.test(ten)){
+      const key=layKey();if(!key){loi.textContent="Đọc đề cương từ ảnh cần key Gemini (bước 1).";loi.classList.add("hien");$("trangThaiDC").textContent="";return}
+      const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
+      const model=await timModel(key);
+      const kq=await goiGemini(key,model,[{text:"Chép lại toàn bộ nội dung chữ trong ảnh đề cương này, giữ nguyên cấu trúc từng mục, từng dòng. Chỉ trả về nội dung đã chép."},{inline_data:{mime_type:f.type,data:b64}}]);
+      $("txtDeCuong").value=kq;
+    }
+    else{loi.textContent="Định dạng chưa hỗ trợ. Dùng .docx, .pdf, .txt hoặc ảnh.";loi.classList.add("hien");$("trangThaiDC").textContent="";return}
+    $("trangThaiDC").textContent="Đã đọc file: "+f.name+" ("+$("txtDeCuong").value.length+" ký tự). Bấm “Chia đề cương thành mục”.";
+  }catch(e){loi.textContent="Không đọc được file: "+e.message;loi.classList.add("hien");$("trangThaiDC").textContent=""}
+}
+function chiaMucDeCuong(){
+  const txt=$("txtDeCuong").value.trim();
+  const loi=$("loiDC");loi.classList.remove("hien");
+  if(txt.length<50){loi.textContent="Nội dung đề cương quá ngắn hoặc trống.";loi.classList.add("hien");return}
+  const dong=txt.split(/\n/).map(s=>s.trim()).filter(s=>s.length>0);
+  const reTieuDe=/^(bài\s*\d+|chương\s*[\divxIVX]+|phần\s*[\divxIVX]+|mục\s*\d+|chủ đề\s*\d+|[IVX]+\.\s|\d+\.\s+[A-ZÀ-Ỹ])/i;
+  const muc=[];let cur=null;
+  dong.forEach(d=>{
+    if(reTieuDe.test(d)&&d.length<160){cur={id:"M"+(muc.length+1),tieuDe:d,noiDung:d};muc.push(cur)}
+    else if(cur){cur.noiDung+="\n"+d}
+    else{cur={id:"M1",tieuDe:"Phần mở đầu",noiDung:d};muc.push(cur)}
+  });
+  if(muc.length<2){ // chia theo đoạn
+    muc.length=0;
+    txt.split(/\n\s*\n/).forEach((p,i)=>{p=p.trim();if(p)muc.push({id:"M"+(i+1),tieuDe:p.slice(0,80),noiDung:p})});
+  }
+  TT.mucDC=muc;
+  // tự gắn: khớp "Bài N" trong tiêu đề mục
+  TT.ganMuc={};
+  TT.baiList.forEach(b=>{
+    const re=new RegExp("bài\\s*0*"+b.b+"\\b","i");
+    const m=muc.find(x=>re.test(x.tieuDe))||muc.find(x=>re.test(x.noiDung.slice(0,200)));
+    if(m)TT.ganMuc[b.key]=m.id;
+  });
+  veDanhSachMuc();veMaTran();
+  const chua=TT.baiList.filter(b=>!TT.ganMuc[b.key]);
+  $("trangThaiDC").textContent="Đã chia "+muc.length+" mục. Gắn tự động "+(TT.baiList.length-chua.length)+"/"+TT.baiList.length+" bài."+(chua.length?" Còn "+chua.length+" bài chưa có mục đề cương (ô hồng ở ma trận) — chọn mục thủ công bên dưới hoặc bổ sung đề cương.":"");
+  $("buoc4").style.display="block";
+}
+function veDanhSachMuc(){
+  let h="<details open><summary>Các mục đề cương ("+TT.mucDC.length+") và gắn mục cho từng bài</summary>";
+  TT.mucDC.forEach(m=>{h+=`<div class='mucdc'><b>${m.id}.</b> ${esc(m.tieuDe)} <span class='ghi'>(${m.noiDung.length} ký tự)</span></div>`});
+  h+="<div style='margin-top:12px'><b>Gắn mục đề cương cho từng bài:</b></div>";
+  TT.baiList.forEach(b=>{
+    h+=`<div class='hang' style='margin-top:6px;align-items:center'><span style='min-width:300px;font-size:13px'><b>Bài ${b.b}.</b> ${esc(b.t)}</span><select onchange='ganMucThuCong("${b.key}",this.value)'><option value=''>— Chưa gắn (trống) —</option>`;
+    TT.mucDC.forEach(m=>{h+=`<option value='${m.id}' ${TT.ganMuc[b.key]===m.id?"selected":""}>${m.id}. ${esc(m.tieuDe.slice(0,60))}</option>`});
+    h+="</select></div>";
+  });
+  h+="</details>";
+  $("danhSachMuc").innerHTML=h;
+}
+function ganMucThuCong(key,val){if(val)TT.ganMuc[key]=val;else delete TT.ganMuc[key];veMaTran()}
+// ===== GEMINI =====
+function layKey(){return ($("keyGemini").value||"").trim()}
+async function timModel(key){
+  if(TT.model)return TT.model;
+  if(!TT.dsModel){
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?key="+encodeURIComponent(key)+"&pageSize=100");
+    if(!r.ok)throw new Error("Key không hợp lệ hoặc bị từ chối (HTTP "+r.status+")");
+    const j=await r.json();
+    const ds=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")&&!/tts|image|embedding|aqa|transcribe|omni/i.test(m.name)).map(m=>m.name.replace("models/",""));
+    const uuTien=["gemini-flash-latest","gemini-3.5-flash-lite","gemini-3.5-flash","gemini-2.5-flash","gemini-2.5-flash-lite","gemini-flash-lite-latest","gemini-pro-latest","gemini-2.5-pro"];
+    TT.dsModel=[...uuTien.filter(u=>ds.includes(u)),...ds.filter(x=>!uuTien.includes(x))];
+    TT.modelIdx=0;
+  }
+  if(TT.modelIdx>=TT.dsModel.length)throw new Error("Key này không có model sinh chữ khả dụng (các model đều bị chặn hoặc hết hạn mức).");
+  TT.model=TT.dsModel[TT.modelIdx];
+  return TT.model;
+}
+async function goiGemini(key,model,parts,jsonMode){
+  const body={contents:[{parts}],generationConfig:{temperature:0.4,maxOutputTokens:16384}};
+  if(jsonMode)body.generationConfig.responseMimeType="application/json";
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(key),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  if(!r.ok){
+    const t=await r.text();
+    // Model bị chặn theo key (404/no longer available) -> tự chuyển model kế tiếp
+    if((r.status===404||/no longer available|not_found/i.test(t))&&TT.dsModel&&TT.modelIdx<TT.dsModel.length-1){
+      TT.modelIdx++;TT.model=TT.dsModel[TT.modelIdx];
+      return goiGemini(key,TT.model,parts,jsonMode);
+    }
+    throw new Error("Gemini lỗi HTTP "+r.status+": "+t.slice(0,300));
+  }
+  const j=await r.json();
+  const txt=(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts||[]).map(p=>p.text||"").join("");
+  if(!txt)throw new Error("Gemini không trả nội dung (có thể bị chặn an toàn hoặc hết hạn mức).");
+  return txt;
+}
+function moTaMucDo(m){return {B:"Biết (nhận biết, nhắc lại kiến thức)",H:"Hiểu (giải thích, phân tích, so sánh)",VD:"Vận dụng (áp dụng vào tình huống, bài tập, thực tiễn)"}[m]}
+function dungPrompt(dangMa,spec){
+  const tenDang={NL:"trắc nghiệm nhiều lựa chọn (4 phương án A, B, C, D, chỉ 1 đáp án đúng)",DS:"trắc nghiệm Đúng – Sai (1 ngữ cảnh + 4 ý, mỗi ý đúng hoặc sai)",TLN:"trắc nghiệm trả lời ngắn (đáp án là một số/cụm từ ngắn)",TL:"tự luận (kèm gợi ý đáp án chấm theo ý)"}[dangMa];
+  let p="Bạn là giáo viên "+TT.mon+" lớp "+TT.lop+" soạn câu hỏi kiểm tra theo Công văn 7991. Hãy soạn câu hỏi dạng "+tenDang+".\n\n";
+  p+="QUY TẮC BẮT BUỘC:\n- CHỈ được dùng nội dung trong ĐỀ CƯƠNG dưới đây. TUYỆT ĐỐI không đưa kiến thức ngoài đề cương, không bịa số liệu ngoài đề cương.\n- Mỗi câu hỏi phải gắn mã nguồn là ID của mục đề cương chứa nội dung đó.\n- Soạn ĐÚNG số câu yêu cầu cho từng bài và từng mức độ. Nếu một mục đề cương không đủ nội dung để soạn đủ số câu, hãy soạn số câu tối đa có thể và ghi rõ vào trường \"thieu\".\n- Câu hỏi rõ ràng, đáp án chính xác, phương án nhiễu hợp lí. Tiếng Việt chuẩn.\n\n";
+  p+="ĐỀ CƯƠNG (nguồn duy nhất được dùng):\n";
+  const mucDung=[...new Set(spec.map(s=>s.mucId))];
+  mucDung.forEach(id=>{const m=TT.mucDC.find(x=>x.id===id);if(m)p+="\n["+m.id+"] "+m.tieuDe+"\n"+m.noiDung+"\n"});
+  p+="\nYÊU CẦU SỐ CÂU:\n";
+  spec.forEach(s=>{p+="- Bài "+s.bai+" ("+s.tenBai+"), mức "+moTaMucDo(s.mucDo)+", nguồn mục "+s.mucId+": "+s.soCau+" câu.\n"});
+  p+="\nTrả về DUY NHẤT một JSON đúng mẫu sau, không thêm chữ nào ngoài JSON. Trường \"mucDo\" chỉ ghi đúng 1 trong 3 mã: \"B\" (Biết), \"H\" (Hiểu), \"VD\" (Vận dụng). Trường \"bai\" ghi số nguyên của bài. Trường \"muc\" ghi đúng ID mục đề cương (vd \"M2\"):\n";
+  if(dangMa==="NL")p+='{"cauHoi":[{"bai":1,"muc":"M1","mucDo":"B","cauHoi":"...","phuongAn":{"A":"...","B":"...","C":"...","D":"..."},"dapAn":"A","giaiThich":"..."}],"thieu":""}';
+  if(dangMa==="DS")p+='{"cauHoi":[{"bai":1,"muc":"M1","mucDo":"H","nguCanh":"...","y":[{"noiDung":"...","dungSai":true},{"noiDung":"...","dungSai":false},{"noiDung":"...","dungSai":true},{"noiDung":"...","dungSai":false}],"giaiThich":"..."}],"thieu":""}';
+  if(dangMa==="TLN")p+='{"cauHoi":[{"bai":1,"muc":"M1","mucDo":"VD","cauHoi":"...","dapAn":"...","giaiThich":"..."}],"thieu":""}';
+  if(dangMa==="TL")p+='{"cauHoi":[{"bai":1,"muc":"M1","mucDo":"VD","cauHoi":"...","dapAn":"Gợi ý đáp án: ý 1...; ý 2...","giaiThich":"..."}],"thieu":""}';
+  return p;
+}
+async function sinhDe(){
+  const key=layKey();const loi=$("loiSinh"),ok=$("okSinh");
+  loi.classList.remove("hien");ok.classList.remove("hien");
+  if(!key){loi.textContent="Chưa dán key Gemini ở bước 1.";loi.classList.add("hien");return}
+  if(!TT.mucDC.length){loi.textContent="Chưa có đề cương (bước 3).";loi.classList.add("hien");return}
+  const {tongCau}=tinhMaTran();
+  if(!tongCau){loi.textContent="Ma trận chưa có câu nào. Hãy chọn số câu ở bước 2.";loi.classList.add("hien");return}
+  // kiểm tra ô có câu nhưng bài chưa gắn mục
+  const thieuMuc=[];
+  TT.baiList.forEach(b=>{
+    let n=0;DANG.forEach(d=>MUC.forEach(m=>n+=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0));
+    if(n>0&&!TT.ganMuc[b.key])thieuMuc.push("Bài "+b.b+" ("+n+" câu)");
+  });
+  if(thieuMuc.length){loi.textContent="Các bài sau có câu trong ma trận nhưng CHƯA gắn mục đề cương nên app không sinh câu (không bịa ngoài đề cương): "+thieuMuc.join("; ")+". Hãy gắn mục ở bước 3 hoặc xoá số câu của các bài này.";loi.classList.add("hien");return}
+  $("btnSinhDe").disabled=true;
+  const tien=$("thanhTien");tien.style.display="block";const thanh=tien.firstElementChild;
+  const de={NL:[],DS:[],TLN:[],TL:[]};const ghiChuThieu=[];
+  try{
+    const model=await timModel(key);
+    const dangCo=DANG.filter(d=>TT.baiList.some(b=>MUC.some(m=>(TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0)>0)));
+    for(let i=0;i<dangCo.length;i++){
+      const d=dangCo[i];
+      const spec=[];
+      TT.baiList.forEach(b=>MUC.forEach(m=>{const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;if(n>0)spec.push({bai:b.b,tenBai:b.t,mucDo:m.ma,mucId:TT.ganMuc[b.key],soCau:n})}));
+      $("trangThaiSinh").textContent="Đang sinh dạng "+d.ten+" ("+(i+1)+"/"+dangCo.length+") bằng model "+model+"…";
+      thanh.style.width=Math.round(i/dangCo.length*100)+"%";
+      const txt=await goiGemini(key,model,[{text:dungPrompt(d.ma,spec)}],true);
+      let j;try{j=JSON.parse(txt)}catch(e){const m=txt.match(/\{[\s\S]*\}/);if(!m)throw new Error("Gemini trả về không đúng định dạng JSON ở dạng "+d.ten);j=JSON.parse(m[0])}
+      de[d.ma]=(j.cauHoi||[]).map(q=>{
+        const md=String(q.mucDo||"").trim();
+        q.mucDo=/^vd|vận/i.test(md)?"VD":/^h|hiểu/i.test(md)?"H":"B";
+        q.bai=parseInt(q.bai)||q.bai;
+        return q;
+      });
+      if(j.thieu)ghiChuThieu.push(d.ten+": "+j.thieu);
+    }
+    thanh.style.width="100%";
+    TT.de=de;
+    veDe();
+    // đối chiếu số câu
+    let lech=[];
+    DANG.forEach(d=>{
+      let can=0;TT.baiList.forEach(b=>MUC.forEach(m=>can+=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0));
+      if(can!==de[d.ma].length)lech.push(d.ten+": ma trận "+can+" câu, sinh được "+de[d.ma].length+" câu");
+    });
+    ok.innerHTML="✅ Đã sinh đề: "+(de.NL.length+de.DS.length+de.TLN.length+de.TL.length)+" câu."+(lech.length?"<br>⚠️ Lệch số câu so với ma trận: "+lech.join("; ")+".":" Đủ số câu theo ma trận.")+(ghiChuThieu.length?"<br>Đề cương thiếu nội dung: "+ghiChuThieu.join("; "):"")+"<br>Giáo viên kiểm tra lại từng câu và đáp án trước khi dùng.";
+    ok.classList.add("hien");
+    $("buoc5").style.display="block";
+  }catch(e){
+    loi.textContent="Lỗi khi sinh đề: "+e.message;loi.classList.add("hien");
+  }finally{$("btnSinhDe").disabled=false;$("trangThaiSinh").textContent=""}
+}
+function tenLoaiDe(){return {GK1:"KIỂM TRA GIỮA KÌ I",CK1:"KIỂM TRA CUỐI KÌ I",GK2:"KIỂM TRA GIỮA KÌ II",CK2:"KIỂM TRA CUỐI KÌ II",TX:"KIỂM TRA THƯỜNG XUYÊN"}[TT.loai]}
+function veDe(){
+  const de=TT.de;if(!de)return;
+  const hienNguon=$("hienNguon").checked;
+  const nguon=q=>hienNguon?`<span class='nguon'>Nguồn: ${esc(q.muc||"")} · Bài ${q.bai||""} · ${{B:"Biết",H:"Hiểu",VD:"Vận dụng"}[q.mucDo]||""}</span>`:"";
+  let h=`<h3>ĐỀ ${tenLoaiDe()} — MÔN ${TT.mon.toUpperCase()} ${TT.lop}</h3><p style='text-align:center'>Thời gian làm bài: ${$("thoiGian").value} phút (không kể thời gian phát đề)</p>`;
+  if(de.NL.length){h+="<p class='phan'>PHẦN I. Câu trắc nghiệm nhiều lựa chọn. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>";
+    de.NL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}<div class='pa'>A. ${esc(q.phuongAn&&q.phuongAn.A)}<br>B. ${esc(q.phuongAn&&q.phuongAn.B)}<br>C. ${esc(q.phuongAn&&q.phuongAn.C)}<br>D. ${esc(q.phuongAn&&q.phuongAn.D)}</div></div>`});}
+  if(de.DS.length){h+="<p class='phan'>PHẦN II. Câu trắc nghiệm đúng – sai. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>";
+    de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}${nguon(q)}<div class='pa'>${(q.y||[]).map((y,k)=>"abcd"[k]+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
+  if(de.TLN.length){h+="<p class='phan'>PHẦN III. Câu trắc nghiệm trả lời ngắn.</p>";
+    de.TLN.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}</div>`});}
+  if(de.TL.length){h+="<p class='phan'>PHẦN IV. Tự luận.</p>";
+    de.TL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}</div>`});}
+  h+="<p style='text-align:center;margin-top:14px'>— Hết —</p>";
+  h+="<h3>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</h3>";
+  if(de.NL.length){h+="<p class='phan'>Phần I. Nhiều lựa chọn</p><p>"+de.NL.map((q,i)=>(i+1)+". <span class='dapan'>"+esc(q.dapAn)+"</span>").join(" &nbsp; ")+"</p>";
+    de.NL.forEach((q,i)=>{if(q.giaiThich)h+=`<div class='cau'>Câu ${i+1}: ${esc(q.giaiThich)}</div>`});}
+  if(de.DS.length){h+="<p class='phan'>Phần II. Đúng – Sai (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
+    de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>"abcd"[k]+") <span class='dapan'>"+(y.dungSai?"Đúng":"Sai")+"</span>").join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
+  if(de.TLN.length){h+="<p class='phan'>Phần III. Trả lời ngắn</p>";
+    de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: <span class='dapan'>${esc(q.dapAn)}</span>${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
+  if(de.TL.length){h+="<p class='phan'>Phần IV. Tự luận (gợi ý đáp án)</p>";
+    de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
+  const el=$("ketQuaDe");el.innerHTML=h;el.style.display="block";
+  el.scrollIntoView({behavior:"smooth"});
+}
+// ===== XUẤT WORD (.doc) =====
+function taiFile(ten,noiDung,mime){
+  const blob=new Blob(["\ufeff",noiDung],{type:mime||"application/msword"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ten;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function khungDoc(tieuDe,than){
+  return `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>${esc(tieuDe)}</title><style>body{font-family:'Times New Roman',serif;font-size:13pt;line-height:1.5}table{border-collapse:collapse;width:100%;font-size:10.5pt}th,td{border:1px solid #000;padding:3px 4px;text-align:center}td.trai{text-align:left}h2,h3{text-align:center}.phan{font-weight:bold;margin-top:12pt}.cau{margin:8pt 0}.pa{margin-left:24pt}</style></head><body>${than}</body></html>`;
+}
+function bangMaTranDoc(chiTietDacTa){
+  let h=`<h2>${chiTietDacTa?"BẢN ĐẶC TẢ":"MA TRẬN"} ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`;
+  h+="<table><tr><th rowspan='3'>TT</th><th rowspan='3'>Chủ đề / Chương<br>Nội dung / đơn vị kiến thức</th>"+(chiTietDacTa?"<th rowspan='3'>Yêu cầu cần đạt</th>":"")+"<th colspan='12'>Mức độ đánh giá</th>"+(chiTietDacTa?"":"<th colspan='3'>Tổng</th><th rowspan='3'>Tỉ lệ % điểm</th>")+"</tr>";
+  h+="<tr>"+DANG.map(d=>`<th colspan='3'>${d.ten}</th>`).join("")+(chiTietDacTa?"":"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th>")+"</tr>";
+  h+="<tr>"+DANG.map(()=>MUC.map(m=>`<th>${m.ten}</th>`).join("")).join("")+"</tr>";
+  const tc={},td={};DANG.forEach(d=>MUC.forEach(m=>{tc[d.ma+"_"+m.ma]=0;td[d.ma+"_"+m.ma]=0}));
+  let tongDiem=0;TT.baiList.forEach(b=>DANG.forEach(d=>MUC.forEach(m=>{const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;tongDiem+=n*diemCau(d.ma)})));
+  let tt=0,chuongCu=null;
+  TT.baiList.forEach(b=>{
+    if(b.chuong!==chuongCu){chuongCu=b.chuong;h+=`<tr><td colspan='${chiTietDacTa?15:17}' class='trai'><b>${esc(b.chuong)}</b></td></tr>`}
+    tt++;let rb=0,rh=0,rvd=0,rd=0;
+    h+=`<tr><td>${tt}</td><td class='trai'>Bài ${b.b}. ${esc(b.t)}</td>`;
+    if(chiTietDacTa)h+=`<td class='trai'>${esc(b.yccd)}</td>`;
+    DANG.forEach(d=>MUC.forEach(m=>{
+      const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;
+      tc[d.ma+"_"+m.ma]+=n;td[d.ma+"_"+m.ma]+=n*diemCau(d.ma);rd+=n*diemCau(d.ma);
+      if(m.ma==="B")rb+=n;if(m.ma==="H")rh+=n;if(m.ma==="VD")rvd+=n;
+      h+=`<td>${n||""}</td>`;
+    }));
+    if(!chiTietDacTa)h+=`<td>${rb||""}</td><td>${rh||""}</td><td>${rvd||""}</td><td>${tongDiem&&rd?(rd/tongDiem*100).toFixed(1)+"%":""}</td>`;
+    h+="</tr>";
+  });
+  h+="<tr><td colspan='"+(chiTietDacTa?3:2)+"'><b>Tổng số câu</b></td>"+DANG.map(d=>MUC.map(m=>`<td><b>${tc[d.ma+"_"+m.ma]}</b></td>`).join("")).join("")+(chiTietDacTa?"":"<td colspan='4'></td>")+"</tr>";
+  h+="<tr><td colspan='"+(chiTietDacTa?3:2)+"'><b>Tổng số điểm</b></td>"+DANG.map(d=>MUC.map(m=>`<td><b>${td[d.ma+"_"+m.ma].toFixed(2).replace(/\.?0+$/,"")}</b></td>`).join("")).join("")+(chiTietDacTa?"":"<td colspan='4'><b>"+tongDiem.toFixed(2).replace(/\.?0+$/,"")+"</b></td>")+"</tr>";
+  h+="<tr><td colspan='"+(chiTietDacTa?3:2)+"'><b>Tỉ lệ %</b></td>"+DANG.map(d=>MUC.map(m=>`<td><b>${tongDiem?(td[d.ma+"_"+m.ma]/tongDiem*100).toFixed(1)+"%":"0%"}</b></td>`).join("")).join("")+(chiTietDacTa?"":"<td colspan='4'><b>100%</b></td>")+"</tr>";
+  h+="</table>";
+  return h;
+}
+function deDoc(chiDapAn){
+  const de=TT.de;if(!de)return "<p>Chưa sinh đề.</p>";
+  let h="";
+  if(!chiDapAn){
+    h+=`<h2>ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3><p style='text-align:center'>Thời gian làm bài: ${$("thoiGian").value} phút (không kể thời gian phát đề)</p>`;
+    if(de.NL.length){h+="<p class='phan'>PHẦN I. Câu trắc nghiệm nhiều lựa chọn. Mỗi câu hỏi thí sinh chỉ chọn một phương án.</p>";
+      de.NL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}<div class='pa'>A. ${esc(q.phuongAn&&q.phuongAn.A)}<br>B. ${esc(q.phuongAn&&q.phuongAn.B)}<br>C. ${esc(q.phuongAn&&q.phuongAn.C)}<br>D. ${esc(q.phuongAn&&q.phuongAn.D)}</div></div>`});}
+    if(de.DS.length){h+="<p class='phan'>PHẦN II. Câu trắc nghiệm đúng – sai. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.</p>";
+      de.DS.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.nguCanh)}<div class='pa'>${(q.y||[]).map((y,k)=>"abcd"[k]+") "+esc(y.noiDung)).join("<br>")}</div></div>`});}
+    if(de.TLN.length){h+="<p class='phan'>PHẦN III. Câu trắc nghiệm trả lời ngắn.</p>";
+      de.TLN.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}</div>`});}
+    if(de.TL.length){h+="<p class='phan'>PHẦN IV. Tự luận.</p>";
+      de.TL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}</div>`});}
+    h+="<p style='text-align:center'>— Hết —</p>";
+  }else{
+    h+=`<h2>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM — ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`;
+    if(de.NL.length){h+="<p class='phan'>Phần I. Nhiều lựa chọn</p><p>"+de.NL.map((q,i)=>(i+1)+". <b>"+esc(q.dapAn)+"</b>").join(" &nbsp; ")+"</p>";
+      de.NL.forEach((q,i)=>{if(q.giaiThich)h+=`<div class='cau'>Câu ${i+1}: ${esc(q.giaiThich)}</div>`});}
+    if(de.DS.length){h+="<p class='phan'>Phần II. Đúng – Sai (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
+      de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>"abcd"[k]+") <b>"+(y.dungSai?"Đúng":"Sai")+"</b>").join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
+    if(de.TLN.length){h+="<p class='phan'>Phần III. Trả lời ngắn</p>";
+      de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: <b>${esc(q.dapAn)}</b>${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
+    if(de.TL.length){h+="<p class='phan'>Phần IV. Tự luận (gợi ý đáp án)</p>";
+      de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
+  }
+  return h;
+}
+function tenFile(goc){return goc+"_"+TT.mon.replace(/\s+/g,"")+"_"+TT.lop+"_"+TT.loai+".doc"}
+// ===== KHỞI TẠO =====
+function khoiTao(){
+  const sel=$("chonMon");
+  Object.keys(DU_LIEU).forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=m;sel.appendChild(o)});
+  const keyCu=localStorage.getItem("tdk_gemini_key");if(keyCu)$("keyGemini").value=keyCu;
+  $("keyGemini").addEventListener("change",()=>localStorage.setItem("tdk_gemini_key",layKey()));
+  $("btnMaTran").onclick=hienMaTran;
+  $("btnTuDong").onclick=tuPhanBo;
+  $("btnXoaMaTran").onclick=()=>{TT.maTran={};veMaTran()};
+  ["diemNL","diemDS","diemTLN","diemTL"].forEach(id=>$(id).addEventListener("change",tinhMaTran));
+  $("btnDocFile").onclick=docFileDeCuong;
+  $("btnChiaMuc").onclick=chiaMucDeCuong;
+  $("btnSinhDe").onclick=sinhDe;
+  $("hienNguon").onchange=veDe;
+  $("btnKiemKey").onclick=async()=>{
+    const key=layKey();const el=$("trangThaiKey");
+    if(!key){el.textContent="Chưa dán key.";return}
+    el.textContent="Đang kiểm tra…";TT.model=null;
+    try{const m=await timModel(key);el.textContent="✅ Key dùng được. Model sinh chữ: "+m}
+    catch(e){el.textContent="❌ "+e.message}
+  };
+  $("btnXuatMaTran").onclick=()=>taiFile(tenFile("MA_TRAN"),khungDoc("Ma trận",bangMaTranDoc(false)));
+  $("btnXuatDacTa").onclick=()=>taiFile(tenFile("BAN_DAC_TA"),khungDoc("Bản đặc tả",bangMaTranDoc(true)));
+  $("btnXuatDe").onclick=()=>taiFile(tenFile("DE_KIEM_TRA"),khungDoc("Đề kiểm tra",deDoc(false)));
+  $("btnXuatDapAn").onclick=()=>taiFile(tenFile("DAP_AN"),khungDoc("Đáp án",deDoc(true)));
+  $("btnXuatHoSo").onclick=()=>taiFile(tenFile("HO_SO_DE_KIEM_TRA"),khungDoc("Hồ sơ đề kiểm tra",bangMaTranDoc(false)+"<br clear='all' style='page-break-before:always'>"+bangMaTranDoc(true)+"<br clear='all' style='page-break-before:always'>"+deDoc(false)+"<br clear='all' style='page-break-before:always'>"+deDoc(true)));
+  $("btnIn").onclick=()=>window.print();
+}
+document.addEventListener("DOMContentLoaded",khoiTao);
+</script>
+</body>
+</html>
