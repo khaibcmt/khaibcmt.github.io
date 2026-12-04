@@ -145,7 +145,7 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 </div>
 <div class="loi" id="loiYCCD"></div>
 </div>
-<div class="ghi">Phạm vi bài mặc định theo PPCT Trường THPT Mang Thít 2026–2027 (bộ Kết nối tri thức) cho 2 môn nạp sẵn; giáo viên tải PPCT lên thì app dùng PPCT đó thay thế. Chuẩn Công văn 7991 (lớp 10–11): Trắc nghiệm khách quan 7 điểm (Nhiều lựa chọn 3 + Đúng–Sai 2 + Trả lời ngắn 2) + Tự luận 3 điểm; mức độ Biết 40% / Hiểu 30% / Vận dụng 30%. <b>Lớp 12 theo cấu trúc đề thi TN THPT (QĐ 764), không có tự luận</b> — ví dụ Sinh học: Phần I 18 câu nhiều lựa chọn + Phần II 4 câu Đúng–Sai + Phần III 6 câu trả lời ngắn (50 phút); Công nghệ nông nghiệp: Phần I 24 câu + Phần II 4 câu, không có Phần III. Môn nào cấu trúc TN không có Phần III thì ma trận/đề/hồ sơ chỉ có Phần I + Phần II. Số câu trên ma trận được tự động gắn theo chuẩn ngay khi hiện bảng (giáo viên chỉnh tay nếu muốn). Riêng đề cuối kì: kiến thức đã kiểm tra giữa kì khoảng 30% số điểm, kiến thức sau giữa kì khoảng 70% — app tự phân bổ và hiển thị rõ tỉ lệ trên ma trận.</div>
+<div class="ghi">Phạm vi bài mặc định theo PPCT Trường THPT Mang Thít 2026–2027 (bộ Kết nối tri thức) cho 2 môn nạp sẵn; giáo viên tải PPCT lên thì app dùng PPCT đó thay thế. Chuẩn Công văn 7991 (lớp 10–11): Trắc nghiệm khách quan 7 điểm (Nhiều lựa chọn 3 + Đúng–Sai 2 + Trả lời ngắn 2) + Tự luận 3 điểm; mức độ Biết 40% / Hiểu 30% / Vận dụng 30%. <b>Cấu trúc theo nhóm môn đã chốt:</b> nhóm 1 (Toán, Vật lí, Hoá học, Sinh học, Địa lí) đủ 3 phần + tự luận; nhóm 2 (Lịch sử, KTPL, CNNN, CNCN, Tin học) <b>không có Phần III trả lời ngắn — Phần 3 là Tự luận</b>, điểm trả lời ngắn chuyển sang Đúng–Sai theo chú thích CV 7991 (Nhiều lựa chọn 3 + Đúng–Sai 4 + Tự luận 3); Tiếng Anh 10 câu 1 phần; Ngữ văn tự luận; Quốc phòng 6+2+2; Thể dục 5+2; HĐTN 5 câu/chủ đề. <b>Lớp 12 theo cấu trúc đề thi TN THPT (QĐ 764), không có tự luận</b> — ví dụ Sinh học: Phần I 18 câu nhiều lựa chọn + Phần II 4 câu Đúng–Sai + Phần III 6 câu trả lời ngắn (50 phút); Công nghệ nông nghiệp: Phần I 24 câu + Phần II 4 câu, không có Phần III. Môn nào cấu trúc TN không có Phần III thì ma trận/đề/hồ sơ chỉ có Phần I + Phần II. Số câu trên ma trận được tự động gắn theo chuẩn ngay khi hiện bảng (giáo viên chỉnh tay nếu muốn). Riêng đề cuối kì: kiến thức đã kiểm tra giữa kì khoảng 30% số điểm, kiến thức sau giữa kì khoảng 70% — app tự phân bổ và hiển thị rõ tỉ lệ trên ma trận.</div>
 <div class="hang" style="margin-top:12px">
 <div class="o" style="flex:1;min-width:260px"><label>Key Gemini của giáo viên (lưu trên trình duyệt này, không gửi đi nơi khác ngoài Google)</label>
 <input type="password" id="keyGemini" placeholder="Dán key Gemini vào đây"></div>
@@ -158,9 +158,9 @@ summary{cursor:pointer;font-weight:700;color:var(--xanh2);font-size:14px}
 <h2><span class="so">2</span> Bảng ma trận đặc tả — số câu đã tự động gắn theo chuẩn (chỉnh tay nếu muốn)</h2>
 <div id="thongTinTN"></div>
 <div class="hang">
-<div class="o"><label>Điểm / câu Nhiều lựa chọn</label><input type="number" id="diemNL" value="0.25" step="0.05" min="0" style="width:90px"></div>
-<div class="o"><label>Điểm / câu Đúng–Sai</label><input type="number" id="diemDS" value="1" step="0.25" min="0" style="width:90px"></div>
-<div class="o"><label>Điểm / câu Trả lời ngắn</label><input type="number" id="diemTLN" value="0.25" step="0.05" min="0" style="width:90px"></div>
+<div class="o" id="oDiemNL"><label>Điểm / câu Nhiều lựa chọn</label><input type="number" id="diemNL" value="0.25" step="0.05" min="0" style="width:90px"></div>
+<div class="o" id="oDiemDS"><label>Điểm / câu Đúng–Sai</label><input type="number" id="diemDS" value="1" step="0.25" min="0" style="width:90px"></div>
+<div class="o" id="oDiemTLN"><label>Điểm / câu Trả lời ngắn</label><input type="number" id="diemTLN" value="0.25" step="0.05" min="0" style="width:90px"></div>
 <div class="o" id="oDiemTL"><label>Điểm / câu Tự luận</label><input type="number" id="diemTL" value="1" step="0.25" min="0" style="width:90px"></div>
 <button class="vang" id="btnTuDong">Tự phân bổ theo chuẩn 7991</button>
 <button class="phu" id="btnXoaMaTran">Xoá hết số câu</button>
@@ -482,22 +482,73 @@ function cauTrucTN(mon){
   return ten?CAU_TRUC_TN[ten]:CAU_TRUC_TN_MAC_DINH;
 }
 function laLop12(){return TT.lop===12}
-// Các dạng câu hỏi dùng cho lớp/môn hiện tại: lớp 12 chỉ các phần có trong cấu trúc TN (không tự luận)
-function dangHienTai(){
-  if(!laLop12())return DANG;
-  const tn=cauTrucTN();
-  return DANG.filter(d=>d.ma!=="TL"&&(tn[d.ma]||0)>0);
+// ===== CẤU TRÚC ĐỀ THEO NHÓM MÔN ĐÃ CHỐT (áp cho lớp 10-11; môn đặc biệt áp mọi khối) =====
+// Căn cứ Công văn 7991: ma trận mẫu NL 3,0đ + ĐS 2,0đ + TLN 2,0đ + TL 3,0đ, mức độ 40/30/30;
+// chú thích CV 7991: môn không sử dụng dạng trả lời ngắn thì chuyển toàn bộ số điểm cho dạng Đúng – Sai.
+// Nhóm 1: đủ 3 phần TNKQ + tự luận. Nhóm 2: KHÔNG có Phần III trả lời ngắn, Phần 3 là Tự luận (ĐS = 2+2 = 4 điểm).
+const CAU_TRUC_NHOM={
+NHOM1:{ten:"Nhóm 1 (Toán, Vật lí, Hoá học, Sinh học, Địa lí)",cau:{NL:12,DS:2,TLN:8,TL:3},diem:{NL:3,DS:2,TLN:2,TL:3},diemCau:{NL:0.25,DS:1,TLN:0.25,TL:1},moTa:"Phần I: 12 câu nhiều lựa chọn (3 điểm) · Phần II: 2 câu Đúng–Sai (2 điểm) · Phần III: 8 câu trả lời ngắn (2 điểm) · Phần IV: 3 câu tự luận (3 điểm) — đúng ma trận mẫu Công văn 7991 (TNKQ 7 điểm + Tự luận 3 điểm)."},
+NHOM2:{ten:"Nhóm 2 (Lịch sử, KTPL, CNNN, CNCN, Tin học)",cau:{NL:12,DS:4,TLN:0,TL:3},diem:{NL:3,DS:4,TLN:0,TL:3},diemCau:{NL:0.25,DS:1,TLN:0.25,TL:1},moTa:"Phần I: 12 câu nhiều lựa chọn (3 điểm) · Phần II: 4 câu Đúng–Sai (4 điểm) · Phần III: 3 câu tự luận (3 điểm). Môn nhóm 2 KHÔNG có Phần III trả lời ngắn — theo chú thích Công văn 7991, môn không sử dụng dạng trả lời ngắn thì chuyển toàn bộ số điểm của dạng này cho dạng Đúng–Sai (2 + 2 = 4 điểm); Phần 3 của nhóm 2 là Tự luận."},
+TIENG_ANH:{ten:"Ngoại ngữ (Tiếng Anh)",cau:{NL:10,DS:0,TLN:0,TL:0},diem:{NL:10,DS:0,TLN:0,TL:0},diemCau:{NL:1,DS:1,TLN:0.25,TL:1},moTa:"Chỉ 1 phần: 10 câu nhiều lựa chọn (10 điểm)."},
+NGU_VAN:{ten:"Ngữ văn",cau:{NL:0,DS:0,TLN:0,TL:5},diem:{NL:0,DS:0,TLN:0,TL:10},diemCau:{NL:0.25,DS:1,TLN:0.25,TL:2},moTa:"Đề tự luận (đọc hiểu + viết): 5 câu tự luận (10 điểm), kèm gợi ý đáp án."},
+QUOC_PHONG:{ten:"Giáo dục quốc phòng và an ninh",cau:{NL:6,DS:2,TLN:0,TL:2},diem:{NL:3,DS:3,TLN:0,TL:4},diemCau:{NL:0.5,DS:1.5,TLN:0.25,TL:2},moTa:"Phần I: 6 câu nhiều lựa chọn (3 điểm) · Phần II: 2 câu Đúng–Sai (3 điểm) · Phần III: 2 câu tự luận ngắn (4 điểm)."},
+THE_DUC:{ten:"Giáo dục thể chất (Thể dục)",cau:{NL:5,DS:0,TLN:0,TL:2},diem:{NL:5,DS:0,TLN:0,TL:5},diemCau:{NL:1,DS:1,TLN:0.25,TL:2.5},moTa:"Phần I: 5 câu trắc nghiệm (5 điểm) · Phần II: 2 câu tự luận ngắn (5 điểm)."},
+HDTN:{ten:"Hoạt động trải nghiệm, hướng nghiệp",cau:{NL:0,DS:0,TLN:0,TL:5},diem:{NL:0,DS:0,TLN:0,TL:10},diemCau:{NL:0.25,DS:1,TLN:0.25,TL:2},moTa:"5 câu tự luận theo chủ đề (10 điểm), kèm gợi ý đáp án."}
+};
+const NHOM_DAC_BIET=["TIENG_ANH","NGU_VAN","QUOC_PHONG","THE_DUC","HDTN"];
+function nhomCauTruc(mon){
+  const k0=chuanHoaTenMon(mon==null?TT.mon:mon);
+  const bang={"toan":"NHOM1","vat li":"NHOM1","vat ly":"NHOM1","hoa":"NHOM1","hoa hoc":"NHOM1","sinh":"NHOM1","sinh hoc":"NHOM1","dia":"NHOM1","dia li":"NHOM1","dia ly":"NHOM1","lich su":"NHOM2","su":"NHOM2","giao duc kinh te va phap luat":"NHOM2","ktpl":"NHOM2","gdktpl":"NHOM2","kinh te phap luat":"NHOM2","cong nghe nong nghiep":"NHOM2","cnnn":"NHOM2","cong nghe cong nghiep":"NHOM2","cncn":"NHOM2","cong nghe":"NHOM2","tin":"NHOM2","tin hoc":"NHOM2","ngoai ngu":"TIENG_ANH","tieng anh":"TIENG_ANH","anh":"TIENG_ANH","anh van":"TIENG_ANH","ngu van":"NGU_VAN","van":"NGU_VAN","van hoc":"NGU_VAN","giao duc quoc phong va an ninh":"QUOC_PHONG","quoc phong":"QUOC_PHONG","gdqp":"QUOC_PHONG","gdqpan":"QUOC_PHONG","quoc phong an ninh":"QUOC_PHONG","giao duc the chat":"THE_DUC","the duc":"THE_DUC","gdtc":"THE_DUC","hoat dong trai nghiem huong nghiep":"HDTN","hoat dong trai nghiem":"HDTN","trai nghiem":"HDTN","huong nghiep":"HDTN","hdtn":"HDTN","hdtnhn":"HDTN"};
+  if(bang[k0])return bang[k0];
+  const k=k0.replace(/[0-9]/g," ").replace(/\s+/g," ").trim();
+  return bang[k]||null;
 }
-// Chuẩn điểm từng dạng: lớp 12 theo cách tính điểm đề TN, lớp 10-11 theo 7991
+function cauTrucNhom(mon){
+  const nh=nhomCauTruc(mon);
+  return nh?CAU_TRUC_NHOM[nh]:null;
+}
+// Lớp 12 dùng cấu trúc đề TN, trừ Ngữ văn (đề TN là tự luận) và Quốc phòng/Thể dục/HĐTN (không thi TN)
+function dungCauTrucTN(){
+  if(!laLop12())return false;
+  const nh=nhomCauTruc();
+  return !(nh==="NGU_VAN"||nh==="QUOC_PHONG"||nh==="THE_DUC"||nh==="HDTN");
+}
+// Tên phần đánh số liên tục theo các dạng đang dùng (nhóm 2: Tự luận là Phần III; Thể dục: Tự luận là Phần II)
+function tenPhanHienTai(ma){
+  const ds=dangHienTai();
+  const i=ds.findIndex(d=>d.ma===ma);
+  const ten=(DANG.find(d=>d.ma===ma)||{}).ten||ma;
+  if(i<0)return ten;
+  return "Phần "+["I","II","III","IV"][i]+". "+ten;
+}
+// Các dạng câu hỏi dùng cho lớp/môn hiện tại: lớp 12 theo cấu trúc TN; lớp 10-11 theo cấu trúc nhóm môn đã chốt
+function dangHienTai(){
+  if(dungCauTrucTN()){
+    const tn=cauTrucTN();
+    return DANG.filter(d=>d.ma!=="TL"&&(tn[d.ma]||0)>0);
+  }
+  const ct=cauTrucNhom();
+  if(ct)return DANG.filter(d=>(ct.cau[d.ma]||0)>0);
+  return DANG;
+}
+// Chuẩn điểm từng dạng: lớp 12 theo cách tính điểm đề TN, lớp 10-11 theo cấu trúc nhóm môn đã chốt (CV 7991)
 function chuanDiemHienTai(){
-  if(!laLop12())return CHUAN_DIEM;
-  const tn=cauTrucTN();
-  return{NL:(tn.NL||0)*0.25,DS:(tn.DS||0)*1,TLN:(tn.TLN||0)*(tn.diemTLN||0.25),TL:0};
+  if(dungCauTrucTN()){
+    const tn=cauTrucTN();
+    return{NL:(tn.NL||0)*0.25,DS:(tn.DS||0)*1,TLN:(tn.TLN||0)*(tn.diemTLN||0.25),TL:0};
+  }
+  const ct=cauTrucNhom();
+  if(ct)return ct.diem;
+  return CHUAN_DIEM;
 }
 function soCauChuanHienTai(){
-  if(!laLop12())return{NL:12,DS:2,TLN:8,TL:3};
-  const tn=cauTrucTN();
-  return{NL:tn.NL||0,DS:tn.DS||0,TLN:tn.TLN||0,TL:0};
+  if(dungCauTrucTN()){
+    const tn=cauTrucTN();
+    return{NL:tn.NL||0,DS:tn.DS||0,TLN:tn.TLN||0,TL:0};
+  }
+  const ct=cauTrucNhom();
+  if(ct)return ct.cau;
+  return{NL:12,DS:2,TLN:8,TL:3};
 }
 function moTaCauTrucTN(tn){
   const phan=[];
@@ -509,29 +560,38 @@ function moTaCauTrucTN(tn){
   if(!tn.DS&&!tn.TLN)txt+=" Đề chỉ có Phần I.";
   return txt;
 }
-// Cập nhật ô điểm/thời gian/băng thông tin theo lớp: lớp 12 khóa theo cấu trúc TN, lớp 10-11 theo 7991
+// Cập nhật ô điểm/thời gian/băng thông tin: lớp 12 theo cấu trúc TN, lớp 10-11 theo cấu trúc nhóm môn đã chốt (CV 7991)
 function capNhatChuanTheoLop(){
   const setVal=(id,v)=>{const e=$(id);if(e)e.value=v};
+  const hienO=(id,show)=>{const e=$(id);if(e)e.style.display=show?"":"none"};
   const el=$("thongTinTN");
-  if(laLop12()){
+  if(dungCauTrucTN()){
     const tn=cauTrucTN();
     setVal("diemNL",0.25);setVal("diemDS",1);setVal("diemTLN",tn.diemTLN||0.25);setVal("diemTL",0);
     setVal("thoiGian",tn.phut||50);
-    const o=$("oDiemTL");if(o)o.style.display="none";
+    hienO("oDiemNL",(tn.NL||0)>0);hienO("oDiemDS",(tn.DS||0)>0);hienO("oDiemTLN",(tn.TLN||0)>0);hienO("oDiemTL",false);
     const b=$("btnTuDong");if(b)b.textContent="Tự phân bổ theo cấu trúc đề TN";
     if(el)el.innerHTML="<div class='ok hien' style='margin:0 0 12px'>🎓 <b>Lớp 12 — cấu trúc đề thi TN THPT (QĐ 764)</b> môn "+esc(TT.mon)+": "+(tn.phut||50)+" phút · "+moTaCauTrucTN(tn)+" Không có tự luận. Tỉ lệ tư duy Biết 40% / Hiểu 30% / Vận dụng 30%.</div>";
   }else{
-    if(parseFloat(($("diemTL")||{}).value)===0){setVal("diemNL",0.25);setVal("diemDS",1);setVal("diemTLN",0.25);setVal("diemTL",1)}
-    const o=$("oDiemTL");if(o)o.style.display="";
-    const b=$("btnTuDong");if(b)b.textContent="Tự phân bổ theo chuẩn 7991";
-    if(el)el.innerHTML="";
+    const ct=cauTrucNhom();
+    const dc=ct?ct.diemCau:{NL:0.25,DS:1,TLN:0.25,TL:1};
+    setVal("diemNL",dc.NL);setVal("diemDS",dc.DS);setVal("diemTLN",dc.TLN);setVal("diemTL",dc.TL);
+    const dsMa=dangHienTai().map(d=>d.ma);
+    hienO("oDiemNL",dsMa.includes("NL"));hienO("oDiemDS",dsMa.includes("DS"));hienO("oDiemTLN",dsMa.includes("TLN"));hienO("oDiemTL",dsMa.includes("TL"));
+    const b=$("btnTuDong");if(b)b.textContent=ct?"Tự phân bổ theo cấu trúc đã chốt":"Tự phân bổ theo chuẩn 7991";
+    if(el){
+      if(ct)el.innerHTML="<div class='ok hien' style='margin:0 0 12px'>📌 <b>Cấu trúc đề theo môn đã chốt</b> — "+esc(ct.ten)+", lớp "+TT.lop+": "+esc(ct.moTa)+" Mức độ Biết 40% / Hiểu 30% / Vận dụng 30% (Công văn 7991).</div>";
+      else el.innerHTML="";
+    }
   }
 }
 let TT={mon:"Sinh học",lop:11,loai:"GK1",baiList:[],maTran:{},mucDC:[],ganMuc:{},de:null,model:null,truong:"",giaoVien:"",dungTuan:false,tuanTu:1,tuanDen:35,tietTuan:2,duLieuTuyChinh:{}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 function diemCau(d){
-  if(laLop12()){const tn=cauTrucTN();return{NL:0.25,DS:1,TLN:(tn.diemTLN||0.25),TL:0}[d]||0}
+  if(dungCauTrucTN()){const tn=cauTrucTN();return{NL:0.25,DS:1,TLN:(tn.diemTLN||0.25),TL:0}[d]||0}
+  const nh=nhomCauTruc();
+  if(nh&&NHOM_DAC_BIET.includes(nh))return CAU_TRUC_NHOM[nh].diemCau[d]||0;
   return parseFloat({NL:$("diemNL").value,DS:$("diemDS").value,TLN:$("diemTLN").value,TL:$("diemTL").value}[d])||0;
 }
 function khoaDuLieu(mon,lop){return mon+"|"+lop}
@@ -610,7 +670,7 @@ function veMaTran(){
   const soCot=2+dsDang.length*3+3+1;
   let h="<tr><th rowspan='3' style='width:34px'>TT</th><th rowspan='3' style='min-width:230px'>Chủ đề / Chương<br>Nội dung / đơn vị kiến thức</th>";
   h+="<th colspan='"+(dsDang.length*3)+"'>Mức độ đánh giá (số câu)</th><th colspan='3'>Tổng (số câu)</th><th rowspan='3'>Tỉ lệ<br>% điểm</th></tr>";
-  h+="<tr>"+dsDang.map(d=>`<th colspan='3' class='dang'>${TEN_PHAN[d.ma]||d.ten}</th>`).join("")+"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th></tr>";
+  h+="<tr>"+dsDang.map(d=>`<th colspan='3' class='dang'>${tenPhanHienTai(d.ma)}</th>`).join("")+"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th></tr>";
   h+="<tr>"+dsDang.map(()=>MUC.map(m=>`<th>${m.ten}</th>`).join("")).join("")+"</tr>";
   let tt=0,chuongCu=null;
   TT.baiList.forEach((b,i)=>{
@@ -664,7 +724,7 @@ function tinhMaTran(){
   const ta=$("tc_all"),tb2=$("td_all");if(ta){ta.textContent=tongCau;tb2.textContent=tongDiem.toFixed(2).replace(/\.?0+$/,"")}
   const dsDang=dangHienTai(),chuanDiem=chuanDiemHienTai(),chuanCau=soCauChuanHienTai();
   let chips=`<span class='chip'>Tổng: ${tongCau} câu · ${tongDiem.toFixed(2).replace(/\.?0+$/,"")} điểm</span>`;
-  dsDang.forEach(d=>{const lech=Math.abs(theoDangD[d.ma]-chuanDiem[d.ma]);const soCauDang=MUC.reduce((a,m)=>a+(tc[d.ma+"_"+m.ma]||0),0);chips+=`<span class='chip ${tongDiem&&lech>0.5?"cam":""}'>${TEN_PHAN[d.ma]||d.ten}: ${soCauDang} câu · ${theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")}đ / chuẩn ${chuanCau[d.ma]} câu · ${chuanDiem[d.ma]}đ</span>`});
+  dsDang.forEach(d=>{const lech=Math.abs(theoDangD[d.ma]-chuanDiem[d.ma]);const soCauDang=MUC.reduce((a,m)=>a+(tc[d.ma+"_"+m.ma]||0),0);chips+=`<span class='chip ${tongDiem&&lech>0.5?"cam":""}'>${tenPhanHienTai(d.ma)}: ${soCauDang} câu · ${theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")}đ / chuẩn ${chuanCau[d.ma]} câu · ${chuanDiem[d.ma]}đ</span>`});
   MUC.forEach(m=>{const tl=tongDiem?theoMucD[m.ma]/tongDiem*100:0;const lech=Math.abs(tl-CHUAN_MUC[m.ma]);chips+=`<span class='chip ${tongDiem&&lech>5?"cam":""}'>${m.ten}: ${tl.toFixed(1)}% / chuẩn ${CHUAN_MUC[m.ma]}%</span>`});
   const laCK=(TT.loai==="CK1"||TT.loai==="CK2");
   if(laCK){
@@ -675,11 +735,11 @@ function tinhMaTran(){
   $("tongQuanMaTran").innerHTML=chips;
   const cb=$("canhBaoLech");
   if(tongDiem>0){
-    const lechDang=dsDang.filter(d=>Math.abs(theoDangD[d.ma]-chuanDiem[d.ma])>0.5).map(d=>(TEN_PHAN[d.ma]||d.ten)+" ("+theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")+"đ, chuẩn "+chuanDiem[d.ma]+"đ)");
+    const lechDang=dsDang.filter(d=>Math.abs(theoDangD[d.ma]-chuanDiem[d.ma])>0.5).map(d=>tenPhanHienTai(d.ma)+" ("+theoDangD[d.ma].toFixed(2).replace(/\.?0+$/,"")+"đ, chuẩn "+chuanDiem[d.ma]+"đ)");
     const lechMuc=MUC.filter(m=>Math.abs(theoMucD[m.ma]/tongDiem*100-CHUAN_MUC[m.ma])>5).map(m=>m.ten+" ("+(theoMucD[m.ma]/tongDiem*100).toFixed(1)+"%, chuẩn khoảng "+CHUAN_MUC[m.ma]+"%)");
     const lechNhom=(laCK&&Math.abs(diemGK/tongDiem*100-30)>5)?("kiến thức đã kiểm tra giữa kì chiếm "+(diemGK/tongDiem*100).toFixed(1)+"% số điểm (chuẩn khoảng 30%)"):"";
     if(Math.abs(tongDiem-10)>0.01||lechDang.length||lechMuc.length||lechNhom){
-      cb.innerHTML="⚠️ <b>"+(laLop12()?"Lệch cấu trúc đề TN (QĐ 764)":"Lệch chuẩn 7991")+":</b> "+(Math.abs(tongDiem-10)>0.01?"tổng điểm hiện "+tongDiem.toFixed(2).replace(/\.?0+$/,"")+" (thang 10). ":"")+(lechDang.length?"Phần lệch: "+lechDang.join("; ")+". ":"")+(lechMuc.length?"Mức độ lệch: "+lechMuc.join("; ")+". ":"")+(lechNhom?"Tỉ lệ cuối kì lệch: "+lechNhom+".":"")+(laLop12()?" (Lớp 12 theo cấu trúc đề thi TN THPT — không có tự luận.)":" (Công văn 7991 ghi tỉ lệ là mức “khoảng” — giáo viên cân đối lại cho phù hợp.)");
+      cb.innerHTML="⚠️ <b>"+(dungCauTrucTN()?"Lệch cấu trúc đề TN (QĐ 764)":"Lệch cấu trúc đề đã chốt theo môn (CV 7991)")+":</b> "+(Math.abs(tongDiem-10)>0.01?"tổng điểm hiện "+tongDiem.toFixed(2).replace(/\.?0+$/,"")+" (thang 10). ":"")+(lechDang.length?"Phần lệch: "+lechDang.join("; ")+". ":"")+(lechMuc.length?"Mức độ lệch: "+lechMuc.join("; ")+". ":"")+(lechNhom?"Tỉ lệ cuối kì lệch: "+lechNhom+".":"")+(dungCauTrucTN()?" (Lớp 12 theo cấu trúc đề thi TN THPT — không có tự luận.)":" (Công văn 7991 ghi tỉ lệ là mức “khoảng” — giáo viên cân đối lại cho phù hợp.)");
       cb.classList.add("hien");
     }else cb.classList.remove("hien");
   }else cb.classList.remove("hien");
@@ -1103,7 +1163,8 @@ async function goiGemini(key,model,parts,jsonMode){
 function moTaMucDo(m){return {B:"Biết (nhận biết, nhắc lại kiến thức)",H:"Hiểu (giải thích, phân tích, so sánh)",VD:"Vận dụng (áp dụng vào tình huống, bài tập, thực tiễn)"}[m]}
 function dungPrompt(dangMa,spec){
   const tenDang={NL:"trắc nghiệm nhiều lựa chọn (4 phương án A, B, C, D, chỉ 1 đáp án đúng)",DS:"trắc nghiệm Đúng – Sai (1 ngữ cảnh + 4 ý, mỗi ý đúng hoặc sai)",TLN:"trắc nghiệm trả lời ngắn (đáp án là một số/cụm từ ngắn)",TL:"tự luận (kèm gợi ý đáp án chấm theo ý)"}[dangMa];
-  let p="Bạn là giáo viên "+TT.mon+" lớp "+TT.lop+(laLop12()?" soạn câu hỏi theo cấu trúc đề thi tốt nghiệp THPT (Quyết định 764), "+(TEN_PHAN[dangMa]||""):" soạn câu hỏi kiểm tra theo Công văn 7991")+". Hãy soạn câu hỏi dạng "+tenDang+".\n\n";
+  const ctNhom=cauTrucNhom();
+  let p="Bạn là giáo viên "+TT.mon+" lớp "+TT.lop+(dungCauTrucTN()?" soạn câu hỏi theo cấu trúc đề thi tốt nghiệp THPT (Quyết định 764), "+tenPhanHienTai(dangMa):(nhomCauTruc()==="NGU_VAN"&&laLop12()?" soạn câu hỏi theo cấu trúc đề thi tốt nghiệp THPT môn Ngữ văn (tự luận: đọc hiểu + viết)":" soạn câu hỏi kiểm tra theo Công văn 7991 và cấu trúc đề đã chốt theo môn"+(ctNhom?" ("+ctNhom.ten+")":"")))+". Hãy soạn câu hỏi dạng "+tenDang+".\n\n";
   p+="QUY TẮC BẮT BUỘC:\n- CHỈ được dùng nội dung trong ĐỀ CƯƠNG dưới đây. TUYỆT ĐỐI không đưa kiến thức ngoài đề cương, không bịa số liệu ngoài đề cương.\n- Mỗi câu hỏi phải gắn mã nguồn là ID của mục đề cương chứa nội dung đó.\n- Soạn ĐÚNG số câu yêu cầu cho từng bài và từng mức độ. Nếu một mục đề cương không đủ nội dung để soạn đủ số câu, hãy soạn số câu tối đa có thể và ghi rõ vào trường \"thieu\".\n- Câu hỏi rõ ràng, đáp án chính xác, phương án nhiễu hợp lí. Tiếng Việt chuẩn.\n\n";
   p+="ĐỀ CƯƠNG (nguồn duy nhất được dùng):\n";
   const mucDung=[...new Set(spec.map(s=>s.mucId))];
@@ -1172,7 +1233,7 @@ async function sinhDe(){
 function tenLoaiDe(){return {GK1:"KIỂM TRA GIỮA KÌ I",CK1:"KIỂM TRA CUỐI KÌ I",GK2:"KIỂM TRA GIỮA KÌ II",CK2:"KIỂM TRA CUỐI KÌ II",TX:"KIỂM TRA THƯỜNG XUYÊN"}[TT.loai]}
 function tieuDePhan(ma,soCau){
   const d=soCau*diemCau(ma);
-  return (TEN_PHAN[ma]||ma)+" ("+soCau+" câu, "+d.toFixed(2).replace(/\.?0+$/,"")+" điểm)";
+  return tenPhanHienTai(ma)+" ("+soCau+" câu, "+d.toFixed(2).replace(/\.?0+$/,"")+" điểm)";
 }
 function veDe(){
   const de=TT.de;if(!de)return;
@@ -1189,13 +1250,13 @@ function veDe(){
     de.TL.forEach((q,i)=>{h+=`<div class='cau'><b>Câu ${i+1}.</b> ${esc(q.cauHoi)}${nguon(q)}</div>`});}
   h+="<p style='text-align:center;margin-top:14px'>— Hết —</p>";
   h+="<h3>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM</h3>";
-  if(de.NL.length){h+="<p class='phan'>Phần I. Nhiều lựa chọn</p><p>"+de.NL.map((q,i)=>(i+1)+". <span class='dapan'>"+esc(q.dapAn)+"</span>").join(" &nbsp; ")+"</p>";
+  if(de.NL.length){h+="<p class='phan'>"+tenPhanHienTai("NL")+"</p><p>"+de.NL.map((q,i)=>(i+1)+". <span class='dapan'>"+esc(q.dapAn)+"</span>").join(" &nbsp; ")+"</p>";
     de.NL.forEach((q,i)=>{if(q.giaiThich)h+=`<div class='cau'>Câu ${i+1}: ${esc(q.giaiThich)}</div>`});}
-  if(de.DS.length){h+="<p class='phan'>Phần II. Đúng – Sai (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
+  if(de.DS.length){h+="<p class='phan'>"+tenPhanHienTai("DS")+" (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
     de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>"abcd"[k]+") <span class='dapan'>"+(y.dungSai?"Đúng":"Sai")+"</span>").join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
-  if(de.TLN.length){h+="<p class='phan'>Phần III. Trả lời ngắn</p>";
+  if(de.TLN.length){h+="<p class='phan'>"+tenPhanHienTai("TLN")+"</p>";
     de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: <span class='dapan'>${esc(q.dapAn)}</span>${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
-  if(de.TL.length){h+="<p class='phan'>Phần IV. Tự luận (gợi ý đáp án)</p>";
+  if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
     de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
   const el=$("ketQuaDe");el.innerHTML=h;el.style.display="block";
   el.scrollIntoView({behavior:"smooth"});
@@ -1210,10 +1271,11 @@ function khungDoc(tieuDe,than){
 }
 function bangMaTranDoc(chiTietDacTa){
   const dsDang=dangHienTai();
-  const tn12=laLop12()?cauTrucTN():null;
-  let h=(TT.truong?`<p style='text-align:center'><b>${esc(TT.truong)}</b></p>`:"")+`<h2>${chiTietDacTa?"BẢN ĐẶC TẢ":"MA TRẬN"} ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`+(tn12?`<p style='text-align:center'>Cấu trúc đề thi TN THPT (QĐ 764): ${tn12.phut} phút · ${moTaCauTrucTN(tn12)} Không có tự luận.</p>`:"")+(TT.dungTuan&&isFinite(TT.tuanTu)?`<p style='text-align:center'>Phạm vi tuần: ${TT.tuanTu}–${TT.tuanDen}</p>`:"");
+  const tn12=dungCauTrucTN()?cauTrucTN():null;
+  const ctNhom=cauTrucNhom();
+  let h=(TT.truong?`<p style='text-align:center'><b>${esc(TT.truong)}</b></p>`:"")+`<h2>${chiTietDacTa?"BẢN ĐẶC TẢ":"MA TRẬN"} ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`+(tn12?`<p style='text-align:center'>Cấu trúc đề thi TN THPT (QĐ 764): ${tn12.phut} phút · ${moTaCauTrucTN(tn12)} Không có tự luận.</p>`:(ctNhom?`<p style='text-align:center'>Cấu trúc đề theo môn đã chốt — ${esc(ctNhom.ten)}: ${esc(ctNhom.moTa)}</p>`:""))+(TT.dungTuan&&isFinite(TT.tuanTu)?`<p style='text-align:center'>Phạm vi tuần: ${TT.tuanTu}–${TT.tuanDen}</p>`:"");
   h+="<table><tr><th rowspan='3'>TT</th><th rowspan='3'>Chủ đề / Chương<br>Nội dung / đơn vị kiến thức</th>"+(chiTietDacTa?"<th rowspan='3'>Yêu cầu cần đạt</th>":"")+"<th colspan='"+(dsDang.length*3)+"'>Mức độ đánh giá</th>"+(chiTietDacTa?"":"<th colspan='3'>Tổng</th><th rowspan='3'>Tỉ lệ % điểm</th>")+"</tr>";
-  h+="<tr>"+dsDang.map(d=>`<th colspan='3'>${TEN_PHAN[d.ma]||d.ten}</th>`).join("")+(chiTietDacTa?"":"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th>")+"</tr>";
+  h+="<tr>"+dsDang.map(d=>`<th colspan='3'>${tenPhanHienTai(d.ma)}</th>`).join("")+(chiTietDacTa?"":"<th rowspan='2'>Biết</th><th rowspan='2'>Hiểu</th><th rowspan='2'>Vận dụng</th>")+"</tr>";
   h+="<tr>"+dsDang.map(()=>MUC.map(m=>`<th>${m.ten}</th>`).join("")).join("")+"</tr>";
   const tc={},td={};DANG.forEach(d=>MUC.forEach(m=>{tc[d.ma+"_"+m.ma]=0;td[d.ma+"_"+m.ma]=0}));
   let tongDiem=0;TT.baiList.forEach(b=>DANG.forEach(d=>MUC.forEach(m=>{const n=TT.maTran[b.key+"|"+d.ma+"|"+m.ma]||0;tongDiem+=n*diemCau(d.ma)})));
@@ -1260,13 +1322,13 @@ function deDoc(chiDapAn){
     h+="<p style='text-align:center'>— Hết —</p>";
   }else{
     h+=(TT.truong?`<p style='text-align:center'><b>${esc(TT.truong)}</b></p>`:"")+`<h2>ĐÁP ÁN VÀ HƯỚNG DẪN CHẤM — ĐỀ ${tenLoaiDe()}</h2><h3>Môn: ${TT.mon} — Lớp ${TT.lop}</h3>`;
-    if(de.NL.length){h+="<p class='phan'>Phần I. Nhiều lựa chọn</p><p>"+de.NL.map((q,i)=>(i+1)+". <b>"+esc(q.dapAn)+"</b>").join(" &nbsp; ")+"</p>";
+    if(de.NL.length){h+="<p class='phan'>"+tenPhanHienTai("NL")+"</p><p>"+de.NL.map((q,i)=>(i+1)+". <b>"+esc(q.dapAn)+"</b>").join(" &nbsp; ")+"</p>";
       de.NL.forEach((q,i)=>{if(q.giaiThich)h+=`<div class='cau'>Câu ${i+1}: ${esc(q.giaiThich)}</div>`});}
-    if(de.DS.length){h+="<p class='phan'>Phần II. Đúng – Sai (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
+    if(de.DS.length){h+="<p class='phan'>"+tenPhanHienTai("DS")+" (đúng 1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ)</p>";
       de.DS.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${(q.y||[]).map((y,k)=>"abcd"[k]+") <b>"+(y.dungSai?"Đúng":"Sai")+"</b>").join("; ")}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
-    if(de.TLN.length){h+="<p class='phan'>Phần III. Trả lời ngắn</p>";
+    if(de.TLN.length){h+="<p class='phan'>"+tenPhanHienTai("TLN")+"</p>";
       de.TLN.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: <b>${esc(q.dapAn)}</b>${q.giaiThich?" — "+esc(q.giaiThich):""}</div>`});}
-    if(de.TL.length){h+="<p class='phan'>Phần IV. Tự luận (gợi ý đáp án)</p>";
+    if(de.TL.length){h+="<p class='phan'>"+tenPhanHienTai("TL")+" (gợi ý đáp án)</p>";
       de.TL.forEach((q,i)=>{h+=`<div class='cau'>Câu ${i+1}: ${esc(q.dapAn)}${q.giaiThich?"<br>"+esc(q.giaiThich):""}</div>`});}
   }
   return h;
