@@ -93,6 +93,13 @@
   .result-big { color: var(--stageC, #0b5cad); }
   #startScreen .btn.green { background: var(--stageC, #1da851); box-shadow: 0 3px 0 rgba(0,0,0,.28); }
   #examScreen .btn.orange { background: var(--stageC, #f39c2c); box-shadow: 0 3px 0 rgba(0,0,0,.28); }
+  .q-img { display:block; width:100%; max-width:640px; height:auto; border-radius:14px; border:2px solid #d5e4f4; margin:8px auto 12px; background:#eef7ff; }
+  .match-thumb { width:150px; max-width:42vw; height:auto; border-radius:10px; border:2px solid #d5e4f4; vertical-align:middle; margin-left:8px; }
+  .tn-media { max-width:640px; margin:8px auto 12px; }
+  .tn-media .q-img { margin:0 auto 8px; animation: tnZoom 7s ease-in-out infinite alternate; }
+  .tn-media.paused .q-img { animation-play-state: paused; }
+  @keyframes tnZoom { from { transform: scale(1); } to { transform: scale(1.06); } }
+  .media-btn { border:none; cursor:pointer; background:#0b78d0; color:#fff; font-weight:700; font-size:15px; padding:9px 16px; border-radius:999px; margin:4px 4px 4px 0; }
 </style>
 </head>
 <body>
@@ -111,7 +118,7 @@
     <h1>🏆 Trạng Nguyên Tiếng Việt — Lớp 5</h1>
     <p class="sub">4 chặng thi • Mỗi chặng 10 đề luyện tập<br>Mỗi đề 30 câu • 300 điểm • Thời gian 30 phút</p>
     <div class="card">
-      <p style="font-size:16.5px; line-height:1.6; margin-top:0">Chào con! Đề này giống hệt đề thi thật: có đủ 7 dạng câu hỏi (trắc nghiệm, điền từ, ghép cặp, sắp xếp, kéo thả, đọc hiểu…). Làm xong bấm <b>Nộp bài</b> là biết điểm ngay. Hết 30 phút máy tự nộp bài nhé!</p>
+      <p style="font-size:16.5px; line-height:1.6; margin-top:0">Chào con! Đề luyện này tương đương, đồng cấu với đề thi thật các năm trước: có trắc nghiệm, điền từ, ghép cặp, sắp xếp, kéo thả, đọc hiểu và câu xem hình rồi trả lời. Vòng 10 có thêm xem/nghe và tự luận riêng. Làm xong bấm <b>Nộp bài</b> là biết điểm ngay. Hết 30 phút máy tự nộp bài nhé!</p>
       <label style="font-weight:700">Chọn chặng thi:</label>
       <div class="expick" id="stagePick">
         <button type="button" data-stage="7" class="sel" onclick="selectStage(7)">🔵 Vòng 7 – Sơ khảo cấp trường (thi 9/12)</button>
@@ -345,10 +352,14 @@ function renderExam(){
     if(sec.passage){
       html += `<div class="passage"><b style="display:block;text-align:center;margin-bottom:6px">ĐOẠN VĂN ĐỌC HIỂU</b>${esc(PASSAGE)}</div><div style="height:12px"></div>`;
     }
+    if(sec.mediaHtml){
+      const mh = sec.mediaHtml;
+      html += `<div class="q"><div class="q-head">${esc(mh.q)}</div><div class="tn-media"><img class="q-img" src="${mh.img}" alt="Hình chuyển động minh họa"><button type="button" class="media-btn" onclick="toggleTnMedia(this)">⏸ Tạm dừng</button><button type="button" class="media-btn" data-audio="${esc(mh.audio)}" onclick="speakTn(this)">🔊 Nghe câu đọc</button></div><details><summary><b>Xem đáp án gợi ý</b></summary><p class="ans" style="color:#0b7a37;font-weight:700">${esc(mh.ans)}</p></details></div>`;
+    }
     let clozeRendered = false;
     sec.qs.forEach(q => {
       if(q.type === "cloze"){
-        if(!clozeRendered){ html += renderCloze(); clozeRendered = true; }
+        if(!clozeRendered){ html += renderCloze(sec.qs.filter(x=>x.type==="cloze")); clozeRendered = true; }
         return;
       }
       html += renderQ(q);
@@ -360,7 +371,10 @@ function renderExam(){
   updateProgress();
 }
 function qwrap(q, inner){
-  return `<div class="q" id="qbox${q.n}"><div class="q-head"><b>Câu ${q.n}.</b> ${esc(q.q||"")}</div>${inner}</div>`;
+  let media = "";
+  if(q.img) media = `<img class="q-img" src="${q.img}" alt="${esc(q.imgAlt||"Hình minh họa cho câu hỏi")}">`;
+  if(q.media) media = `<div class="tn-media"><img class="q-img" src="${q.media.img}" alt="Hình chuyển động minh họa"><button type="button" class="media-btn" onclick="toggleTnMedia(this)">⏸ Tạm dừng</button><button type="button" class="media-btn" data-audio="${esc(q.media.audio)}" onclick="speakTn(this)">🔊 Nghe câu đọc</button></div>`;
+  return `<div class="q" id="qbox${q.n}"><div class="q-head"><b>Câu ${q.n}.</b> ${esc(q.q||"")}</div>${media}${inner}</div>`;
 }
 function renderQ(q){
   if(q.type === "mc"){
@@ -374,7 +388,8 @@ function renderQ(q){
   if(q.type === "match"){
     const rows = q.left.map((l,i)=>{
       const sels = [`<option value="">— chọn —</option>`].concat(q.right.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`)).join("");
-      return `<div class="match-row"><div class="match-left"><b>${i+1}.</b> ${esc(l)}</div><select class="match-sel" data-q="${q.n}" data-row="${i}">${sels}</select></div>`;
+      const thumb = q.leftImgs && q.leftImgs[i] ? `<img class="match-thumb" src="${q.leftImgs[i]}" alt="Hình ${i+1}">` : "";
+      return `<div class="match-row"><div class="match-left"><b>${i+1}.</b> ${esc(l)}${thumb}</div><select class="match-sel" data-q="${q.n}" data-row="${i}">${sels}</select></div>`;
     }).join("");
     return qwrap(q, rows);
   }
@@ -394,11 +409,11 @@ function renderQ(q){
   }
   return "";
 }
-function renderCloze(){
-  const blanks = [0,1,2,3].map(i=>`<span class="blank empty" data-blank="${i}">(${22+i}) ……</span>`).join("");
-  const passage = `${esc(CLOZE.text1)}<span class="blank empty" data-blank="0">(22) ……</span>${esc(CLOZE.text2)}<span class="blank empty" data-blank="1">(23) ……</span>${esc(CLOZE.text3)}<span class="blank empty" data-blank="2">(24) ……</span>${esc(CLOZE.text4)}<span class="blank empty" data-blank="3">(25) ……</span>${esc(CLOZE.text5)}`;
+function renderCloze(cqs){
+  const nums = (cqs && cqs.length ? cqs.map(q=>q.n) : [22,23,24,25]);
+  const passage = `${esc(CLOZE.text1)}<span class="blank empty" data-blank="0" data-qn="${nums[0]}">(${nums[0]}) ……</span>${esc(CLOZE.text2)}<span class="blank empty" data-blank="1" data-qn="${nums[1]}">(${nums[1]}) ……</span>${esc(CLOZE.text3)}<span class="blank empty" data-blank="2" data-qn="${nums[2]}">(${nums[2]}) ……</span>${esc(CLOZE.text4)}<span class="blank empty" data-blank="3" data-qn="${nums[3]}">(${nums[3]}) ……</span>${esc(CLOZE.text5)}`;
   const bank = shuffle(CLOZE.bank).map(w=>`<span class="chip" data-bank="${esc(w)}">${esc(w)}</span>`).join("");
-  return `<div class="q" id="qbox22"><div class="q-head"><b>Câu 22–25.</b> Điền từ trong ngân hàng từ vào mỗi chỗ trống trong đoạn văn:</div><div class="passage">${passage}</div><div class="small" style="margin-top:8px">Ngân hàng từ:</div><div class="bank" id="bankBox">${bank}</div></div>`;
+  return `<div class="q" id="qbox${nums[0]}"><div class="q-head"><b>Câu ${nums[0]}–${nums[3]}.</b> Điền từ trong ngân hàng từ vào mỗi chỗ trống trong đoạn văn:</div><div class="passage">${passage}</div><div class="small" style="margin-top:8px">Ngân hàng từ:</div><div class="bank" id="bankBox">${bank}</div></div>`;
 }
 
 /* ================= GAN SU KIEN ================= */
@@ -460,29 +475,28 @@ function bindQ(q){
     }));
   }
   if(q.type === "cloze"){
-    // khoi tao 1 lan cho nhom
-    if(q.n === 22){
-      answers[22] = answers[23] = answers[24] = answers[25] = "";
+    answers[q.n] = "";
+    if(q.blank === 0){
       document.querySelectorAll(".blank").forEach(b => b.addEventListener("click", ()=>{
-        const bi = Number(b.dataset.blank);
-        if(b.dataset.word){ // xoa tu khoi o
+        const bi = Number(b.dataset.blank), qn = Number(b.dataset.qn);
+        if(b.dataset.word){
           const w = b.dataset.word;
           document.querySelectorAll(`.chip[data-bank]`).forEach(c=>{ if(c.dataset.bank === w) c.classList.remove("used"); });
-          b.textContent = `(${22+bi}) ……`; b.classList.add("empty"); delete b.dataset.word;
-          answers[22+bi] = ""; activeBlank = bi; updateProgress();
+          b.textContent = `(${qn}) ……`; b.classList.add("empty"); delete b.dataset.word;
+          answers[qn] = ""; activeBlank = bi; updateProgress();
         } else { activeBlank = bi; }
         highlightBlank();
       }));
       document.querySelectorAll(`.chip[data-bank]`).forEach(c => c.addEventListener("click", ()=>{
         if(c.classList.contains("used")) return;
         const b = document.querySelector(`.blank[data-blank="${activeBlank}"]`);
-        if(!b || b.dataset.word) { // tim o trong tiep theo
+        if(!b || b.dataset.word) {
           const nxt = [0,1,2,3].find(i => !document.querySelector(`.blank[data-blank="${i}"]`).dataset.word);
           if(nxt === undefined) return; activeBlank = nxt;
         }
         const bb = document.querySelector(`.blank[data-blank="${activeBlank}"]`);
         bb.textContent = c.dataset.bank; bb.classList.remove("empty"); bb.dataset.word = c.dataset.bank;
-        c.classList.add("used"); answers[22+activeBlank] = c.dataset.bank;
+        c.classList.add("used"); answers[Number(bb.dataset.qn)] = c.dataset.bank;
         const nxt2 = [0,1,2,3].find(i => !document.querySelector(`.blank[data-blank="${i}"]`).dataset.word);
         if(nxt2 !== undefined) activeBlank = nxt2;
         highlightBlank(); updateProgress();
@@ -533,8 +547,8 @@ function isAnswered(q){
 function updateProgress(){
   let done = 0;
   ALLQ.forEach(q => { if(isAnswered(q)) done++; const box = document.getElementById("qbox"+q.n); if(box) box.classList.toggle("done", isAnswered(q)); });
-  document.getElementById("progressTxt").textContent = `Đã làm ${done}/30 câu`;
-  document.getElementById("pfill").style.width = (done/30*100) + "%";
+  document.getElementById("progressTxt").textContent = `Đã làm ${done}/${ALLQ.length} câu`;
+  document.getElementById("pfill").style.width = (done/ALLQ.length*100) + "%";
 }
 
 /* ================= CHAM DIEM ================= */
@@ -546,7 +560,7 @@ function gradeQ(q){
     case "match": {
       let c = 0; const mineArr = [], rightArr = [];
       q.left.forEach((l,i)=>{ const mine = (a||{})[i] || "…"; mineArr.push(`${i+1} – ${mine}`); rightArr.push(`${i+1} – ${q.pairs[i]}`); if(mine === q.pairs[i]) c++; });
-      return { pts: c===4 ? 10 : (c>=2 ? 5 : 0), mine: mineArr.join("; "), right: rightArr.join("; ") };
+      return { pts: c===q.left.length ? 10 : (c>=Math.ceil(q.left.length/2) ? 5 : 0), mine: mineArr.join("; "), right: rightArr.join("; ") };
     }
     case "orderwords": {
       const built = (a||[]).join(" ");
@@ -664,6 +678,7 @@ loadBoard();
 <script src="v8b.js"></script>
 <script src="v10a.js"></script>
 <script src="v10b.js"></script>
+<script src="dong-cau.js"></script>
 <script>selectStage(7);</script>
 </body>
 </html>
