@@ -93,6 +93,22 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .modal .box h3{margin:0 0 10px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#14202b;color:#fff;padding:12px 18px;border-radius:99px;z-index:60;display:none;max-width:92vw;text-align:center;font-size:15px}
 .qrVideo{width:100%;border-radius:12px;background:#000}
+/* Nhập đáp án chạm ô tròn */
+#keyModal{padding:0;align-items:stretch;justify-content:center}
+#keyModal .box{max-width:560px;width:100%;max-height:100dvh;height:100dvh;border-radius:0;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.keyHead{padding:14px 14px 10px;border-bottom:1px solid var(--line);background:#fff}
+.keyHead h3{margin:0 0 10px;font-size:19px;text-align:center}
+.keyScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
+.keyFoot{display:flex;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.keyFoot .btn{flex:1}
+.ansHead{background:#e8eef2;color:var(--muted);font-weight:700;padding:8px 14px;margin-top:14px}
+.ansRow{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--line)}
+.ansQ{width:46px;flex:none;font-size:18px;font-weight:600}
+.ansBubbles{display:flex;gap:12px;flex-wrap:wrap}
+.bubble{width:48px;height:48px;min-width:48px;border-radius:50%;border:2px solid #94a3b8;background:#fff;color:var(--ink);font-size:19px;font-weight:600;cursor:pointer;padding:0}
+.bubble.sel{background:#5b6b7a;border-color:#5b6b7a;color:#fff}
+.ansRow input{flex:1}
+.keySummary{font-size:14px;color:var(--muted);word-break:break-all;margin-top:6px}
 </style>
 </head>
 <body>
@@ -248,8 +264,21 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
   <button class="btn ghost" id="qrClose" style="width:100%">Đóng</button>
 </div></div>
 
+<div class="modal" id="keyModal"><div class="box">
+  <div class="keyHead">
+    <h3>Đáp án</h3>
+    <input type="text" id="keyCodeInput" inputmode="numeric" placeholder="Mã đề, vd 101" aria-label="Mã đề">
+  </div>
+  <div class="keyScroll" id="keyEditorBody"></div>
+  <div class="keyFoot">
+    <button class="btn ghost" id="keyCancel">Huỷ</button>
+    <button class="btn" id="keySave">Lưu</button>
+  </div>
+</div></div>
+
 <div id="toast"></div>
 <script src="templates.js"></script>
+<script src="jsqr.js"></script>
 <script src="omr.js"></script>
 <script>
 'use strict';
@@ -306,30 +335,62 @@ function fmt(v) { return (Math.round(v * 100) / 100).toString().replace('.', ','
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
-/* ---------- Đáp án: chuỗi nhập tay <-> key ---------- */
-function keyFromStrings(k) {
-  var p1 = (k.p1 || '').toUpperCase().replace(/[^ABCD]/g, '').split('');
-  var p2raw = (k.p2 || '').toUpperCase().replace(/Đ/g, 'D').replace(/[^DS]/g, '');
+/* ---------- Đáp án: chuỗi lưu trữ <-> key / lựa chọn ô tròn ----------
+   Câu chưa chọn ghi '-' trong chuỗi p1/p2 để giữ đúng vị trí câu;
+   Phần III câu trống để rỗng giữa các dấu ';'. Không bịa đáp án. */
+/*__KEY_CONVERT_START__*/
+function parseChoiceString(str, valid) {
+  var out = [], s = String(str || '').toUpperCase().replace(/Đ/g, 'D');
+  for (var i = 0; i < s.length; i++) {
+    if (valid.indexOf(s[i]) >= 0) out.push(s[i]);
+    else if (s[i] === '-' || s[i] === '.' || s[i] === '_') out.push('');
+  }
+  return out;
+}
+function keyFromStrings(k, n2) {
+  if (n2 == null) n2 = (typeof state !== 'undefined' ? state.n2 : 0);
+  var p1 = parseChoiceString(k.p1, 'ABCD');
+  var p2flat = parseChoiceString(k.p2, 'DS');
   var p2 = [];
-  for (var i = 0; i < state.n2; i++) p2.push(p2raw.slice(i * 4, i * 4 + 4).split(''));
-  var p3 = (k.p3 || '').split(';').map(function (s) { return s.trim(); }).filter(function (s) { return s !== ''; });
+  for (var i = 0; i < n2; i++) p2.push(p2flat.slice(i * 4, i * 4 + 4));
+  var p3 = String(k.p3 || '').split(';').map(function (s) { return s.trim(); });
+  while (p3.length && p3[p3.length - 1] === '') p3.pop();
   return { code: String(k.code || '').trim(), p1: p1, p2: p2, p3: p3 };
 }
 function stringsFromKey(key) {
   return {
     code: key.code,
-    p1: key.p1.join(''),
-    p2: key.p2.map(function (a) { return a.join(''); }).join(''),
+    p1: key.p1.map(function (v) { return v || '-'; }).join(''),
+    p2: key.p2.map(function (a) { return a.map(function (v) { return v || '-'; }).join(''); }).join(''),
     p3: key.p3.join('; ')
   };
 }
+function selectionsFromStrings(k, n1, n2, n3) {
+  var key = keyFromStrings(k, n2), p1 = [], p2 = [], p3 = [], i;
+  for (i = 0; i < n1; i++) p1.push(key.p1[i] || '');
+  for (i = 0; i < n2 * 4; i++) p2.push((key.p2[Math.floor(i / 4)] || [])[i % 4] || '');
+  for (i = 0; i < n3; i++) p3.push(key.p3[i] || '');
+  return { code: key.code, p1: p1, p2: p2, p3: p3 };
+}
+function stringsFromSelections(sel) {
+  return {
+    code: String(sel.code || '').trim(),
+    p1: sel.p1.map(function (v) { return v || '-'; }).join(''),
+    p2: sel.p2.map(function (v) { return v || '-'; }).join(''),
+    p3: sel.p3.map(function (v) { return String(v || '').trim(); }).join('; ')
+  };
+}
+/*__KEY_CONVERT_END__*/
 function keyWarnings(k) {
   var key = keyFromStrings(k), w = [];
   if (!key.code) w.push('chưa có mã đề');
-  if (key.p1.length !== state.n1) w.push('Phần I có ' + key.p1.length + '/' + state.n1 + ' đáp án');
-  var p2len = key.p2.reduce(function (a, b) { return a + b.length; }, 0);
-  if (p2len !== state.n2 * 4) w.push('Phần II có ' + p2len + '/' + (state.n2 * 4) + ' ý');
-  if (key.p3.length !== state.n3) w.push('Phần III có ' + key.p3.length + '/' + state.n3 + ' đáp án');
+  var c1 = key.p1.filter(Boolean).length;
+  if (key.p1.length > state.n1 || c1 !== state.n1) w.push('Phần I có ' + c1 + '/' + state.n1 + ' đáp án');
+  var c2 = key.p2.reduce(function (a, b) { return a + b.filter(Boolean).length; }, 0);
+  var l2 = key.p2.reduce(function (a, b) { return a + b.length; }, 0);
+  if (l2 > state.n2 * 4 || c2 !== state.n2 * 4) w.push('Phần II có ' + c2 + '/' + (state.n2 * 4) + ' ý');
+  var c3 = key.p3.filter(function (s) { return s !== ''; }).length;
+  if (key.p3.length > state.n3 || c3 !== state.n3) w.push('Phần III có ' + c3 + '/' + state.n3 + ' đáp án');
   return w;
 }
 function findKey(code) {
@@ -451,21 +512,20 @@ function renderKeys() {
   if (!state.keys.length) html = '<p class="hint">Chưa có đáp án. Bấm Thêm đáp án.</p>';
   state.keys.forEach(function (k, idx) {
     var w = keyWarnings(k);
-    html += '<div class="keyRow"><div class="head"><b>Mã đề ' + esc(k.code || '?') + '</b>' +
+    var sum = [];
+    if (state.n1) sum.push('I: ' + esc(k.p1 || ''));
+    if (state.n2) sum.push('II: ' + esc(k.p2 || ''));
+    if (state.n3) sum.push('III: ' + esc(k.p3 || ''));
+    html += '<div class="keyRow"><div class="head"><b data-editkey="' + idx + '">Mã đề ' + esc(k.code || '?') + '</b>' +
+      '<button class="btn small ghost" data-editkey="' + idx + '">Sửa</button>' +
       '<button class="btn small danger" data-delkey="' + idx + '">Xoá</button></div>' +
-      '<label class="lbl">Mã đề</label><input type="text" data-k="' + idx + '" data-f="code" value="' + esc(k.code) + '">' +
-      (state.n1 ? '<label class="lbl">Phần I (' + state.n1 + ' câu, vd ABCD...)</label><input type="text" data-k="' + idx + '" data-f="p1" value="' + esc(k.p1) + '">' : '') +
-      (state.n2 ? '<label class="lbl">Phần II (' + (state.n2 * 4) + ' ý D/S, vd DSDS...)</label><input type="text" data-k="' + idx + '" data-f="p2" value="' + esc(k.p2) + '">' : '') +
-      (state.n3 ? '<label class="lbl">Phần III (' + state.n3 + ' số, cách nhau dấu ;)</label><input type="text" data-k="' + idx + '" data-f="p3" value="' + esc(k.p3) + '">' : '') +
+      '<div class="keySummary">' + sum.join(' &nbsp;·&nbsp; ') + '</div>' +
       (w.length ? '<p class="warnText">⚠ ' + esc(w.join('; ')) + '</p>' : '<p class="okText">Đủ đáp án.</p>') +
       '</div>';
   });
   $('keyList').innerHTML = html;
-  Array.prototype.forEach.call($('keyList').querySelectorAll('input[data-k]'), function (inp) {
-    inp.onchange = function () {
-      state.keys[Number(inp.getAttribute('data-k'))][inp.getAttribute('data-f')] = inp.value;
-      rescoreAll(); save(); renderKeys(); renderScan(); renderResults();
-    };
+  Array.prototype.forEach.call($('keyList').querySelectorAll('[data-editkey]'), function (b) {
+    b.onclick = function () { openKeyEditor(Number(b.getAttribute('data-editkey'))); };
   });
   Array.prototype.forEach.call($('keyList').querySelectorAll('[data-delkey]'), function (b) {
     b.onclick = function () {
@@ -474,6 +534,82 @@ function renderKeys() {
     };
   });
 }
+/* ---------- Nhập đáp án thủ công: chạm ô tròn ---------- */
+var keyDraft = null, keyDraftIdx = -1;
+function bubbleHtml(part, i, val, sel) {
+  return '<button type="button" class="bubble' + (sel === val ? ' sel' : '') +
+    '" data-part="' + part + '" data-i="' + i + '" data-v="' + val + '">' + val + '</button>';
+}
+function openKeyEditor(idx) {
+  keyDraftIdx = (idx == null ? -1 : idx);
+  var k = keyDraftIdx >= 0 ? state.keys[keyDraftIdx] : { code: '', p1: '', p2: '', p3: '' };
+  keyDraft = selectionsFromStrings(k, state.n1, state.n2, state.n3);
+  $('keyCodeInput').value = keyDraft.code;
+  var html = '', i, j;
+  if (state.n1 > 0) {
+    html += '<div class="ansHead">Phần I</div>';
+    for (i = 0; i < state.n1; i++) {
+      html += '<div class="ansRow"><div class="ansQ">' + (i + 1) + '</div><div class="ansBubbles">' +
+        ['A', 'B', 'C', 'D'].map(function (v) { return bubbleHtml('p1', i, v, keyDraft.p1[i]); }).join('') +
+        '</div></div>';
+    }
+  }
+  if (state.n2 > 0) {
+    html += '<div class="ansHead">Phần II</div>';
+    for (i = 0; i < state.n2; i++) for (j = 0; j < 4; j++) {
+      var flat = i * 4 + j;
+      html += '<div class="ansRow"><div class="ansQ">' + (i + 1) + 'abcd'[j] + '</div><div class="ansBubbles">' +
+        bubbleHtml('p2', flat, 'Đ', keyDraft.p2[flat] === 'D' ? 'Đ' : '') +
+        bubbleHtml('p2', flat, 'S', keyDraft.p2[flat]) +
+        '</div></div>';
+    }
+  }
+  if (state.n3 > 0) {
+    html += '<div class="ansHead">Phần III</div>';
+    for (i = 0; i < state.n3; i++) {
+      html += '<div class="ansRow"><div class="ansQ">' + (i + 1) + '</div>' +
+        '<input type="text" inputmode="decimal" data-p3="' + i + '" value="' + esc(keyDraft.p3[i]) + '"></div>';
+    }
+  }
+  if (!html) html = '<p class="hint" style="padding:14px">Cấu trúc đề đang 0 câu. Đặt số câu từng phần trước.</p>';
+  $('keyEditorBody').innerHTML = html;
+  $('keyEditorBody').scrollTop = 0;
+  $('keyModal').classList.add('open');
+}
+function closeKeyEditor() { $('keyModal').classList.remove('open'); keyDraft = null; keyDraftIdx = -1; }
+$('keyEditorBody').addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.bubble') : null;
+  if (!b || !keyDraft) return;
+  var part = b.getAttribute('data-part'), i = Number(b.getAttribute('data-i'));
+  var v = b.getAttribute('data-v'); if (v === 'Đ') v = 'D';
+  keyDraft[part][i] = (keyDraft[part][i] === v) ? '' : v;
+  var row = b.parentNode;
+  Array.prototype.forEach.call(row.querySelectorAll('.bubble'), function (x) {
+    var xv = x.getAttribute('data-v'); if (xv === 'Đ') xv = 'D';
+    x.classList.toggle('sel', keyDraft[part][i] === xv && keyDraft[part][i] !== '');
+  });
+});
+$('keyEditorBody').addEventListener('input', function (e) {
+  if (!keyDraft || !e.target.getAttribute) return;
+  var i = e.target.getAttribute('data-p3');
+  if (i != null) keyDraft.p3[Number(i)] = e.target.value;
+});
+$('keyCancel').onclick = closeKeyEditor;
+$('keySave').onclick = function () {
+  if (!keyDraft) return;
+  keyDraft.code = $('keyCodeInput').value.trim();
+  if (!keyDraft.code) { toast('Nhập mã đề trước khi lưu.'); $('keyCodeInput').focus(); return; }
+  var dup = state.keys.findIndex(function (k, i) {
+    return i !== keyDraftIdx && String(k.code).trim() === keyDraft.code;
+  });
+  if (dup >= 0) { toast('Mã đề ' + keyDraft.code + ' đã có. Bấm Sửa ở mã đó.'); return; }
+  var row = stringsFromSelections(keyDraft);
+  if (keyDraftIdx >= 0) state.keys[keyDraftIdx] = row; else state.keys.push(row);
+  closeKeyEditor();
+  rescoreAll(); save(); renderKeys(); renderScan(); renderResults();
+  var w = keyWarnings(row);
+  toast(w.length ? 'Đã lưu mã ' + row.code + ' — còn thiếu: ' + w.join('; ') : 'Đã lưu đủ đáp án mã ' + row.code);
+};
 function mergeKeys(newKeys, sourceLabel) {
   var added = 0;
   newKeys.forEach(function (key) {
@@ -495,44 +631,101 @@ $('btnAddKey').onclick = function () {
   var m = $('addKeyMenu');
   m.style.display = m.style.display === 'none' ? 'grid' : 'none';
 };
-$('addManual').onclick = function () {
-  state.keys.push({ code: '', p1: '', p2: '', p3: '' });
-  save(); renderKeys();
-  var inputs = $('keyList').querySelectorAll('input[data-f="code"]');
-  if (inputs.length) inputs[inputs.length - 1].focus();
-};
+$('addManual').onclick = function () { openKeyEditor(-1); };
 $('btnPasteQr').onclick = function () { loadQrText($('qrPaste').value, 'nội dung dán'); };
+/* ---------- QR: BarcodeDetector nếu có, không thì jsQR (iPhone) ---------- */
+function jsQrDecodeCanvas(canvas) {
+  if (typeof window.jsQR !== 'function' || !canvas.width || !canvas.height) return null;
+  try {
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    var res = window.jsQR(img.data, img.width, img.height, { inversionAttempts: 'attemptBoth' });
+    return res && res.data ? res.data : null;
+  } catch (e) { return null; }
+}
+function drawToCanvas(source, sw, sh, maxDim) {
+  var scale = Math.min(1, maxDim / Math.max(sw, sh));
+  var canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(sw * scale));
+  canvas.height = Math.max(1, Math.round(sh * scale));
+  canvas.getContext('2d', { willReadFrequently: true }).drawImage(source, 0, 0, canvas.width, canvas.height);
+  return canvas;
+}
+function loadImageFile(file) {
+  if (window.createImageBitmap) {
+    return createImageBitmap(file).then(function (bmp) {
+      return { source: bmp, width: bmp.width, height: bmp.height };
+    }).catch(function () { return loadImageFileFallback(file); });
+  }
+  return loadImageFileFallback(file);
+}
+function loadImageFileFallback(file) {
+  return new Promise(function (resolve, reject) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () { resolve({ source: img, width: img.naturalWidth, height: img.naturalHeight, url: url }); };
+    img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('Không đọc được ảnh.')); };
+    img.src = url;
+  });
+}
 $('addQrImage').onclick = function () { $('qrImageFile').click(); };
 $('qrImageFile').onchange = function () {
   var file = this.files[0]; this.value = '';
   if (!file) return;
-  if (!('BarcodeDetector' in window)) { toast('Máy này chưa hỗ trợ đọc QR từ ảnh. Hãy dán nội dung QR.'); return; }
-  createImageBitmap(file).then(function (bmp) {
-    return new BarcodeDetector({ formats: ['qr_code'] }).detect(bmp);
-  }).then(function (codes) {
-    if (!codes.length) { toast('Không thấy mã QR trong ảnh.'); return; }
-    loadQrText(codes[0].rawValue, 'ảnh mã QR');
-  }).catch(function () { toast('Không đọc được ảnh QR.'); });
+  toast('Đang đọc mã QR trong ảnh…');
+  loadImageFile(file).then(function (im) {
+    var done = function (text) {
+      if (im.url) URL.revokeObjectURL(im.url);
+      if (text) { beep(true); loadQrText(text, 'ảnh mã QR'); }
+      else toast('Không thấy mã QR trong ảnh. Chụp rõ, đủ sáng rồi thử lại.');
+    };
+    if ('BarcodeDetector' in window) {
+      new BarcodeDetector({ formats: ['qr_code'] }).detect(im.source).then(function (codes) {
+        if (codes.length) done(codes[0].rawValue); else done(jsQrFromImage(im));
+      }).catch(function () { done(jsQrFromImage(im)); });
+    } else done(jsQrFromImage(im));
+  }).catch(function (e) { toast(e.message || 'Không đọc được ảnh QR.'); });
 };
-var qrStream = null, qrTimer = null;
+function jsQrFromImage(im) {
+  var sizes = [2000, 1400, 900, 600];
+  for (var i = 0; i < sizes.length; i++) {
+    if (i > 0 && Math.max(im.width, im.height) <= sizes[i]) continue;
+    var text = jsQrDecodeCanvas(drawToCanvas(im.source, im.width, im.height, sizes[i]));
+    if (text) return text;
+  }
+  return null;
+}
+var qrStream = null, qrTimer = null, qrBusy = false;
 function stopQrScan() {
-  clearInterval(qrTimer); qrTimer = null;
+  clearInterval(qrTimer); qrTimer = null; qrBusy = false;
   if (qrStream) { qrStream.getTracks().forEach(function (t) { t.stop(); }); qrStream = null; }
   $('qrModal').classList.remove('open');
 }
 $('qrClose').onclick = stopQrScan;
 $('addQrScan').onclick = function () {
-  if (!('BarcodeDetector' in window)) { toast('Máy này chưa hỗ trợ quét QR. Hãy dán nội dung QR.'); return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('Máy này không mở được camera trong trình duyệt. Hãy chọn ảnh mã QR.');
+    return;
+  }
   $('qrModal').classList.add('open');
+  $('qrScanMsg').textContent = 'Đưa mã QR vào khung hình.';
   navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
     qrStream = stream;
     var v = $('qrVideo'); v.srcObject = stream; v.play();
-    var det = new BarcodeDetector({ formats: ['qr_code'] });
+    var det = ('BarcodeDetector' in window) ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
+    var found = function (text) { stopQrScan(); beep(true); loadQrText(text, 'quét mã QR'); };
     qrTimer = setInterval(function () {
-      det.detect(v).then(function (codes) {
-        if (codes.length) { var text = codes[0].rawValue; stopQrScan(); loadQrText(text, 'quét mã QR'); }
-      }).catch(function () {});
-    }, 350);
+      if (qrBusy || v.readyState < 2 || !v.videoWidth) return;
+      if (det) {
+        qrBusy = true;
+        det.detect(v).then(function (codes) {
+          qrBusy = false;
+          if (codes.length && qrStream) found(codes[0].rawValue);
+        }).catch(function () { qrBusy = false; det = null; });
+      } else {
+        var text = jsQrDecodeCanvas(drawToCanvas(v, v.videoWidth, v.videoHeight, 1000));
+        if (text && qrStream) found(text);
+      }
+    }, 300);
   }).catch(function () { $('qrScanMsg').textContent = 'Không mở được camera. Kiểm tra quyền camera.'; });
 };
 $('addExcel').onclick = function () { $('excelFile').click(); };
