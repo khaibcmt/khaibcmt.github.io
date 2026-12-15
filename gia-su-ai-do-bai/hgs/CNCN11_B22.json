@@ -1,1 +1,470 @@
-{"ma_bai": "CNCN11_B22", "ten_bai": "Bài 22: Hệ thống truyền lực", "tom_tat_sgk": "Thầy chốt nhé. Hệ thống truyền lực gồm li hợp, hộp số, trục các đăng, truyền lực chính, bộ vi sai và các bán trục. Li hợp ngắt tạm thời hoặc nối êm dịu dòng truyền mô men từ động cơ đến hộp số. Hộp số thay đổi tỉ số truyền, đổi chiều mô men để xe lùi. Truyền lực chính biến đổi mô men, bộ vi sai phân chia mô men cho hai bánh chủ động quay khác tốc độ khi vào đường vòng.", "hoi_dap_chuyen_sau": {"the_goi_y_dong": [{"nhom": 1, "loai": "chot_y_tung_muc_sgk", "nhan_the": "Giảng kỹ mục 1: Cấu tạo hệ thống truyền lực và li hợp", "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 1 về cấu tạo hệ thống truyền lực và li hợp trong bài hệ thống truyền lực giúp em.", "de_muc_sgk": "I. Cấu tạo hệ thống truyền lực và I.1. Li hợp", "nhan_the_hien_thi": "Giảng kỹ mục I. Cấu tạo hệ thống truyền lực và I.1. Li hợp", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"nhom": 1, "loai": "chot_y_tung_muc_sgk", "nhan_the": "Giảng kỹ mục 2: Hộp số thường và hộp số tự động", "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 2 về hộp số thường và hộp số tự động trong bài hệ thống truyền lực giúp em.", "de_muc_sgk": "I.2. Hộp số", "nhan_the_hien_thi": "Giảng kỹ mục I.2. Hộp số", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"nhom": 1, "loai": "chot_y_tung_muc_sgk", "nhan_the": "Giảng kỹ mục 3: Truyền lực chính và bộ vi sai", "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 3 về truyền lực chính và bộ vi sai trong bài hệ thống truyền lực giúp em.", "de_muc_sgk": "I.3. Truyền lực chính và bộ vi sai", "nhan_the_hien_thi": "Giảng kỹ mục I.3. Truyền lực chính và bộ vi sai", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"nhom": 1, "loai": "chot_y_tung_muc_sgk", "nhan_the": "Giảng kỹ mục 4: Sử dụng và bảo dưỡng hệ thống truyền lực", "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 4 về sử dụng và bảo dưỡng hệ thống truyền lực trong bài hệ thống truyền lực giúp em.", "de_muc_sgk": "II. Sử dụng và bảo dưỡng", "nhan_the_hien_thi": "Giảng kỹ mục II. Sử dụng và bảo dưỡng", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"nhom": 2, "loai": "mo_xe_so_do", "nhan_the": "Giải thích Hình 22.2: Hệ thống truyền lực ô tô trong bài hệ thống truyền lực", "cau_hoi_kich_hoat": "Thầy giải thích Hình 22.2: Hệ thống truyền lực ô tô của bài hệ thống truyền lực giúp em hiểu rõ từng thành phần."}, {"nhom": 2, "loai": "mo_xe_so_do", "nhan_the": "Giải thích Hình 22.6: Truyền lực chính và bộ vi sai trong bài hệ thống truyền lực", "cau_hoi_kich_hoat": "Thầy giải thích Hình 22.6: Truyền lực chính và bộ vi sai của bài hệ thống truyền lực giúp em hiểu rõ từng thành phần."}, {"nhom": 3, "loai": "bay_sai_thi_cu", "nhan_the": "Bẫy hay sai ở bài hệ thống truyền lực", "cau_hoi_kich_hoat": "Những lỗi hay nhầm lẫn nhất ở bài hệ thống truyền lực là gì vậy thầy?"}, {"nhom": 4, "loai": "luyen_phan_xa_dung_sai", "nhan_the": "Đố em 1 nhận định Đúng/Sai về hệ thống truyền lực", "cau_hoi_kich_hoat": "Thầy đố em 1 nhận định Đúng/Sai để kiểm tra độ hiểu bài hệ thống truyền lực."}, {"nhom": 5, "loai": "lien_he_thuc_tien", "nhan_the": "Ứng dụng hệ thống truyền lực vào thực tế đời sống", "cau_hoi_kich_hoat": "Kiến thức bài hệ thống truyền lực được ứng dụng vào thực tế như thế nào thầy?"}], "giai_thich_tung_muc_sgk": [{"ma_muc": "MUC_1", "tieu_de_muc": "Cấu tạo hệ thống truyền lực và li hợp", "tu_khoa_mo_rong": ["li hợp hộp số trục các đăng", "li hợp ngắt nối mô men", "đĩa ma sát kẹp giữa bánh đà đĩa ép"], "loi_giai_thich_thai_son": "Cấu tạo chung của hệ thống truyền lực gồm li hợp, hộp số, trục các đăng, truyền lực chính, bộ vi sai và các bán trục. Li hợp là bộ phận đầu tiên, nằm giữa động cơ và hộp số. Khi mở, li hợp ngắt tạm thời dòng truyền mô men để dừng xe hoặc chuyển số; khi đóng, nó nối êm dịu và bảo vệ hệ thống. Nhớ vị trí đầu tiên của li hợp là chìa khoá của mục này em nhé.", "de_muc_sgk": "I. Cấu tạo hệ thống truyền lực và I.1. Li hợp", "anh_sgk": null, "nhan_the_hien_thi": "Giảng kỹ mục I. Cấu tạo hệ thống truyền lực và I.1. Li hợp", "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"ma_muc": "MUC_2", "tieu_de_muc": "Hộp số thường và hộp số tự động", "tu_khoa_mo_rong": ["hộp số thay đổi tỉ số truyền", "đổi chiều mô men xe lùi", "hộp số tự động điều khiển điện tử"], "loi_giai_thich_thai_son": "Hộp số nối hoặc ngắt lâu dài dòng truyền mô men để xe chuyển động hoặc dừng lâu dài khi động cơ vẫn hoạt động. Hộp số thay đổi tỉ số truyền, thay đổi mô men, vận tốc bánh chủ động phù hợp điều kiện hoạt động, giúp động cơ hiệu quả. Hộp số còn đổi chiều mô men để ô tô chuyển động lùi. Hộp số tự động chuyển số do bộ điều khiển điện tử quyết định. Ba nhiệm vụ này em học thuộc thật kỹ nhé.", "de_muc_sgk": "I.2. Hộp số", "anh_sgk": null, "nhan_the_hien_thi": "Giảng kỹ mục I.2. Hộp số", "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"ma_muc": "MUC_3", "tieu_de_muc": "Truyền lực chính và bộ vi sai", "tu_khoa_mo_rong": ["truyền lực chính biến đổi mô men", "vi sai phân chia mô men hai bánh", "bánh hành tinh quay quanh mình"], "loi_giai_thich_thai_son": "Truyền lực chính tiếp nhận, biến đổi độ lớn, đổi phương quay nếu cần mô men từ hộp số đến bộ vi sai. Khi xe vào đường vòng, hai bánh chủ động cần quay với vận tốc góc khác nhau. Bộ vi sai phân chia mô men đến các bánh chủ động, đồng thời cho phép chúng quay với vận tốc khác nhau. Nhờ bánh răng hành tinh tự quay quanh mình, việc phân chia này diễn ra êm thuận. Đây là ý hay nhất của bài đấy em.", "de_muc_sgk": "I.3. Truyền lực chính và bộ vi sai", "anh_sgk": null, "nhan_the_hien_thi": "Giảng kỹ mục I.3. Truyền lực chính và bộ vi sai", "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}, {"ma_muc": "MUC_4", "tieu_de_muc": "Sử dụng và bảo dưỡng hệ thống truyền lực", "tu_khoa_mo_rong": ["mở li hợp nhanh đóng từ từ", "kiểm tra cần số trung gian khởi động", "bảo dưỡng định kì thay dầu bôi trơn"], "loi_giai_thich_thai_son": "Khi vận hành, mở li hợp cần nhanh chóng, dứt khoát; đóng li hợp thực hiện từ từ, êm dịu, nhất là khi khởi hành. Trước khi khởi động động cơ, kiểm tra cần chuyển số ở vị trí trung gian. Chỉ vào số lùi khi xe đã phanh và dừng hẳn. Hệ thống cần kiểm tra, bảo dưỡng định kì, thay dầu bôi trơn, thay đĩa ma sát mòn quá giới hạn. Dùng đúng cách giúp xe an toàn, bền lâu, ít tốn chi phí sửa chữa.", "de_muc_sgk": "II. Sử dụng và bảo dưỡng", "anh_sgk": null, "nhan_the_hien_thi": "Giảng kỹ mục II. Sử dụng và bảo dưỡng", "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"}], "mo_xe_so_do": [{"so_hieu_hinh": "Hình 22.2: Hệ thống truyền lực ô tô", "tu_khoa_mo_rong": ["năm bộ phận đánh số truyền lực", "li hợp hộp số trục các đăng", "truyền lực chính vi sai bán trục"], "loi_giai_thich_thai_son": "Hình vẽ toàn bộ đường truyền mô men từ động cơ ở phía trước tới hai bánh xe sau. Số một là li hợp, số hai là hộp số, số ba là trục các đăng dài nối về cầu sau. Số bốn là truyền lực chính và bộ vi sai nằm giữa cầu chủ động, số năm là các bán trục đưa mô men ra bánh xe. Lần theo thứ tự một đến năm, em kể trọn hành trình mô men chủ động rất mạch lạc.", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — cần tìm: Hình 22.2: Hệ thống truyền lực ô tô"}, {"so_hieu_hinh": "Hình 22.6: Truyền lực chính và bộ vi sai", "tu_khoa_mo_rong": ["bánh răng chủ động bị động truyền lực chính", "bánh răng hành tinh bánh răng bán trục", "hai bán trục ra bánh chủ động"], "loi_giai_thich_thai_son": "Hình bên trái là sơ đồ: mô men từ động cơ qua li hợp, hộp số, trục các đăng tới bánh răng chủ động truyền lực chính, ăn khớp bánh răng bị động gắn với bộ vi sai. Hình bên phải là ảnh thật cụm vi sai bánh răng côn, gồm bánh răng hành tinh, các bánh răng bán trục và hai bán trục. Hai mũi tên xanh chỉ mô men phân chia ra hai bánh. Đối chiếu sơ đồ với ảnh thật là hiểu ngay cấu tạo.", "anh_sgk": null, "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — cần tìm: Hình 22.6: Truyền lực chính và bộ vi sai"}], "bay_sai_thi_cu": [{"tu_khoa_mo_rong": ["bẫy nhầm ngắt tạm thời lâu dài", "li hợp ngắt tạm thời chuyển số", "hộp số ngắt lâu dài dừng xe"], "loi_giai_thich_thai_son": "Bẫy thứ nhất là nhầm việc ngắt mô men của li hợp với của hộp số. Li hợp ngắt tạm thời dòng truyền mô men để dừng xe hoặc chuyển số, còn hộp số nối hoặc ngắt lâu dài để xe dừng lâu dài trong khi động cơ vẫn hoạt động. Hai chữ tạm thời và lâu dài là điểm phân biệt sách nhấn mạnh. Khi làm bài, em gạch chân hai cụm từ này để không bao giờ lẫn lộn nữa nhé."}, {"tu_khoa_mo_rong": ["bẫy vi sai làm hai bánh quay bằng nhau", "đường vòng bánh trong ngoài khác tốc độ", "vi sai cho phép quay khác vận tốc"], "loi_giai_thich_thai_son": "Bẫy thứ hai là nghĩ bộ vi sai bắt hai bánh chủ động luôn quay cùng vận tốc. Ngược lại, khi ô tô vào đường vòng, bánh phía trong và phía ngoài cần vận tốc góc khác nhau. Bộ vi sai vừa phân chia mô men, vừa cho phép hai bánh quay khác vận tốc nhờ bánh răng hành tinh tự quay quanh mình. Hiểu ngược ý này là mất điểm câu hỏi trọng tâm của bài. Nhớ vi sai sinh ra để tạo sự khác tốc độ."}, {"tu_khoa_mo_rong": ["bẫy vào số lùi khi xe đang chạy", "số lùi chỉ khi phanh dừng hẳn", "cần số trung gian trước khởi động"], "loi_giai_thich_thai_son": "Bẫy thứ ba là cho rằng có thể vào số lùi bất cứ lúc nào xe đang chuyển động. Sách giáo khoa quy định chỉ chuyển cần số vào vị trí số lùi khi xe đã được phanh và dừng hẳn. Tương tự, trước khi khởi động phải kiểm tra cần số ở vị trí trung gian để xe không vọt đi bất ngờ. Đây là quy tắc an toàn rất hay được hỏi trong đề kiểm tra thực tiễn. Em ghi nhớ thật chắc hai tình huống này."}], "lien_he_thuc_tien": [{"tu_khoa_mo_rong": ["xe tải lên dốc về số thấp", "tỉ số truyền lớn mô men lớn", "khắc phục lực cản leo dốc"], "loi_giai_thich_thai_son": "Khi xe tải chở nặng leo dốc cầu ở Vĩnh Long, người lái về số thấp có tỉ số truyền lớn để mô men ở bánh xe tăng lên, khắc phục lực cản. Khi đường bằng, xe lên số cao để phát huy tốc độ, động cơ làm việc hiệu quả. Đó là nhiệm vụ thay đổi tỉ số truyền của hộp số trong thực tế. Liên hệ cảnh xe leo cầu mỗi ngày, em nhớ bài lâu hơn hẳn đấy."}, {"tu_khoa_mo_rong": ["bảo dưỡng thay dầu hộp số định kì", "đĩa ma sát li hợp mòn thay thế", "tiếng ồn bất thường đi kiểm tra"], "loi_giai_thich_thai_son": "Chủ xe cần kiểm tra định kì, điều chỉnh hành trình bàn đạp li hợp, thay dầu bôi trơn các bộ phận truyền lực. Đĩa ma sát mòn quá giới hạn phải thay thế, nếu chuyển số khó hoặc có tiếng ồn bất thường thì đưa xe đến cơ sở dịch vụ kĩ thuật. Bảo dưỡng đúng định kì giúp xe hoạt động tốt, an toàn, kéo dài tuổi thọ, giảm chi phí sửa chữa. Đây là thói quen của người lái xe có trách nhiệm."}], "luyen_phan_xa_dung_sai": [{"id": "CNCN11_B22_PX1", "nhan_dinh": "Li hợp nằm giữa động cơ và hộp số.", "tu_khoa_dap_an": ["đúng", "đáp án đúng cho câu phản xạ 1"], "giai_thich_chuan": "Đúng nhé, li hợp là bộ phận đầu tiên của truyền lực."}, {"id": "CNCN11_B22_PX2", "nhan_dinh": "Li hợp ngắt lâu dài dòng truyền mô men để xe dừng lâu dài.", "tu_khoa_dap_an": ["sai", "đáp án sai cho câu phản xạ 2"], "giai_thich_chuan": "Sai nhé, li hợp chỉ ngắt tạm thời dòng mô men."}, {"id": "CNCN11_B22_PX3", "nhan_dinh": "Hộp số có thể đổi chiều mô men để ô tô chuyển động lùi.", "tu_khoa_dap_an": ["đúng", "đáp án đúng cho câu phản xạ 3"], "giai_thich_chuan": "Đúng nhé, đó là một nhiệm vụ của hộp số."}, {"id": "CNCN11_B22_PX4", "nhan_dinh": "Bộ vi sai bắt hai bánh chủ động luôn quay cùng vận tốc.", "tu_khoa_dap_an": ["sai", "đáp án sai cho câu phản xạ 4"], "giai_thich_chuan": "Sai nhé, vi sai cho phép hai bánh quay khác vận tốc."}, {"id": "CNCN11_B22_PX5", "nhan_dinh": "Truyền lực chính biến đổi mô men từ hộp số rồi truyền đến bộ vi sai.", "tu_khoa_dap_an": ["đúng", "đáp án đúng cho câu phản xạ 5"], "giai_thich_chuan": "Đúng nhé, sách giáo khoa nêu rõ nhiệm vụ này."}, {"id": "CNCN11_B22_PX6", "nhan_dinh": "Có thể vào số lùi khi xe đang chạy nhanh trên đường.", "tu_khoa_dap_an": ["sai", "đáp án sai cho câu phản xạ 6"], "giai_thich_chuan": "Sai nhé, chỉ vào số lùi khi xe đã dừng hẳn."}]}, "_audio": {"pack": "https://raw.githubusercontent.com/khaibcmttest-edu/kho-doi/main/HOI_GIA_SU_PACK/pack-CNCN11_B22.mp3", "manifest": {"fe933490331d4172": [0.0, 2.16], "28a26b91bc3dd764": [2.46, 23.51], "8174078e2aed6891": [26.27, 3.52], "0e20975f216a5a31": [30.09, 5.76], "3204473032203014": [36.15, 3.12], "7a2cc99d493a5109": [39.57, 5.68], "4b16aecc2ecd93b6": [45.55, 2.96], "2eef725baaaba1ce": [48.81, 5.52], "314d41f3820c9999": [54.63, 3.76], "dd5d9772719a2506": [58.69, 6.08], "4f3d98c4ebf76b1e": [65.07, 4.88], "ef04bb85f4d6a842": [70.25, 6.8], "409c44339d8842cb": [77.35, 4.88], "9ee2b57ec8cba967": [82.53, 7.6], "416b1d1375e4cc25": [90.43, 2.24], "81e5659c3b34ab95": [92.97, 4.08], "2b19445c78bcd2b3": [97.35, 3.36], "0f82c68a0e919fe4": [101.01, 4.88], "8b37ded9c316c09a": [106.19, 2.8], "e4c59b368f30d193": [109.29, 4.16], "c30f7b74a822ab9b": [113.75, 2.24], "78e9e3a3daef8603": [116.29, 24.21], "43fb2c6ae0a2caa4": [140.8, 2.24], "f9a38113e9033178": [143.34, 24.9], "a75c11e70a8cf83f": [168.54, 1.68], "7b98585ef1bd8258": [170.52, 23.66], "d750d45ca521d6fe": [194.48, 2.32], "5a158ad76894aee7": [197.1, 24.7], "4de3e44e97dc89e4": [222.1, 3.04], "061445b63fb75611": [225.44, 22.67], "dba96b6064a39444": [248.41, 3.52], "e7b78a82395f7ce6": [252.23, 23.54], "aa864c7332557788": [276.07, 22.68], "259f7acb43603ccd": [299.05, 24.2], "4cc19be8085e7a38": [323.55, 23.53], "acfdfa56fb06d2d1": [347.38, 21.45], "b452c3b808eba593": [369.13, 23.66], "62724541f9bc0543": [393.09, 2.32], "5e76bbd9c89cf070": [395.71, 3.12], "5b478170c2e87fc2": [399.13, 3.76], "c10756662f4aedf3": [403.19, 2.72], "b7ca881e6d20f93e": [406.21, 3.44], "629f04c659e7a242": [409.95, 2.88], "e9595bd355693be3": [413.13, 3.2], "52fcf76ce8f568b1": [416.63, 3.12], "39043553bf26aad3": [420.05, 4.24], "7a66d0a6dfd36ffc": [424.59, 2.96], "760a16f08775850e": [427.85, 3.04], "66b5e7b45cbb9590": [431.19, 3.04]}}}
+{
+ "ma_bai": "CNCN11_B22",
+ "ten_bai": "Bài 22: Hệ thống truyền lực",
+ "tom_tat_sgk": "Thầy chốt nhé. Hệ thống truyền lực gồm li hợp, hộp số, trục các đăng, truyền lực chính, bộ vi sai và các bán trục. Li hợp ngắt tạm thời hoặc nối êm dịu dòng truyền mô men từ động cơ đến hộp số. Hộp số thay đổi tỉ số truyền, đổi chiều mô men để xe lùi. Truyền lực chính biến đổi mô men, bộ vi sai phân chia mô men cho hai bánh chủ động quay khác tốc độ khi vào đường vòng.",
+ "hoi_dap_chuyen_sau": {
+  "the_goi_y_dong": [
+   {
+    "nhom": 1,
+    "loai": "chot_y_tung_muc_sgk",
+    "nhan_the": "Giảng kỹ mục 1: Cấu tạo hệ thống truyền lực và li hợp",
+    "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 1 về cấu tạo hệ thống truyền lực và li hợp trong bài hệ thống truyền lực giúp em.",
+    "de_muc_sgk": "I. Cấu tạo hệ thống truyền lực và I.1. Li hợp",
+    "nhan_the_hien_thi": "Giảng kỹ mục I. Cấu tạo hệ thống truyền lực và I.1. Li hợp",
+    "anh_sgk": null,
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "nhom": 1,
+    "loai": "chot_y_tung_muc_sgk",
+    "nhan_the": "Giảng kỹ mục 2: Hộp số thường và hộp số tự động",
+    "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 2 về hộp số thường và hộp số tự động trong bài hệ thống truyền lực giúp em.",
+    "de_muc_sgk": "I.2. Hộp số",
+    "nhan_the_hien_thi": "Giảng kỹ mục I.2. Hộp số",
+    "anh_sgk": null,
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "nhom": 1,
+    "loai": "chot_y_tung_muc_sgk",
+    "nhan_the": "Giảng kỹ mục 3: Truyền lực chính và bộ vi sai",
+    "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 3 về truyền lực chính và bộ vi sai trong bài hệ thống truyền lực giúp em.",
+    "de_muc_sgk": "I.3. Truyền lực chính và bộ vi sai",
+    "nhan_the_hien_thi": "Giảng kỹ mục I.3. Truyền lực chính và bộ vi sai",
+    "anh_sgk": null,
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "nhom": 1,
+    "loai": "chot_y_tung_muc_sgk",
+    "nhan_the": "Giảng kỹ mục 4: Sử dụng và bảo dưỡng hệ thống truyền lực",
+    "cau_hoi_kich_hoat": "Thầy giảng kỹ mục 4 về sử dụng và bảo dưỡng hệ thống truyền lực trong bài hệ thống truyền lực giúp em.",
+    "de_muc_sgk": "II. Sử dụng và bảo dưỡng",
+    "nhan_the_hien_thi": "Giảng kỹ mục II. Sử dụng và bảo dưỡng",
+    "anh_sgk": null,
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "nhom": 2,
+    "loai": "mo_xe_so_do",
+    "nhan_the": "Giải thích Hình 22.2: Hệ thống truyền lực ô tô trong bài hệ thống truyền lực",
+    "cau_hoi_kich_hoat": "Thầy giải thích Hình 22.2: Hệ thống truyền lực ô tô của bài hệ thống truyền lực giúp em hiểu rõ từng thành phần."
+   },
+   {
+    "nhom": 2,
+    "loai": "mo_xe_so_do",
+    "nhan_the": "Giải thích Hình 22.6: Truyền lực chính và bộ vi sai trong bài hệ thống truyền lực",
+    "cau_hoi_kich_hoat": "Thầy giải thích Hình 22.6: Truyền lực chính và bộ vi sai của bài hệ thống truyền lực giúp em hiểu rõ từng thành phần."
+   },
+   {
+    "nhom": 3,
+    "loai": "bay_sai_thi_cu",
+    "nhan_the": "Bẫy hay sai ở bài hệ thống truyền lực",
+    "cau_hoi_kich_hoat": "Những lỗi hay nhầm lẫn nhất ở bài hệ thống truyền lực là gì vậy thầy?"
+   },
+   {
+    "nhom": 4,
+    "loai": "luyen_phan_xa_dung_sai",
+    "nhan_the": "Đố em 1 nhận định Đúng/Sai về hệ thống truyền lực",
+    "cau_hoi_kich_hoat": "Thầy đố em 1 nhận định Đúng/Sai để kiểm tra độ hiểu bài hệ thống truyền lực."
+   },
+   {
+    "nhom": 5,
+    "loai": "lien_he_thuc_tien",
+    "nhan_the": "Ứng dụng hệ thống truyền lực vào thực tế đời sống",
+    "cau_hoi_kich_hoat": "Kiến thức bài hệ thống truyền lực được ứng dụng vào thực tế như thế nào thầy?"
+   }
+  ],
+  "giai_thich_tung_muc_sgk": [
+   {
+    "ma_muc": "MUC_1",
+    "tieu_de_muc": "Cấu tạo hệ thống truyền lực và li hợp",
+    "tu_khoa_mo_rong": [
+     "li hợp hộp số trục các đăng",
+     "li hợp ngắt nối mô men",
+     "đĩa ma sát kẹp giữa bánh đà đĩa ép"
+    ],
+    "loi_giai_thich_thai_son": "Cấu tạo chung của hệ thống truyền lực gồm li hợp, hộp số, trục các đăng, truyền lực chính, bộ vi sai và các bán trục. Li hợp là bộ phận đầu tiên, nằm giữa động cơ và hộp số. Khi mở, li hợp ngắt tạm thời dòng truyền mô men để dừng xe hoặc chuyển số; khi đóng, nó nối êm dịu và bảo vệ hệ thống. Nhớ vị trí đầu tiên của li hợp là chìa khoá của mục này em nhé.",
+    "de_muc_sgk": "I. Cấu tạo hệ thống truyền lực và I.1. Li hợp",
+    "anh_sgk": null,
+    "nhan_the_hien_thi": "Giảng kỹ mục I. Cấu tạo hệ thống truyền lực và I.1. Li hợp",
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "ma_muc": "MUC_2",
+    "tieu_de_muc": "Hộp số thường và hộp số tự động",
+    "tu_khoa_mo_rong": [
+     "hộp số thay đổi tỉ số truyền",
+     "đổi chiều mô men xe lùi",
+     "hộp số tự động điều khiển điện tử"
+    ],
+    "loi_giai_thich_thai_son": "Hộp số nối hoặc ngắt lâu dài dòng truyền mô men để xe chuyển động hoặc dừng lâu dài khi động cơ vẫn hoạt động. Hộp số thay đổi tỉ số truyền, thay đổi mô men, vận tốc bánh chủ động phù hợp điều kiện hoạt động, giúp động cơ hiệu quả. Hộp số còn đổi chiều mô men để ô tô chuyển động lùi. Hộp số tự động chuyển số do bộ điều khiển điện tử quyết định. Ba nhiệm vụ này em học thuộc thật kỹ nhé.",
+    "de_muc_sgk": "I.2. Hộp số",
+    "anh_sgk": null,
+    "nhan_the_hien_thi": "Giảng kỹ mục I.2. Hộp số",
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "ma_muc": "MUC_3",
+    "tieu_de_muc": "Truyền lực chính và bộ vi sai",
+    "tu_khoa_mo_rong": [
+     "truyền lực chính biến đổi mô men",
+     "vi sai phân chia mô men hai bánh",
+     "bánh hành tinh quay quanh mình"
+    ],
+    "loi_giai_thich_thai_son": "Truyền lực chính tiếp nhận, biến đổi độ lớn, đổi phương quay nếu cần mô men từ hộp số đến bộ vi sai. Khi xe vào đường vòng, hai bánh chủ động cần quay với vận tốc góc khác nhau. Bộ vi sai phân chia mô men đến các bánh chủ động, đồng thời cho phép chúng quay với vận tốc khác nhau. Nhờ bánh răng hành tinh tự quay quanh mình, việc phân chia này diễn ra êm thuận. Đây là ý hay nhất của bài đấy em.",
+    "de_muc_sgk": "I.3. Truyền lực chính và bộ vi sai",
+    "anh_sgk": null,
+    "nhan_the_hien_thi": "Giảng kỹ mục I.3. Truyền lực chính và bộ vi sai",
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   },
+   {
+    "ma_muc": "MUC_4",
+    "tieu_de_muc": "Sử dụng và bảo dưỡng hệ thống truyền lực",
+    "tu_khoa_mo_rong": [
+     "mở li hợp nhanh đóng từ từ",
+     "kiểm tra cần số trung gian khởi động",
+     "bảo dưỡng định kì thay dầu bôi trơn"
+    ],
+    "loi_giai_thich_thai_son": "Khi vận hành, mở li hợp cần nhanh chóng, dứt khoát; đóng li hợp thực hiện từ từ, êm dịu, nhất là khi khởi hành. Trước khi khởi động động cơ, kiểm tra cần chuyển số ở vị trí trung gian. Chỉ vào số lùi khi xe đã phanh và dừng hẳn. Hệ thống cần kiểm tra, bảo dưỡng định kì, thay dầu bôi trơn, thay đĩa ma sát mòn quá giới hạn. Dùng đúng cách giúp xe an toàn, bền lâu, ít tốn chi phí sửa chữa.",
+    "de_muc_sgk": "II. Sử dụng và bảo dưỡng",
+    "anh_sgk": null,
+    "nhan_the_hien_thi": "Giảng kỹ mục II. Sử dụng và bảo dưỡng",
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — hình/bảng của bài cần tìm: Hình 22.2: Hệ thống truyền lực ô tô; Hình 22.6: Truyền lực chính và bộ vi sai"
+   }
+  ],
+  "mo_xe_so_do": [
+   {
+    "so_hieu_hinh": "Hình 22.2: Hệ thống truyền lực ô tô",
+    "tu_khoa_mo_rong": [
+     "năm bộ phận đánh số truyền lực",
+     "li hợp hộp số trục các đăng",
+     "truyền lực chính vi sai bán trục"
+    ],
+    "loi_giai_thich_thai_son": "Hình vẽ toàn bộ đường truyền mô men từ động cơ ở phía trước tới hai bánh xe sau. Số một là li hợp, số hai là hộp số, số ba là trục các đăng dài nối về cầu sau. Số bốn là truyền lực chính và bộ vi sai nằm giữa cầu chủ động, số năm là các bán trục đưa mô men ra bánh xe. Lần theo thứ tự một đến năm, em kể trọn hành trình mô men chủ động rất mạch lạc.",
+    "anh_sgk": {
+     "so_hieu": "Hình 22.2",
+     "duong_dan_hoac_ma_hinh": "https://khaibcmt.github.io/hoc-lieu/qimg/cncn11-b22-hinh22-2-danh-so.png",
+     "trang_thai": "da_co_anh_danh_so"
+    },
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — cần tìm: Hình 22.2: Hệ thống truyền lực ô tô",
+    "hinh_sgk": {
+     "so_hieu_hinh": "Hình 22.2",
+     "duong_dan_hoac_ma_hinh": "https://khaibcmt.github.io/hoc-lieu/qimg/cncn11-b22-hinh22-2-danh-so.png"
+    }
+   },
+   {
+    "so_hieu_hinh": "Hình 22.6: Truyền lực chính và bộ vi sai",
+    "tu_khoa_mo_rong": [
+     "bánh răng chủ động bị động truyền lực chính",
+     "bánh răng hành tinh bánh răng bán trục",
+     "hai bán trục ra bánh chủ động"
+    ],
+    "loi_giai_thich_thai_son": "Hình bên trái là sơ đồ: mô men từ động cơ qua li hợp, hộp số, trục các đăng tới bánh răng chủ động truyền lực chính, ăn khớp bánh răng bị động gắn với bộ vi sai. Hình bên phải là ảnh thật cụm vi sai bánh răng côn, gồm bánh răng hành tinh, các bánh răng bán trục và hai bán trục. Hai mũi tên xanh chỉ mô men phân chia ra hai bánh. Đối chiếu sơ đồ với ảnh thật là hiểu ngay cấu tạo.",
+    "anh_sgk": null,
+    "tham_chieu_anh_ghi_chu": "Thiếu trong kho hình sgk-lib (kho hiện chỉ có Sinh học + CNNN; Tin học/Tiếng Anh/CNCN chưa có kho hình) — cần tìm: Hình 22.6: Truyền lực chính và bộ vi sai"
+   }
+  ],
+  "bay_sai_thi_cu": [
+   {
+    "tu_khoa_mo_rong": [
+     "bẫy nhầm ngắt tạm thời lâu dài",
+     "li hợp ngắt tạm thời chuyển số",
+     "hộp số ngắt lâu dài dừng xe"
+    ],
+    "loi_giai_thich_thai_son": "Bẫy thứ nhất là nhầm việc ngắt mô men của li hợp với của hộp số. Li hợp ngắt tạm thời dòng truyền mô men để dừng xe hoặc chuyển số, còn hộp số nối hoặc ngắt lâu dài để xe dừng lâu dài trong khi động cơ vẫn hoạt động. Hai chữ tạm thời và lâu dài là điểm phân biệt sách nhấn mạnh. Khi làm bài, em gạch chân hai cụm từ này để không bao giờ lẫn lộn nữa nhé."
+   },
+   {
+    "tu_khoa_mo_rong": [
+     "bẫy vi sai làm hai bánh quay bằng nhau",
+     "đường vòng bánh trong ngoài khác tốc độ",
+     "vi sai cho phép quay khác vận tốc"
+    ],
+    "loi_giai_thich_thai_son": "Bẫy thứ hai là nghĩ bộ vi sai bắt hai bánh chủ động luôn quay cùng vận tốc. Ngược lại, khi ô tô vào đường vòng, bánh phía trong và phía ngoài cần vận tốc góc khác nhau. Bộ vi sai vừa phân chia mô men, vừa cho phép hai bánh quay khác vận tốc nhờ bánh răng hành tinh tự quay quanh mình. Hiểu ngược ý này là mất điểm câu hỏi trọng tâm của bài. Nhớ vi sai sinh ra để tạo sự khác tốc độ."
+   },
+   {
+    "tu_khoa_mo_rong": [
+     "bẫy vào số lùi khi xe đang chạy",
+     "số lùi chỉ khi phanh dừng hẳn",
+     "cần số trung gian trước khởi động"
+    ],
+    "loi_giai_thich_thai_son": "Bẫy thứ ba là cho rằng có thể vào số lùi bất cứ lúc nào xe đang chuyển động. Sách giáo khoa quy định chỉ chuyển cần số vào vị trí số lùi khi xe đã được phanh và dừng hẳn. Tương tự, trước khi khởi động phải kiểm tra cần số ở vị trí trung gian để xe không vọt đi bất ngờ. Đây là quy tắc an toàn rất hay được hỏi trong đề kiểm tra thực tiễn. Em ghi nhớ thật chắc hai tình huống này."
+   }
+  ],
+  "lien_he_thuc_tien": [
+   {
+    "tu_khoa_mo_rong": [
+     "xe tải lên dốc về số thấp",
+     "tỉ số truyền lớn mô men lớn",
+     "khắc phục lực cản leo dốc"
+    ],
+    "loi_giai_thich_thai_son": "Khi xe tải chở nặng leo dốc cầu ở Vĩnh Long, người lái về số thấp có tỉ số truyền lớn để mô men ở bánh xe tăng lên, khắc phục lực cản. Khi đường bằng, xe lên số cao để phát huy tốc độ, động cơ làm việc hiệu quả. Đó là nhiệm vụ thay đổi tỉ số truyền của hộp số trong thực tế. Liên hệ cảnh xe leo cầu mỗi ngày, em nhớ bài lâu hơn hẳn đấy."
+   },
+   {
+    "tu_khoa_mo_rong": [
+     "bảo dưỡng thay dầu hộp số định kì",
+     "đĩa ma sát li hợp mòn thay thế",
+     "tiếng ồn bất thường đi kiểm tra"
+    ],
+    "loi_giai_thich_thai_son": "Chủ xe cần kiểm tra định kì, điều chỉnh hành trình bàn đạp li hợp, thay dầu bôi trơn các bộ phận truyền lực. Đĩa ma sát mòn quá giới hạn phải thay thế, nếu chuyển số khó hoặc có tiếng ồn bất thường thì đưa xe đến cơ sở dịch vụ kĩ thuật. Bảo dưỡng đúng định kì giúp xe hoạt động tốt, an toàn, kéo dài tuổi thọ, giảm chi phí sửa chữa. Đây là thói quen của người lái xe có trách nhiệm."
+   }
+  ],
+  "luyen_phan_xa_dung_sai": [
+   {
+    "id": "CNCN11_B22_PX1",
+    "nhan_dinh": "Li hợp nằm giữa động cơ và hộp số.",
+    "tu_khoa_dap_an": [
+     "đúng",
+     "đáp án đúng cho câu phản xạ 1"
+    ],
+    "giai_thich_chuan": "Đúng nhé, li hợp là bộ phận đầu tiên của truyền lực."
+   },
+   {
+    "id": "CNCN11_B22_PX2",
+    "nhan_dinh": "Li hợp ngắt lâu dài dòng truyền mô men để xe dừng lâu dài.",
+    "tu_khoa_dap_an": [
+     "sai",
+     "đáp án sai cho câu phản xạ 2"
+    ],
+    "giai_thich_chuan": "Sai nhé, li hợp chỉ ngắt tạm thời dòng mô men."
+   },
+   {
+    "id": "CNCN11_B22_PX3",
+    "nhan_dinh": "Hộp số có thể đổi chiều mô men để ô tô chuyển động lùi.",
+    "tu_khoa_dap_an": [
+     "đúng",
+     "đáp án đúng cho câu phản xạ 3"
+    ],
+    "giai_thich_chuan": "Đúng nhé, đó là một nhiệm vụ của hộp số."
+   },
+   {
+    "id": "CNCN11_B22_PX4",
+    "nhan_dinh": "Bộ vi sai bắt hai bánh chủ động luôn quay cùng vận tốc.",
+    "tu_khoa_dap_an": [
+     "sai",
+     "đáp án sai cho câu phản xạ 4"
+    ],
+    "giai_thich_chuan": "Sai nhé, vi sai cho phép hai bánh quay khác vận tốc."
+   },
+   {
+    "id": "CNCN11_B22_PX5",
+    "nhan_dinh": "Truyền lực chính biến đổi mô men từ hộp số rồi truyền đến bộ vi sai.",
+    "tu_khoa_dap_an": [
+     "đúng",
+     "đáp án đúng cho câu phản xạ 5"
+    ],
+    "giai_thich_chuan": "Đúng nhé, sách giáo khoa nêu rõ nhiệm vụ này."
+   },
+   {
+    "id": "CNCN11_B22_PX6",
+    "nhan_dinh": "Có thể vào số lùi khi xe đang chạy nhanh trên đường.",
+    "tu_khoa_dap_an": [
+     "sai",
+     "đáp án sai cho câu phản xạ 6"
+    ],
+    "giai_thich_chuan": "Sai nhé, chỉ vào số lùi khi xe đã dừng hẳn."
+   }
+  ]
+ },
+ "_audio": {
+  "pack": "https://raw.githubusercontent.com/khaibcmttest-edu/kho-doi/main/HOI_GIA_SU_PACK/pack-CNCN11_B22.mp3",
+  "manifest": {
+   "fe933490331d4172": [
+    0.0,
+    2.16
+   ],
+   "28a26b91bc3dd764": [
+    2.46,
+    23.51
+   ],
+   "8174078e2aed6891": [
+    26.27,
+    3.52
+   ],
+   "0e20975f216a5a31": [
+    30.09,
+    5.76
+   ],
+   "3204473032203014": [
+    36.15,
+    3.12
+   ],
+   "7a2cc99d493a5109": [
+    39.57,
+    5.68
+   ],
+   "4b16aecc2ecd93b6": [
+    45.55,
+    2.96
+   ],
+   "2eef725baaaba1ce": [
+    48.81,
+    5.52
+   ],
+   "314d41f3820c9999": [
+    54.63,
+    3.76
+   ],
+   "dd5d9772719a2506": [
+    58.69,
+    6.08
+   ],
+   "4f3d98c4ebf76b1e": [
+    65.07,
+    4.88
+   ],
+   "ef04bb85f4d6a842": [
+    70.25,
+    6.8
+   ],
+   "409c44339d8842cb": [
+    77.35,
+    4.88
+   ],
+   "9ee2b57ec8cba967": [
+    82.53,
+    7.6
+   ],
+   "416b1d1375e4cc25": [
+    90.43,
+    2.24
+   ],
+   "81e5659c3b34ab95": [
+    92.97,
+    4.08
+   ],
+   "2b19445c78bcd2b3": [
+    97.35,
+    3.36
+   ],
+   "0f82c68a0e919fe4": [
+    101.01,
+    4.88
+   ],
+   "8b37ded9c316c09a": [
+    106.19,
+    2.8
+   ],
+   "e4c59b368f30d193": [
+    109.29,
+    4.16
+   ],
+   "c30f7b74a822ab9b": [
+    113.75,
+    2.24
+   ],
+   "78e9e3a3daef8603": [
+    116.29,
+    24.21
+   ],
+   "43fb2c6ae0a2caa4": [
+    140.8,
+    2.24
+   ],
+   "f9a38113e9033178": [
+    143.34,
+    24.9
+   ],
+   "a75c11e70a8cf83f": [
+    168.54,
+    1.68
+   ],
+   "7b98585ef1bd8258": [
+    170.52,
+    23.66
+   ],
+   "d750d45ca521d6fe": [
+    194.48,
+    2.32
+   ],
+   "5a158ad76894aee7": [
+    197.1,
+    24.7
+   ],
+   "4de3e44e97dc89e4": [
+    222.1,
+    3.04
+   ],
+   "061445b63fb75611": [
+    225.44,
+    22.67
+   ],
+   "dba96b6064a39444": [
+    248.41,
+    3.52
+   ],
+   "e7b78a82395f7ce6": [
+    252.23,
+    23.54
+   ],
+   "aa864c7332557788": [
+    276.07,
+    22.68
+   ],
+   "259f7acb43603ccd": [
+    299.05,
+    24.2
+   ],
+   "4cc19be8085e7a38": [
+    323.55,
+    23.53
+   ],
+   "acfdfa56fb06d2d1": [
+    347.38,
+    21.45
+   ],
+   "b452c3b808eba593": [
+    369.13,
+    23.66
+   ],
+   "62724541f9bc0543": [
+    393.09,
+    2.32
+   ],
+   "5e76bbd9c89cf070": [
+    395.71,
+    3.12
+   ],
+   "5b478170c2e87fc2": [
+    399.13,
+    3.76
+   ],
+   "c10756662f4aedf3": [
+    403.19,
+    2.72
+   ],
+   "b7ca881e6d20f93e": [
+    406.21,
+    3.44
+   ],
+   "629f04c659e7a242": [
+    409.95,
+    2.88
+   ],
+   "e9595bd355693be3": [
+    413.13,
+    3.2
+   ],
+   "52fcf76ce8f568b1": [
+    416.63,
+    3.12
+   ],
+   "39043553bf26aad3": [
+    420.05,
+    4.24
+   ],
+   "7a66d0a6dfd36ffc": [
+    424.59,
+    2.96
+   ],
+   "760a16f08775850e": [
+    427.85,
+    3.04
+   ],
+   "66b5e7b45cbb9590": [
+    431.19,
+    3.04
+   ]
+  }
+ }
+}
