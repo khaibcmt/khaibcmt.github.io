@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chấm Trắc Nghiệm QM 2025</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14202b;--muted:#5b6b7a;--line:#d9e1e8;--brand:#0b6e4f;--brand2:#095c42;--warn:#b45309;--bad:#b91c1c;--ok:#15803d;--amber:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:16px}
+header{position:sticky;top:0;z-index:20;background:var(--brand);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px}
+header h1{font-size:18px;margin:0;flex:1}
+nav.tabs{position:sticky;top:45px;z-index:19;display:flex;background:#fff;border-bottom:1px solid var(--line)}
+nav.tabs button{flex:1;padding:12px 2px;font-size:15px;font-weight:600;background:none;border:none;border-bottom:3px solid transparent;color:var(--muted)}
+nav.tabs button.active{color:var(--brand);border-bottom-color:var(--brand)}
+main{max-width:760px;margin:0 auto;padding:12px 12px 90px}
+section.screen{display:none}section.screen.active{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 10px}
+.step{font-weight:700;margin:14px 0 8px}.step:first-child{margin-top:0}
+label.lbl{display:block;font-size:14px;color:var(--muted);margin:8px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-block;padding:13px 16px;border:none;border-radius:12px;background:var(--brand);color:#fff;font-size:16px;font-weight:700;cursor:pointer;text-align:center}
+.btn:active{background:var(--brand2)}
+.btn.ghost{background:#e8eef2;color:var(--ink)}
+.btn.warn{background:var(--warn)}
+.btn.danger{background:var(--bad)}
+.btn.big{width:100%;padding:16px;font-size:18px}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:9px}
+.btn:disabled{opacity:.45}
+.hint{font-size:13px;color:var(--muted);margin:6px 0}
+.warnText{color:var(--warn);font-weight:600;font-size:14px}
+.badText{color:var(--bad);font-weight:600;font-size:14px}
+.okText{color:var(--ok);font-weight:600;font-size:14px}
+.switchRow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.switchRow:last-child{border-bottom:none}
+.switchRow .grow{flex:1}
+.switch{position:relative;width:54px;height:30px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;z-index:2}
+.switch .track{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;transition:.15s}
+.switch .track:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.switch input:checked+.track{background:var(--brand)}
+.switch input:checked+.track:after{left:27px}
+input[type=range]{width:100%;height:36px}
+/* Chọn phiếu */
+.filterRow{display:flex;gap:8px;margin-bottom:10px}
+.filterRow button{flex:1;padding:10px;border:1px solid var(--line);border-radius:99px;background:#fff;font-weight:600}
+.filterRow button.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tplCard{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;margin-bottom:12px}
+.tplCard.selected{border-color:var(--brand)}
+.tplCard img{width:100%;border:1px solid var(--line);border-radius:8px;display:block;background:#fff}
+.tplCard .name{font-weight:700;margin:8px 0 2px}
+.tplCard .desc{font-size:14px;color:var(--muted);margin-bottom:8px}
+/* Đáp án */
+.keyRow{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.keyRow .head{display:flex;align-items:center;gap:8px}
+.keyRow .head b{flex:1;font-size:17px}
+.menuBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+/* Chấm */
+.camWrap{position:relative;background:#000;border-radius:14px;overflow:hidden;width:100%}
+.camWrap video{width:100%;height:100%;object-fit:cover;display:block}
+.guide{position:absolute;inset:4% 3%;border:3px dashed rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
+.guide.found{border-color:#22c55e;border-style:solid}
+.camStatus{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;padding:5px 10px;border-radius:99px;font-size:13px}
+.holdBadge{position:absolute;right:8px;top:8px;background:var(--amber);color:#111;padding:6px 12px;border-radius:99px;font-weight:800;display:none}
+.scoreCard{background:#0b3d2c;color:#fff;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
+.scoreCard .score{font-size:76px;font-weight:900;line-height:1;letter-spacing:-1px}
+.scoreCard .who{font-size:21px;font-weight:700;margin-top:6px}
+.scoreCard .detail{font-size:15px;opacity:.92;margin-top:4px}
+.scoreCard.pending{background:#7c2d12}
+.scoreCompact{background:#0b3d2c;color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:18px;font-weight:700;text-align:center}
+.scanList{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scanItem{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.scanItem .pts{font-size:24px;font-weight:900;min-width:64px;color:var(--brand)}
+.scanItem .meta{flex:1;font-size:14px;color:var(--muted)}
+.flagTag{background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.barRow{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
+.barRow .lab{width:52px;text-align:right}
+.barTrack{flex:1;background:#e8eef2;border-radius:6px;height:18px;overflow:hidden}
+.barFill{background:var(--brand);height:100%}
+.reviewWrap{position:relative;width:100%}
+.reviewWrap img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}
+.reviewWrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.open{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
+.modal .box h3{margin:0 0 10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#14202b;color:#fff;padding:12px 18px;border-radius:99px;z-index:60;display:none;max-width:92vw;text-align:center;font-size:15px}
+.qrVideo{width:100%;border-radius:12px;background:#000}
+</style>
+</head>
+<body>
+<header><h1>Chấm trắc nghiệm QM 2025</h1><span id="headCount"></span></header>
+<nav class="tabs">
+  <button data-screen="setup" class="active">Bài chấm</button>
+  <button data-screen="scan">Chấm</button>
+  <button data-screen="review">Rà soát</button>
+  <button data-screen="results">Kết quả</button>
+</nav>
+<main>
+
+<!-- ===== BÀI CHẤM ===== -->
+<section id="screen-setup" class="screen active">
+  <div class="card">
+    <div class="step">1. Tên bài</div>
+    <input type="text" id="examName" placeholder="Vd: Kiểm tra cuối kì 1 Sinh 10">
+    <div class="step">2. Chọn phiếu</div>
+    <div class="row">
+      <div style="flex:2"><b id="tplName">—</b><div class="hint" id="tplDesc"></div></div>
+      <button class="btn ghost" id="btnPickTpl">Chọn phiếu</button>
+    </div>
+    <div id="tplPicker" style="display:none">
+      <div class="filterRow">
+        <button data-filter="all" class="active">Tất cả</button>
+        <button data-filter="3">Mã đề 3 số</button>
+        <button data-filter="4">Mã đề 4 số</button>
+      </div>
+      <div id="tplList"></div>
+    </div>
+    <div class="step">3. Số báo danh</div>
+    <div class="switchRow"><div class="grow">Quét số báo danh</div>
+      <label class="switch"><input type="checkbox" id="scanSbd" checked><span class="track"></span></label></div>
+    <div class="step">4. Cấu trúc đề</div>
+    <label class="lbl">Phần I — số câu / điểm mỗi câu</label>
+    <div class="row"><input type="number" id="n1" min="0" max="40"><input type="number" id="scoreP1" step="0.05" min="0"></div>
+    <label class="lbl">Phần II — số câu / điểm đúng 1-2-3-4 ý</label>
+    <input type="number" id="n2" min="0" max="20">
+    <div class="grid2" style="margin-top:8px">
+      <input type="number" id="sp2_1" step="0.05" min="0" aria-label="Đúng 1 ý">
+      <input type="number" id="sp2_2" step="0.05" min="0" aria-label="Đúng 2 ý">
+      <input type="number" id="sp2_3" step="0.05" min="0" aria-label="Đúng 3 ý">
+      <input type="number" id="sp2_4" step="0.05" min="0" aria-label="Đúng 4 ý">
+    </div>
+    <label class="lbl">Phần III — số câu / điểm mỗi câu</label>
+    <div class="row"><input type="number" id="n3" min="0" max="12"><input type="number" id="scoreP3" step="0.05" min="0"></div>
+    <label class="lbl">Điểm tự luận tối đa (0 nếu không có)</label>
+    <input type="number" id="essayMax" step="0.25" min="0">
+    <p class="hint" id="maxScore"></p>
+    <p class="warnText" id="structWarn"></p>
+  </div>
+
+  <div class="card">
+    <h2>Cài đặt chấm</h2>
+    <label class="lbl">Tốc độ chấm: <b id="speedVal">1 giây/phiếu</b></label>
+    <input type="range" id="speed" min="0.5" max="3" step="0.5" value="1">
+    <div class="switchRow"><div class="grow">Vừa chấm vừa xem kết quả</div>
+      <label class="switch"><input type="checkbox" id="showResult" checked><span class="track"></span></label></div>
+    <div class="switchRow"><div class="grow">Tự chụp khi phiếu ổn định</div>
+      <label class="switch"><input type="checkbox" id="autoCapture" checked><span class="track"></span></label></div>
+    <div class="switchRow"><div class="grow">Đọc điểm bằng giọng nói</div>
+      <label class="switch"><input type="checkbox" id="speak"><span class="track"></span></label></div>
+  </div>
+
+  <div class="card">
+    <h2>Đáp án theo mã đề</h2>
+    <div id="keyList"></div>
+    <button class="btn big" id="btnAddKey">+ Thêm đáp án</button>
+    <div class="menuBox" id="addKeyMenu" style="display:none">
+      <button class="btn ghost" id="addManual">Nhập thủ công</button>
+      <button class="btn ghost" id="addQrImage">Chọn ảnh mã QR</button>
+      <button class="btn ghost" id="addQrScan">Quét mã QR</button>
+      <button class="btn ghost" id="addExcel">Nhập file Excel</button>
+    </div>
+    <input type="file" id="qrImageFile" accept="image/*" hidden>
+    <input type="file" id="excelFile" accept=".xlsx,.csv,.txt" hidden>
+    <label class="lbl">Hoặc dán nội dung QR / đáp án</label>
+    <textarea id="qrPaste" placeholder='[["101","A","B",...]]'></textarea>
+    <button class="btn ghost" id="btnPasteQr" style="width:100%;margin-top:8px">Nạp đáp án đã dán</button>
+    <p class="hint" id="keyMsg"></p>
+  </div>
+</section>
+
+<!-- ===== CHẤM ===== -->
+<section id="screen-scan" class="screen">
+  <div class="camWrap" id="camWrap">
+    <video id="camVideo" playsinline muted></video>
+    <div class="guide" id="guide"></div>
+    <div class="holdBadge" id="holdBadge">ĐANG GIỮ ĐIỂM</div>
+    <div class="camStatus" id="camStatus">Chưa mở camera</div>
+  </div>
+  <div id="lastScore"></div>
+  <div class="row" style="margin-bottom:8px">
+    <button class="btn big" id="btnHold" style="flex:1.2">Giữ điểm</button>
+    <button class="btn ghost big" id="btnCapture" style="flex:1">Chụp chấm</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost" id="btnCam">Mở camera</button>
+    <button class="btn ghost" id="btnUpload">Tải ảnh phiếu</button>
+  </div>
+  <input type="file" id="sheetFile" accept="image/*" hidden>
+  <div class="card" style="margin-top:12px" id="scanListCard">
+    <h2>Điểm các phiếu đã chấm <span class="hint" id="scanCount"></span></h2>
+    <div class="scanList" id="scanList"></div>
+  </div>
+</section>
+
+<!-- ===== RÀ SOÁT ===== -->
+<section id="screen-review" class="screen">
+  <div class="card">
+    <h2>Rà soát phiếu</h2>
+    <select id="reviewSelect"></select>
+    <p class="hint">Chạm vào ô trên ảnh để đổi lựa chọn. Xanh đúng, đỏ sai, vàng nghi ngờ.</p>
+    <div class="reviewWrap" id="reviewWrap">
+      <img id="reviewImg" alt="Ảnh phiếu đã nắn">
+      <canvas id="reviewCanvas"></canvas>
+    </div>
+    <div class="grid3" style="margin-top:10px">
+      <div><label class="lbl">SBD</label><input type="text" id="rvSbd"></div>
+      <div><label class="lbl">Mã đề</label><input type="text" id="rvCode"></div>
+      <div><label class="lbl">Điểm tự luận</label><input type="number" id="rvEssay" step="0.25" min="0"></div>
+    </div>
+    <div id="rvInfo" style="margin-top:10px"></div>
+    <button class="btn danger" id="btnDeleteReview" style="width:100%;margin-top:10px">Xoá phiếu này</button>
+  </div>
+</section>
+
+<!-- ===== KẾT QUẢ ===== -->
+<section id="screen-results" class="screen">
+  <div class="card">
+    <h2>Bảng điểm</h2>
+    <div style="overflow-x:auto"><table id="resultTable"></table></div>
+    <button class="btn big" id="btnCsv" style="margin-top:12px">Xuất CSV (mở bằng Excel)</button>
+    <button class="btn ghost" id="btnClearAll" style="width:100%;margin-top:8px">Xoá toàn bộ kết quả</button>
+  </div>
+  <div class="card"><h2>Phổ điểm</h2><div id="histogram"></div></div>
+  <div class="card"><h2>Tỉ lệ đúng từng câu Phần I</h2><div id="perQuestion"></div></div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="box">
+  <h3 id="modalTitle"></h3><div id="modalBody"></div>
+  <div class="row" style="margin-top:14px">
+    <button class="btn ghost" id="modalCancel">Huỷ</button>
+    <button class="btn" id="modalOk">Đồng ý</button>
+  </div>
+</div></div>
+
+<div class="modal" id="qrModal"><div class="box">
+  <h3>Quét mã QR đáp án</h3>
+  <video class="qrVideo" id="qrVideo" playsinline muted></video>
+  <p class="hint" id="qrScanMsg">Đưa mã QR vào khung hình.</p>
+  <button class="btn ghost" id="qrClose" style="width:100%">Đóng</button>
+</div></div>
+
+<div id="toast"></div>
+<script src="templates.js"></script>
+<script src="omr.js"></script>
+<script>
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var FALLBACK = [
+  {id:'TOAN',name:'Môn Toán',desc:'Phần I: 12 | Phần II: 4 | Phần III: 6',orientation:'landscape',aspect:2.07,max:{p1:12,p2:4,p3:6},codeDigits:3,sbdDigits:6,bubbles:[]},
+  {id:'KHTN_DIA',name:'Nhóm KHTN & Địa',desc:'Phần I: 18 | Phần II: 4 | Phần III: 6',orientation:'landscape',aspect:2.07,max:{p1:18,p2:4,p3:6},codeDigits:3,sbdDigits:6,bubbles:[]},
+  {id:'NGOAI_NGU',name:'Môn Ngoại ngữ',desc:'Phần I: 40',orientation:'landscape',aspect:2.07,max:{p1:40,p2:0,p3:0},codeDigits:3,sbdDigits:6,bubbles:[]},
+  {id:'KHXH_CN_TIN',name:'Nhóm KHXH, CN, Tin',desc:'Phần I: 24 | Phần II: 6',orientation:'landscape',aspect:2.07,max:{p1:24,p2:6,p3:0},codeDigits:3,sbdDigits:6,bubbles:[]},
+  {id:'QM_40_0_0',name:'Phiếu A4-40-Ngang (40-0-0)',desc:'Phần I: 40',orientation:'landscape',aspect:1.45,max:{p1:40,p2:0,p3:0},codeDigits:3,sbdDigits:6,bubbles:[]},
+  {id:'QM_0_0_10',name:'Phiếu Ôn Tập - TL Ngắn (0-0-10)',desc:'Phần III: 10',orientation:'landscape',aspect:3.3,max:{p1:0,p2:0,p3:10},codeDigits:0,sbdDigits:0,bubbles:[]},
+  {id:'QM_40_8_6',name:'Phiếu QM 2025 (40-8-6)',desc:'Phần I: 40 | Phần II: 8 | Phần III: 6',orientation:'portrait',aspect:0.71,max:{p1:40,p2:8,p3:6},codeDigits:4,sbdDigits:8,bubbles:[]},
+  {id:'QM_40_16_12',name:'Phiếu QM 2025 (40-16-12)',desc:'Phần I: 40 | Phần II: 16 | Phần III: 12',orientation:'portrait',aspect:0.71,max:{p1:40,p2:16,p3:12},codeDigits:4,sbdDigits:8,bubbles:[]},
+  {id:'QM_30_20_0',name:'Phiếu QM 2025 - HSG (30-20-0)',desc:'Phần I: 30 | Phần II: 20 | Tự luận',orientation:'portrait',aspect:0.71,max:{p1:30,p2:20,p3:0},codeDigits:3,sbdDigits:6,bubbles:[]}
+];
+var TEMPLATES = (window.OMR_TEMPLATES && window.OMR_TEMPLATES.templates && window.OMR_TEMPLATES.templates.length)
+  ? window.OMR_TEMPLATES.templates : FALLBACK;
+var LS_KEY = 'cham-trac-nghiem-v1';
+var state = {
+  examName:'', templateId:'KHTN_DIA', scanSbd:true,
+  n1:18, n2:4, n3:6, scoreP1:0.25, scoreP2:[0.1,0.25,0.5,1], scoreP3:0.5, essayMax:0,
+  speed:1, showResult:true, autoCapture:true, speak:false,
+  keys:[], results:[]
+};
+try {
+  var saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+  if (saved) Object.assign(state, saved);
+} catch (e) {}
+var held = false, reviewId = null, tplFilter = 'all';
+
+function tpl() { return TEMPLATES.find(function (t) { return t.id === state.templateId; }) || TEMPLATES[0]; }
+function save() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+  catch (e) {
+    // Hết dung lượng: bỏ ảnh nắn, giữ điểm
+    state.results.forEach(function (r) { r.img = null; });
+    try { localStorage.setItem(LS_KEY, JSON.stringify(state)); toast('Bộ nhớ đầy: đã bỏ ảnh, vẫn giữ điểm.'); }
+    catch (e2) { toast('Không lưu được vào máy (bộ nhớ đầy).'); }
+  }
+}
+var toastTimer = null;
+function toast(msg) {
+  var el = $('toast'); el.textContent = msg; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.style.display = 'none'; }, 3200);
+}
+var modalCb = null;
+function confirmBox(title, body, cb) {
+  $('modalTitle').textContent = title; $('modalBody').textContent = body;
+  $('modal').classList.add('open'); modalCb = cb;
+}
+$('modalCancel').onclick = function () { $('modal').classList.remove('open'); modalCb = null; };
+$('modalOk').onclick = function () { $('modal').classList.remove('open'); if (modalCb) modalCb(); modalCb = null; };
+function fmt(v) { return (Math.round(v * 100) / 100).toString().replace('.', ','); }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* ---------- Đáp án: chuỗi nhập tay <-> key ---------- */
+function keyFromStrings(k) {
+  var p1 = (k.p1 || '').toUpperCase().replace(/[^ABCD]/g, '').split('');
+  var p2raw = (k.p2 || '').toUpperCase().replace(/Đ/g, 'D').replace(/[^DS]/g, '');
+  var p2 = [];
+  for (var i = 0; i < state.n2; i++) p2.push(p2raw.slice(i * 4, i * 4 + 4).split(''));
+  var p3 = (k.p3 || '').split(';').map(function (s) { return s.trim(); }).filter(function (s) { return s !== ''; });
+  return { code: String(k.code || '').trim(), p1: p1, p2: p2, p3: p3 };
+}
+function stringsFromKey(key) {
+  return {
+    code: key.code,
+    p1: key.p1.join(''),
+    p2: key.p2.map(function (a) { return a.join(''); }).join(''),
+    p3: key.p3.join('; ')
+  };
+}
+function keyWarnings(k) {
+  var key = keyFromStrings(k), w = [];
+  if (!key.code) w.push('chưa có mã đề');
+  if (key.p1.length !== state.n1) w.push('Phần I có ' + key.p1.length + '/' + state.n1 + ' đáp án');
+  var p2len = key.p2.reduce(function (a, b) { return a + b.length; }, 0);
+  if (p2len !== state.n2 * 4) w.push('Phần II có ' + p2len + '/' + (state.n2 * 4) + ' ý');
+  if (key.p3.length !== state.n3) w.push('Phần III có ' + key.p3.length + '/' + state.n3 + ' đáp án');
+  return w;
+}
+function findKey(code) {
+  code = String(code || '').trim();
+  var row = state.keys.find(function (k) { return String(k.code).trim() === code && code !== ''; });
+  return row ? keyFromStrings(row) : null;
+}
+function configFor(essay) {
+  return { n1: state.n1, n2: state.n2, n3: state.n3, scoreP1: state.scoreP1,
+    scoreP2ByCorrect: [0].concat(state.scoreP2), scoreP3: state.scoreP3, essay: essay || 0 };
+}
+function readForScore(r) {
+  return { p1: r.read.p1.map(function (c, i) { return { choice: c, flags: [] }; }),
+    p2: r.read.p2.map(function (a) { return { answers: a, flags: [] }; }),
+    p3: r.read.p3.map(function (t) { return { text: t, flags: [] }; }), flags: r.read.flags };
+}
+function rescore(r) {
+  var key = findKey(r.code);
+  r.score = key ? OMR.scoreSheet(readForScore(r), key, configFor(r.essay)) : null;
+  return r.score;
+}
+function rescoreAll() { state.results.forEach(rescore); }
+function flagCounts(r) {
+  var multi = 0, faint = 0;
+  (r.read.flags || []).forEach(function (f) {
+    if (/:multi$/.test(f)) multi++; else if (/:faint$/.test(f)) faint++;
+  });
+  return { multi: multi, faint: faint, total: multi + faint };
+}
+/* ---------- Màn hình Bài chấm ---------- */
+function maxTotal() {
+  return state.n1 * state.scoreP1 + state.n2 * (state.scoreP2[3] || 0) +
+    state.n3 * state.scoreP3 + (state.essayMax || 0);
+}
+function renderSetup() {
+  var t = tpl();
+  $('examName').value = state.examName || '';
+  $('tplName').textContent = t.name + ' (' + t.id + ')';
+  $('tplDesc').textContent = (t.desc || '') + ' · Mã đề ' + t.codeDigits + ' số' +
+    (t.sbdDigits ? ' · SBD ' + t.sbdDigits + ' số' : ' · Không SBD/mã đề');
+  $('scanSbd').checked = !!state.scanSbd;
+  $('n1').value = state.n1; $('n2').value = state.n2; $('n3').value = state.n3;
+  $('scoreP1').value = state.scoreP1; $('scoreP3').value = state.scoreP3;
+  $('essayMax').value = state.essayMax;
+  for (var i = 0; i < 4; i++) $('sp2_' + (i + 1)).value = state.scoreP2[i];
+  $('speed').value = state.speed;
+  $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu';
+  $('showResult').checked = !!state.showResult;
+  $('autoCapture').checked = !!state.autoCapture;
+  $('speak').checked = !!state.speak;
+  $('maxScore').textContent = 'Tổng điểm tối đa: ' + fmt(maxTotal()) + ' điểm';
+  var w = [];
+  if (state.n1 > t.max.p1) w.push('Phần I vượt số câu trên phiếu (' + t.max.p1 + ')');
+  if (state.n2 > t.max.p2) w.push('Phần II vượt số câu trên phiếu (' + t.max.p2 + ')');
+  if (state.n3 > t.max.p3) w.push('Phần III vượt số câu trên phiếu (' + t.max.p3 + ')');
+  if (!t.bubbles || !t.bubbles.length) w.push('Mẫu này chưa có dữ liệu hiệu chuẩn (templates.js)');
+  $('structWarn').textContent = w.join('. ');
+  renderTplList(); renderKeys(); renderScan(); renderResults();
+  $('camWrap').style.aspectRatio = String(Math.max(0.55, Math.min(2.4, t.aspect || 1.4)));
+}
+function renderTplList() {
+  var html = '';
+  TEMPLATES.filter(function (t) { return tplFilter === 'all' || t.codeDigits === Number(tplFilter); })
+  .forEach(function (t) {
+    html += '<div class="tplCard' + (t.id === state.templateId ? ' selected' : '') + '">' +
+      '<img src="thumbs/' + t.id + '.jpg" alt="' + esc(t.name) + '" onerror="this.style.display=\'none\'">' +
+      '<div class="name">' + esc(t.name) + '</div><div class="desc">' + esc(t.desc || '') +
+      ' · Mã đề ' + t.codeDigits + ' số</div>' +
+      '<button class="btn" style="width:100%" data-pick="' + t.id + '">CHỌN</button></div>';
+  });
+  $('tplList').innerHTML = html || '<p class="hint">Không có mẫu nào.</p>';
+  Array.prototype.forEach.call($('tplList').querySelectorAll('[data-pick]'), function (b) {
+    b.onclick = function () {
+      state.templateId = b.getAttribute('data-pick');
+      var t = tpl();
+      state.n1 = t.max.p1; state.n2 = t.max.p2; state.n3 = t.max.p3;
+      if (!t.sbdDigits) state.scanSbd = false;
+      $('tplPicker').style.display = 'none';
+      rescoreAll(); save(); renderSetup();
+      toast('Đã chọn ' + t.name);
+    };
+  });
+}
+document.querySelectorAll('.filterRow button').forEach(function (b) {
+  b.onclick = function () {
+    tplFilter = b.getAttribute('data-filter');
+    document.querySelectorAll('.filterRow button').forEach(function (x) { x.classList.toggle('active', x === b); });
+    renderTplList();
+  };
+});
+$('btnPickTpl').onclick = function () {
+  var p = $('tplPicker');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+};
+function bindSetup() {
+  $('examName').oninput = function () { state.examName = this.value; save(); };
+  $('scanSbd').onchange = function () { state.scanSbd = this.checked; save(); };
+  [['n1','n1'],['n2','n2'],['n3','n3']].forEach(function (pair) {
+    $(pair[0]).onchange = function () { state[pair[1]] = Math.max(0, Number(this.value) || 0); rescoreAll(); save(); renderSetup(); };
+  });
+  [['scoreP1','scoreP1'],['scoreP3','scoreP3'],['essayMax','essayMax']].forEach(function (pair) {
+    $(pair[0]).onchange = function () { state[pair[1]] = Math.max(0, Number(this.value) || 0); rescoreAll(); save(); renderSetup(); };
+  });
+  for (var i = 0; i < 4; i++) (function (i) {
+    $('sp2_' + (i + 1)).onchange = function () {
+      state.scoreP2[i] = Math.max(0, Number(this.value) || 0); rescoreAll(); save(); renderSetup();
+    };
+  })(i);
+  $('speed').oninput = function () {
+    state.speed = Number(this.value);
+    $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu'; save();
+  };
+  $('showResult').onchange = function () { state.showResult = this.checked; save(); renderScan(); };
+  $('autoCapture').onchange = function () { state.autoCapture = this.checked; save(); };
+  $('speak').onchange = function () { state.speak = this.checked; save(); };
+}
+function renderKeys() {
+  var html = '';
+  if (!state.keys.length) html = '<p class="hint">Chưa có đáp án. Bấm Thêm đáp án.</p>';
+  state.keys.forEach(function (k, idx) {
+    var w = keyWarnings(k);
+    html += '<div class="keyRow"><div class="head"><b>Mã đề ' + esc(k.code || '?') + '</b>' +
+      '<button class="btn small danger" data-delkey="' + idx + '">Xoá</button></div>' +
+      '<label class="lbl">Mã đề</label><input type="text" data-k="' + idx + '" data-f="code" value="' + esc(k.code) + '">' +
+      (state.n1 ? '<label class="lbl">Phần I (' + state.n1 + ' câu, vd ABCD...)</label><input type="text" data-k="' + idx + '" data-f="p1" value="' + esc(k.p1) + '">' : '') +
+      (state.n2 ? '<label class="lbl">Phần II (' + (state.n2 * 4) + ' ý D/S, vd DSDS...)</label><input type="text" data-k="' + idx + '" data-f="p2" value="' + esc(k.p2) + '">' : '') +
+      (state.n3 ? '<label class="lbl">Phần III (' + state.n3 + ' số, cách nhau dấu ;)</label><input type="text" data-k="' + idx + '" data-f="p3" value="' + esc(k.p3) + '">' : '') +
+      (w.length ? '<p class="warnText">⚠ ' + esc(w.join('; ')) + '</p>' : '<p class="okText">Đủ đáp án.</p>') +
+      '</div>';
+  });
+  $('keyList').innerHTML = html;
+  Array.prototype.forEach.call($('keyList').querySelectorAll('input[data-k]'), function (inp) {
+    inp.onchange = function () {
+      state.keys[Number(inp.getAttribute('data-k'))][inp.getAttribute('data-f')] = inp.value;
+      rescoreAll(); save(); renderKeys(); renderScan(); renderResults();
+    };
+  });
+  Array.prototype.forEach.call($('keyList').querySelectorAll('[data-delkey]'), function (b) {
+    b.onclick = function () {
+      state.keys.splice(Number(b.getAttribute('data-delkey')), 1);
+      rescoreAll(); save(); renderKeys(); renderScan(); renderResults();
+    };
+  });
+}
+function mergeKeys(newKeys, sourceLabel) {
+  var added = 0;
+  newKeys.forEach(function (key) {
+    var row = stringsFromKey(key);
+    var old = state.keys.findIndex(function (k) { return String(k.code).trim() === row.code; });
+    if (old >= 0) state.keys[old] = row; else state.keys.push(row);
+    added++;
+  });
+  rescoreAll(); save(); renderKeys(); renderScan(); renderResults();
+  $('keyMsg').textContent = 'Đã nạp ' + added + ' mã đề từ ' + sourceLabel + ': ' +
+    newKeys.map(function (k) { return k.code; }).join(', ');
+  toast('Đã nạp ' + added + ' mã đề');
+}
+function loadQrText(text, sourceLabel) {
+  try { mergeKeys(OMR.parseQmQr(text, state.n1, state.n2, state.n3), sourceLabel); }
+  catch (e) { $('keyMsg').innerHTML = '<span class="badText">' + esc(e.message) + '</span>'; toast(e.message); }
+}
+$('btnAddKey').onclick = function () {
+  var m = $('addKeyMenu');
+  m.style.display = m.style.display === 'none' ? 'grid' : 'none';
+};
+$('addManual').onclick = function () {
+  state.keys.push({ code: '', p1: '', p2: '', p3: '' });
+  save(); renderKeys();
+  var inputs = $('keyList').querySelectorAll('input[data-f="code"]');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+};
+$('btnPasteQr').onclick = function () { loadQrText($('qrPaste').value, 'nội dung dán'); };
+$('addQrImage').onclick = function () { $('qrImageFile').click(); };
+$('qrImageFile').onchange = function () {
+  var file = this.files[0]; this.value = '';
+  if (!file) return;
+  if (!('BarcodeDetector' in window)) { toast('Máy này chưa hỗ trợ đọc QR từ ảnh. Hãy dán nội dung QR.'); return; }
+  createImageBitmap(file).then(function (bmp) {
+    return new BarcodeDetector({ formats: ['qr_code'] }).detect(bmp);
+  }).then(function (codes) {
+    if (!codes.length) { toast('Không thấy mã QR trong ảnh.'); return; }
+    loadQrText(codes[0].rawValue, 'ảnh mã QR');
+  }).catch(function () { toast('Không đọc được ảnh QR.'); });
+};
+var qrStream = null, qrTimer = null;
+function stopQrScan() {
+  clearInterval(qrTimer); qrTimer = null;
+  if (qrStream) { qrStream.getTracks().forEach(function (t) { t.stop(); }); qrStream = null; }
+  $('qrModal').classList.remove('open');
+}
+$('qrClose').onclick = stopQrScan;
+$('addQrScan').onclick = function () {
+  if (!('BarcodeDetector' in window)) { toast('Máy này chưa hỗ trợ quét QR. Hãy dán nội dung QR.'); return; }
+  $('qrModal').classList.add('open');
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } }).then(function (stream) {
+    qrStream = stream;
+    var v = $('qrVideo'); v.srcObject = stream; v.play();
+    var det = new BarcodeDetector({ formats: ['qr_code'] });
+    qrTimer = setInterval(function () {
+      det.detect(v).then(function (codes) {
+        if (codes.length) { var text = codes[0].rawValue; stopQrScan(); loadQrText(text, 'quét mã QR'); }
+      }).catch(function () {});
+    }, 350);
+  }).catch(function () { $('qrScanMsg').textContent = 'Không mở được camera. Kiểm tra quyền camera.'; });
+};
+$('addExcel').onclick = function () { $('excelFile').click(); };
+$('excelFile').onchange = function () {
+  var file = this.files[0]; this.value = '';
+  if (!file) return;
+  readAnswerFile(file).then(function (keys) { mergeKeys(keys, 'file ' + file.name); })
+    .catch(function (e) { $('keyMsg').innerHTML = '<span class="badText">' + esc(e.message) + '</span>'; toast(e.message); });
+};
+
+/* ---------- Đọc Excel .xlsx / CSV thuần JS ---------- */
+function rowsToKeys(rows) {
+  // 1) Ô chứa payload JSON QM2025
+  for (var r = 0; r < rows.length; r++) for (var c = 0; c < rows[r].length; c++) {
+    var cell = String(rows[r][c] || '').trim();
+    if (cell.indexOf('[[') === 0) return OMR.parseQmQr(cell, state.n1, state.n2, state.n3);
+  }
+  var clean = rows.map(function (row) {
+    return row.map(function (v) { return String(v == null ? '' : v).trim(); });
+  }).filter(function (row) { return row.some(function (v) { return v !== ''; }); });
+  // Bỏ hàng tiêu đề nếu ô đầu không phải mã đề số
+  if (clean.length && !/^\d+$/.test(clean[0][0])) clean.shift();
+  if (!clean.length) throw new Error('File không có hàng đáp án nào.');
+  // 2) Dạng cột: Mã | Chuỗi P1 | Chuỗi P2 | P3 cách nhau ;
+  if (clean[0].length >= 2 && /^[ABCD]+$/i.test(clean[0][1].replace(/\s/g, ''))) {
+    return clean.map(function (row) {
+      var k = { code: row[0], p1: row[1] || '', p2: row[2] || '', p3: row[3] || '' };
+      var w = keyWarnings(k);
+      if (w.length) throw new Error('Mã đề ' + row[0] + ' trong file: ' + w.join('; ') + '.');
+      return keyFromStrings(k);
+    });
+  }
+  // 3) Dạng hàng QM2025: [mã, từng đáp án...]
+  return OMR.parseQmQr(JSON.stringify(clean), state.n1, state.n2, state.n3);
+}
+function parseCsvRows(text) {
+  var delim = text.indexOf(';') >= 0 ? ';' : (text.indexOf('\t') >= 0 ? '\t' : ',');
+  return text.split(/\r?\n/).map(function (line) { return line.split(delim); });
+}
+function unzipEntries(buf) {
+  var view = new DataView(buf), bytes = new Uint8Array(buf), entries = {}, pos = 0;
+  while (pos + 30 <= bytes.length) {
+    var sig = view.getUint32(pos, true);
+    if (sig !== 0x04034b50) break;
+    var method = view.getUint16(pos + 8, true);
+    var compSize = view.getUint32(pos + 18, true);
+    var nameLen = view.getUint16(pos + 26, true);
+    var extraLen = view.getUint16(pos + 28, true);
+    var name = new TextDecoder().decode(bytes.slice(pos + 30, pos + 30 + nameLen));
+    var dataStart = pos + 30 + nameLen + extraLen;
+    entries[name] = { method: method, data: bytes.slice(dataStart, dataStart + compSize) };
+    pos = dataStart + compSize;
+  }
+  return entries;
+}
+function inflateRaw(data) {
+  if (typeof DecompressionStream === 'undefined') {
+    return Promise.reject(new Error('Trình duyệt chưa hỗ trợ đọc .xlsx. Hãy lưu file thành CSV rồi nhập lại.'));
+  }
+  var stream = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Response(stream).arrayBuffer();
+}
+function entryText(entry) {
+  if (!entry) return Promise.resolve('');
+  var p = entry.method === 8 ? inflateRaw(entry.data)
+    : Promise.resolve(entry.data.buffer.slice(entry.data.byteOffset, entry.data.byteOffset + entry.data.byteLength));
+  return p.then(function (buf) { return new TextDecoder().decode(buf); });
+}
+function parseXlsxRows(buf) {
+  var entries = unzipEntries(buf);
+  var sheetName = Object.keys(entries).find(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); });
+  if (!sheetName) throw new Error('File .xlsx không có trang tính (sheet) nào.');
+  return Promise.all([entryText(entries['xl/sharedStrings.xml']), entryText(entries[sheetName])])
+  .then(function (parts) {
+    var shared = [];
+    if (parts[0]) {
+      var sdoc = new DOMParser().parseFromString(parts[0], 'text/xml');
+      Array.prototype.forEach.call(sdoc.getElementsByTagName('si'), function (si) {
+        shared.push(Array.prototype.map.call(si.getElementsByTagName('t'), function (t) { return t.textContent; }).join(''));
+      });
+    }
+    var doc = new DOMParser().parseFromString(parts[1], 'text/xml');
+    var rows = [];
+    Array.prototype.forEach.call(doc.getElementsByTagName('row'), function (rowEl) {
+      var row = [];
+      Array.prototype.forEach.call(rowEl.getElementsByTagName('c'), function (c) {
+        var ref = c.getAttribute('r') || '';
+        var col = 0, letters = ref.replace(/[0-9]/g, '');
+        for (var i = 0; i < letters.length; i++) col = col * 26 + (letters.charCodeAt(i) - 64);
+        col = Math.max(0, col - 1);
+        var type = c.getAttribute('t');
+        var vEl = c.getElementsByTagName('v')[0];
+        var isEl = c.getElementsByTagName('is')[0];
+        var val = '';
+        if (type === 's' && vEl) val = shared[Number(vEl.textContent)] || '';
+        else if (isEl) val = Array.prototype.map.call(isEl.getElementsByTagName('t'), function (t) { return t.textContent; }).join('');
+        else if (vEl) val = vEl.textContent;
+        row[col] = val;
+      });
+      rows.push(row);
+    });
+    return rows;
+  });
+}
+function readAnswerFile(file) {
+  if (/\.xlsx$/i.test(file.name)) {
+    return file.arrayBuffer().then(parseXlsxRows).then(rowsToKeys);
+  }
+  return file.text().then(function (text) {
+    var t = text.trim();
+    if (t.indexOf('[[') === 0) return OMR.parseQmQr(t, state.n1, state.n2, state.n3);
+    return rowsToKeys(parseCsvRows(text));
+  });
+}
+/* ---------- Chấm: camera + vừa chấm vừa xem điểm ---------- */
+var camStream = null, detectTimer = null, lastQuad = null, stableCount = 0;
+var lastCaptureAt = 0, needRearm = false, capturing = false;
+var hiddenCanvas = document.createElement('canvas');
+
+function grayFromSource(src, srcW, srcH, maxW) {
+  var scale = Math.min(1, maxW / srcW);
+  var w = Math.max(2, Math.round(srcW * scale)), h = Math.max(2, Math.round(srcH * scale));
+  hiddenCanvas.width = w; hiddenCanvas.height = h;
+  var ctx = hiddenCanvas.getContext('2d', { willReadFrequently: true });
+  ctx.drawImage(src, 0, 0, w, h);
+  var data = ctx.getImageData(0, 0, w, h).data;
+  var gray = new Uint8ClampedArray(w * h);
+  for (var i = 0, j = 0; i < gray.length; i++, j += 4) {
+    gray[i] = (data[j] * 299 + data[j + 1] * 587 + data[j + 2] * 114) / 1000;
+  }
+  return { gray: gray, w: w, h: h };
+}
+function beep(ok) {
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    var ctx = beep.ctx || (beep.ctx = new AC());
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = ok ? 880 : 330; o.type = 'sine';
+    g.gain.setValueAtTime(0.18, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.22);
+  } catch (e) {}
+  if (navigator.vibrate) navigator.vibrate(ok ? 90 : [70, 60, 70]);
+}
+var VI_DIGITS = ['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+function scoreToVi(v) {
+  var s = (Math.round(v * 100) / 100).toString();
+  var parts = s.split('.');
+  var intPart = Number(parts[0]);
+  var words = {0:'không',1:'một',2:'hai',3:'ba',4:'bốn',5:'năm',6:'sáu',7:'bảy',8:'tám',9:'chín',10:'mười'};
+  var intWords;
+  if (words[intPart] != null) intWords = words[intPart];
+  else if (intPart < 20) intWords = 'mười ' + (intPart % 10 === 5 ? 'lăm' : VI_DIGITS[intPart % 10]);
+  else intWords = VI_DIGITS[Math.floor(intPart / 10)] + ' mươi' + (intPart % 10 ? ' ' + VI_DIGITS[intPart % 10] : '');
+  if (!parts[1]) return intWords;
+  var dec = parts[1].split('').map(function (d) { return VI_DIGITS[Number(d)]; }).join(' ');
+  return intWords + ' phẩy ' + dec;
+}
+function speakScore(r) {
+  if (!state.speak || !r.score || !('speechSynthesis' in window)) return;
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(scoreToVi(r.score.total));
+    u.lang = 'vi-VN'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function warpedThumb(warped) {
+  var maxW = 760, scale = Math.min(1, maxW / warped.w);
+  var w = Math.round(warped.w * scale), h = Math.round(warped.h * scale);
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  var ctx = c.getContext('2d');
+  var img = ctx.createImageData(warped.w, warped.h);
+  for (var i = 0, j = 0; i < warped.gray.length; i++, j += 4) {
+    img.data[j] = img.data[j + 1] = img.data[j + 2] = warped.gray[i]; img.data[j + 3] = 255;
+  }
+  var full = document.createElement('canvas'); full.width = warped.w; full.height = warped.h;
+  full.getContext('2d').putImageData(img, 0, 0);
+  ctx.drawImage(full, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', 0.72);
+}
+function processGray(gray, w, h) {
+  var t = tpl();
+  var read = OMR.readSheet(gray, w, h, t, { n1: state.n1, n2: state.n2, n3: state.n3 });
+  if (!read.ok) { toast(read.error); beep(false); return null; }
+  var r = {
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    time: new Date().toISOString(),
+    templateId: t.id, aspect: t.aspect,
+    sbd: state.scanSbd ? read.sbd : '',
+    code: read.code, essay: 0,
+    img: warpedThumb(read.warped),
+    read: {
+      p1: read.p1.map(function (x) { return x.choice; }),
+      p2: read.p2.map(function (x) { return x.answers; }),
+      p3: read.p3.map(function (x) { return x.text; }),
+      p3cols: read.p3.map(function (x) { return x.cols; }),
+      flags: read.flags,
+      bubbles: read.bubbleStates.map(function (b) {
+        return { f: b.f, q: b.q, sub: b.sub, val: b.val,
+          x: Math.round(b.x * 10000) / 10000, y: Math.round(b.y * 10000) / 10000,
+          r: b.r, fill: Math.round(b.fill * 100) / 100, state: b.state };
+      })
+    },
+    score: null
+  };
+  rescore(r);
+  state.results.unshift(r);
+  reviewId = r.id;
+  save(); renderScan(); renderResults(); renderReview();
+  beep(!!r.score);
+  speakScore(r);
+  if (!r.score) toast('Mã đề ' + (r.code || '?') + ' chưa có đáp án — đã lưu phiếu chờ gán đáp án.');
+  return r;
+}
+function lastResult() { return state.results[0] || null; }
+function renderScan() {
+  $('headCount').textContent = state.results.length ? state.results.length + ' phiếu' : '';
+  $('scanCount').textContent = state.results.length ? '(' + state.results.length + ' phiếu)' : '';
+  var r = lastResult(), box = $('lastScore');
+  if (!r) {
+    box.innerHTML = state.showResult
+      ? '<div class="scoreCard"><div class="who">Chưa chấm phiếu nào</div></div>' : '';
+  } else {
+    var fc = flagCounts(r);
+    var who = (state.scanSbd && r.sbd ? 'SBD ' + esc(r.sbd) + ' · ' : '') + 'Mã đề ' + esc(r.code || '?');
+    if (state.showResult) {
+      var detail = r.score
+        ? 'Đúng Phần I ' + r.score.correctP1 + '/' + state.n1 +
+          (state.n2 ? ' · Phần II ' + r.score.correctIdeasP2 + '/' + (state.n2 * 4) + ' ý' : '') +
+          (state.n3 ? ' · Phần III ' + r.score.correctP3 + '/' + state.n3 : '') +
+          (fc.multi ? ' · Phạm quy ' + fc.multi : '') +
+          (fc.faint ? ' · Nghi ngờ ' + fc.faint : '')
+        : 'Chưa có đáp án cho mã đề này';
+      box.innerHTML = '<div class="scoreCard' + (r.score ? '' : ' pending') + '">' +
+        '<div class="score">' + (r.score ? fmt(r.score.total) : '?') + '</div>' +
+        '<div class="who">' + who + '</div><div class="detail">' + esc(detail) + '</div></div>';
+    } else {
+      box.innerHTML = '<div class="scoreCompact">' + who + ' · ' +
+        (r.score ? fmt(r.score.total) + ' điểm' : 'chưa có đáp án') + '</div>';
+    }
+  }
+  $('scanListCard').style.display = state.showResult ? 'block' : 'none';
+  $('scanList').innerHTML = state.results.map(function (x) {
+    var fc = flagCounts(x);
+    var time = new Date(x.time);
+    var hh = ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
+    return '<div class="scanItem" data-review="' + x.id + '">' +
+      '<div class="pts">' + (x.score ? fmt(x.score.total) : '?') + '</div>' +
+      '<div class="meta"><b>' + (state.scanSbd && x.sbd ? 'SBD ' + esc(x.sbd) + ' · ' : '') +
+      'Mã ' + esc(x.code || '?') + '</b><br>' + hh +
+      (x.score ? ' · Đúng I ' + x.score.correctP1 + '/' + state.n1 : ' · chờ đáp án') + '</div>' +
+      (fc.total ? '<span class="flagTag">⚠ ' + fc.total + '</span>' : '') + '</div>';
+  }).join('') || '<p class="hint">Chưa có phiếu nào.</p>';
+  Array.prototype.forEach.call($('scanList').querySelectorAll('[data-review]'), function (el) {
+    el.onclick = function () { reviewId = el.getAttribute('data-review'); switchScreen('review'); };
+  });
+  $('btnHold').textContent = held ? 'Quét tiếp' : 'Giữ điểm';
+  $('btnHold').className = 'btn big' + (held ? ' warn' : '');
+  $('holdBadge').style.display = held ? 'block' : 'none';
+}
+$('btnHold').onclick = function () {
+  held = !held;
+  if (!held) { stableCount = 0; lastQuad = null; }
+  renderScan();
+  toast(held ? 'Đã giữ điểm — tự quét tạm dừng.' : 'Quét tiếp.');
+};
+function setCamStatus(s, found) {
+  $('camStatus').textContent = s;
+  $('guide').classList.toggle('found', !!found);
+}
+function quadMoved(a, b, w, h) {
+  if (!a || !b) return 1;
+  var keys = ['tl', 'tr', 'bl', 'br'], sum = 0;
+  keys.forEach(function (k) {
+    sum += Math.hypot(a[k].x - b[k].x, a[k].y - b[k].y) / Math.max(w, h);
+  });
+  return sum / 4;
+}
+function captureFromVideo() {
+  var v = $('camVideo');
+  if (!v.videoWidth || capturing) return;
+  capturing = true;
+  try {
+    var g = grayFromSource(v, v.videoWidth, v.videoHeight, 1800);
+    var r = processGray(g.gray, g.w, g.h);
+    if (r) { lastCaptureAt = Date.now(); needRearm = true; stableCount = 0; }
+  } finally { capturing = false; }
+}
+function detectLoop() {
+  var v = $('camVideo');
+  if (!camStream || !v.videoWidth) return;
+  if (held) { setCamStatus('Đang giữ điểm — bấm Quét tiếp để chấm phiếu sau', false); return; }
+  var g = grayFromSource(v, v.videoWidth, v.videoHeight, 900);
+  var quad = OMR.findMarkers(g.gray, g.w, g.h);
+  if (!quad) {
+    stableCount = 0; lastQuad = null; needRearm = false;
+    setCamStatus('Đưa phiếu vào khung, thấy đủ 4 ô vuông góc', false);
+    return;
+  }
+  if (needRearm) {
+    if (quadMoved(quad, lastQuad, g.w, g.h) > 0.05) needRearm = false;
+    else { setCamStatus('Đã chấm — đưa phiếu tiếp theo vào', true); lastQuad = quad; return; }
+  }
+  if (lastQuad && quadMoved(quad, lastQuad, g.w, g.h) < 0.012) stableCount++;
+  else stableCount = 1;
+  lastQuad = quad;
+  setCamStatus('Đã thấy phiếu' + (state.autoCapture ? ' — giữ yên…' : ' — bấm Chụp chấm'), true);
+  if (state.autoCapture && stableCount >= 3 &&
+      Date.now() - lastCaptureAt >= state.speed * 1000) {
+    captureFromVideo();
+  }
+}
+$('btnCam').onclick = function () {
+  if (camStream) {
+    clearInterval(detectTimer); detectTimer = null;
+    camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null;
+    $('camVideo').srcObject = null; $('btnCam').textContent = 'Mở camera';
+    setCamStatus('Chưa mở camera', false);
+    return;
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    toast('Trình duyệt không hỗ trợ camera. Hãy tải ảnh phiếu.'); return;
+  }
+  navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+    audio: false
+  }).then(function (stream) {
+    camStream = stream;
+    var v = $('camVideo'); v.srcObject = stream; v.play();
+    $('btnCam').textContent = 'Tắt camera';
+    setCamStatus('Đưa phiếu vào khung', false);
+    detectTimer = setInterval(detectLoop, 300);
+  }).catch(function () { toast('Không mở được camera. Kiểm tra quyền camera của trình duyệt.'); });
+};
+$('btnCapture').onclick = function () {
+  if (!camStream) { toast('Mở camera trước, hoặc tải ảnh phiếu.'); return; }
+  needRearm = false; captureFromVideo();
+};
+$('btnUpload').onclick = function () { $('sheetFile').click(); };
+$('sheetFile').onchange = function () {
+  var file = this.files[0]; this.value = '';
+  if (!file) return;
+  createImageBitmap(file).then(function (bmp) {
+    var g = grayFromSource(bmp, bmp.width, bmp.height, 2000);
+    processGray(g.gray, g.w, g.h);
+  }).catch(function () { toast('Không đọc được ảnh phiếu.'); });
+};
+
+/* ---------- Rà soát ---------- */
+function currentReview() {
+  return state.results.find(function (r) { return r.id === reviewId; }) || state.results[0] || null;
+}
+function expectedVal(r, b) {
+  var key = findKey(r.code);
+  if (!key) return null;
+  if (b.f === 'p1') return key.p1[b.q - 1] || null;
+  if (b.f === 'p2') return key.p2[b.q - 1] ? key.p2[b.q - 1][b.sub] : null;
+  if (b.f === 'p3') {
+    var text = key.p3[b.q - 1] || '';
+    return text[b.sub] || null;
+  }
+  return null;
+}
+function chosenVal(r, b) {
+  if (b.f === 'p1') return r.read.p1[b.q - 1];
+  if (b.f === 'p2') return r.read.p2[b.q - 1] ? r.read.p2[b.q - 1][b.sub] : null;
+  if (b.f === 'p3') return r.read.p3cols[b.q - 1] ? r.read.p3cols[b.q - 1][b.sub] : null;
+  if (b.f === 'code') return (r.code || '')[b.q - 1] || null;
+  if (b.f === 'sbd') return (r.sbd || '')[b.q - 1] || null;
+  return null;
+}
+function renderReview() {
+  var sel = $('reviewSelect');
+  sel.innerHTML = state.results.map(function (r) {
+    return '<option value="' + r.id + '">' +
+      esc((r.sbd ? 'SBD ' + r.sbd + ' · ' : '') + 'Mã ' + (r.code || '?') + ' · ' +
+      (r.score ? fmt(r.score.total) + ' điểm' : 'chờ đáp án')) + '</option>';
+  }).join('');
+  var r = currentReview();
+  if (!r) {
+    $('reviewImg').removeAttribute('src');
+    $('rvInfo').innerHTML = '<p class="hint">Chưa có phiếu nào để rà soát.</p>';
+    return;
+  }
+  reviewId = r.id; sel.value = r.id;
+  $('rvSbd').value = r.sbd || ''; $('rvCode').value = r.code || ''; $('rvEssay').value = r.essay || 0;
+  var img = $('reviewImg');
+  if (r.img) { img.src = r.img; img.style.display = 'block'; }
+  else { img.removeAttribute('src'); img.style.display = 'none'; }
+  var fc = flagCounts(r);
+  $('rvInfo').innerHTML =
+    '<p><b>Điểm: ' + (r.score ? fmt(r.score.total) : 'chưa có đáp án') + '</b>' +
+    (r.score ? ' (I: ' + fmt(r.score.scoreP1) + ' · II: ' + fmt(r.score.scoreP2) +
+      ' · III: ' + fmt(r.score.scoreP3) + ' · Tự luận: ' + fmt(r.score.essay) + ')' : '') + '</p>' +
+    (fc.total ? '<p class="warnText">⚠ Phạm quy ' + fc.multi + ' · Nghi ngờ ' + fc.faint +
+      ' — chạm ô vàng trên ảnh để sửa.</p>' : '<p class="okText">Không có ô nghi ngờ.</p>') +
+    '<p class="hint">Phần I: ' + esc(r.read.p1.map(function (c) { return c || '·'; }).join(' ')) + '</p>' +
+    (state.n3 ? '<p class="hint">Phần III: ' + esc(r.read.p3.join(' ; ')) + '</p>' : '');
+  requestAnimationFrame(drawReviewOverlay);
+}
+function drawReviewOverlay() {
+  var r = currentReview(), img = $('reviewImg'), canvas = $('reviewCanvas');
+  if (!r || !img.clientWidth) return;
+  var W = img.clientWidth, H = img.clientHeight || W / (r.aspect || 1.4);
+  canvas.width = W * 2; canvas.height = H * 2;
+  var ctx = canvas.getContext('2d'); ctx.scale(2, 2); ctx.lineWidth = 2;
+  (r.read.bubbles || []).forEach(function (b) {
+    var chosen = chosenVal(r, b) === b.val;
+    var flagged = b.state === 'faint' || b.state === 'multi';
+    if (!chosen && !flagged) return;
+    var exp = expectedVal(r, b);
+    ctx.strokeStyle = flagged && !chosen ? '#f59e0b'
+      : (exp == null ? '#2563eb' : (chosen && exp === b.val ? '#16a34a' : '#dc2626'));
+    ctx.beginPath();
+    ctx.arc(b.x * W, b.y * H, Math.max(5, b.r * W * 1.25), 0, Math.PI * 2);
+    ctx.stroke();
+  });
+}
+$('reviewImg').addEventListener('load', drawReviewOverlay);
+window.addEventListener('resize', drawReviewOverlay);
+$('reviewSelect').onchange = function () { reviewId = this.value; renderReview(); };
+function applyReviewEdit() {
+  var r = currentReview(); if (!r) return;
+  r.sbd = $('rvSbd').value.trim(); r.code = $('rvCode').value.trim();
+  r.essay = Math.max(0, Number($('rvEssay').value) || 0);
+  rescore(r); save(); renderReview(); renderScan(); renderResults();
+}
+['rvSbd', 'rvCode', 'rvEssay'].forEach(function (id) { $(id).onchange = applyReviewEdit; });
+$('reviewCanvas').addEventListener('click', function (ev) {
+  var r = currentReview(); if (!r) return;
+  var rect = this.getBoundingClientRect();
+  var x = (ev.clientX - rect.left) / rect.width, y = (ev.clientY - rect.top) / rect.height;
+  var best = null, bestD = 1e9;
+  (r.read.bubbles || []).forEach(function (b) {
+    var d = Math.hypot(b.x - x, (b.y - y) * (r.aspect || 1.4));
+    if (d < bestD) { bestD = d; best = b; }
+  });
+  if (!best || bestD > Math.max(best.r * 2.2, 0.02)) return;
+  var b = best, cur = chosenVal(r, b);
+  var next = cur === b.val ? null : b.val;
+  if (b.f === 'p1') r.read.p1[b.q - 1] = next;
+  else if (b.f === 'p2') r.read.p2[b.q - 1][b.sub] = next;
+  else if (b.f === 'p3') {
+    r.read.p3cols[b.q - 1][b.sub] = next;
+    var cols = r.read.p3cols[b.q - 1], last = cols.length - 1;
+    while (last >= 0 && cols[last] == null) last--;
+    r.read.p3[b.q - 1] = cols.slice(0, last + 1).map(function (c) { return c == null ? '?' : c; }).join('');
+  } else if (b.f === 'code' || b.f === 'sbd') {
+    var field = b.f === 'code' ? 'code' : 'sbd';
+    var arr = (r[field] || '').split('');
+    while (arr.length < b.q) arr.push('?');
+    arr[b.q - 1] = next == null ? '?' : next;
+    r[field] = arr.join('');
+  }
+  // Gỡ cờ của nhóm vừa sửa tay, cập nhật trạng thái ô
+  var prefix = b.f === 'p1' ? 'p1-' + b.q : b.f === 'p2' ? 'p2-' + b.q + 'abcd'[b.sub]
+    : b.f === 'p3' ? 'p3-' + b.q + '-col' + (b.sub + 1) : b.f + b.q;
+  r.read.flags = (r.read.flags || []).filter(function (f) { return f.indexOf(prefix + ':') !== 0; });
+  (r.read.bubbles || []).forEach(function (x) {
+    var sameGroup = x.f === b.f && x.q === b.q &&
+      (b.f === 'p1' || b.f === 'code' || b.f === 'sbd' ? true : x.sub === b.sub);
+    if (sameGroup) x.state = x.val === next ? 'marked' : 'blank';
+  });
+  rescore(r); save(); renderReview(); renderScan(); renderResults();
+});
+$('btnDeleteReview').onclick = function () {
+  var r = currentReview(); if (!r) return;
+  confirmBox('Xoá phiếu', 'Xoá phiếu SBD ' + (r.sbd || '?') + ' mã ' + (r.code || '?') + '?', function () {
+    state.results = state.results.filter(function (x) { return x.id !== r.id; });
+    reviewId = null; save(); renderReview(); renderScan(); renderResults();
+  });
+};
+
+/* ---------- Kết quả ---------- */
+function renderResults() {
+  var rows = state.results.slice().sort(function (a, b) {
+    return String(a.sbd).localeCompare(String(b.sbd));
+  });
+  var html = '<tr><th>SBD</th><th>Mã đề</th><th>Điểm</th><th>I</th><th>II</th><th>III</th><th>Tự luận</th><th></th></tr>';
+  rows.forEach(function (r) {
+    html += '<tr><td>' + esc(r.sbd || '—') + '</td><td>' + esc(r.code || '?') + '</td><td><b>' +
+      (r.score ? fmt(r.score.total) : 'chờ đáp án') + '</b></td><td>' +
+      (r.score ? fmt(r.score.scoreP1) : '') + '</td><td>' + (r.score ? fmt(r.score.scoreP2) : '') +
+      '</td><td>' + (r.score ? fmt(r.score.scoreP3) : '') + '</td><td>' + fmt(r.essay || 0) +
+      '</td><td><button class="btn small danger" data-del="' + r.id + '">Xoá</button></td></tr>';
+  });
+  $('resultTable').innerHTML = state.results.length ? html : '<tr><td>Chưa có phiếu nào.</td></tr>';
+  Array.prototype.forEach.call($('resultTable').querySelectorAll('[data-del]'), function (b) {
+    b.onclick = function () {
+      state.results = state.results.filter(function (x) { return x.id !== b.getAttribute('data-del'); });
+      save(); renderResults(); renderScan(); renderReview();
+    };
+  });
+  var scored = state.results.filter(function (r) { return r.score; });
+  var maxBin = Math.max(1, Math.ceil(maxTotal()));
+  var bins = new Array(maxBin).fill(0);
+  scored.forEach(function (r) { bins[Math.min(maxBin - 1, Math.floor(r.score.total))]++; });
+  var maxCount = Math.max(1, Math.max.apply(null, bins));
+  $('histogram').innerHTML = scored.length ? bins.map(function (c, i) {
+    return '<div class="barRow"><span class="lab">' + i + '–' + (i + 1) + '</span>' +
+      '<div class="barTrack"><div class="barFill" style="width:' + (c / maxCount * 100) + '%"></div></div>' +
+      '<span>' + c + '</span></div>';
+  }).join('') : '<p class="hint">Chưa có điểm.</p>';
+  var pq = '';
+  for (var q = 0; q < state.n1; q++) {
+    var correct = 0;
+    scored.forEach(function (r) {
+      if (r.score.detailP1[q] && r.score.detailP1[q].correct) correct++;
+    });
+    var pct = scored.length ? Math.round(correct / scored.length * 100) : 0;
+    pq += '<div class="barRow"><span class="lab">Câu ' + (q + 1) + '</span>' +
+      '<div class="barTrack"><div class="barFill" style="width:' + pct + '%"></div></div>' +
+      '<span>' + pct + '%</span></div>';
+  }
+  $('perQuestion').innerHTML = scored.length && state.n1 ? pq : '<p class="hint">Chưa có dữ liệu.</p>';
+}
+$('btnCsv').onclick = function () {
+  if (!state.results.length) { toast('Chưa có phiếu nào để xuất.'); return; }
+  var lines = [['SBD', 'Mã đề', 'Điểm', 'Phần I', 'Phần II', 'Phần III', 'Tự luận',
+    'Đúng Phần I', 'Đúng ý Phần II', 'Đúng Phần III', 'Phạm quy', 'Nghi ngờ', 'Thời gian']];
+  state.results.slice().sort(function (a, b) { return String(a.sbd).localeCompare(String(b.sbd)); })
+  .forEach(function (r) {
+    var fc = flagCounts(r);
+    lines.push([r.sbd, r.code, r.score ? fmt(r.score.total) : '',
+      r.score ? fmt(r.score.scoreP1) : '', r.score ? fmt(r.score.scoreP2) : '',
+      r.score ? fmt(r.score.scoreP3) : '', fmt(r.essay || 0),
+      r.score ? r.score.correctP1 + '/' + state.n1 : '',
+      r.score ? r.score.correctIdeasP2 + '/' + (state.n2 * 4) : '',
+      r.score ? r.score.correctP3 + '/' + state.n3 : '',
+      fc.multi, fc.faint, new Date(r.time).toLocaleString('vi-VN')]);
+  });
+  var csv = '\uFEFF' + lines.map(function (row) {
+    return row.map(function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }).join(';');
+  }).join('\r\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = (state.examName || 'diem-trac-nghiem').replace(/[^\wÀ-ỹ -]/g, '').trim().replace(/\s+/g, '-') + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+};
+$('btnClearAll').onclick = function () {
+  confirmBox('Xoá toàn bộ kết quả', 'Xoá hết ' + state.results.length + ' phiếu đã chấm?', function () {
+    state.results = []; reviewId = null; save();
+    renderResults(); renderScan(); renderReview();
+  });
+};
+
+/* ---------- Chuyển màn hình + khởi động ---------- */
+function switchScreen(name) {
+  document.querySelectorAll('nav.tabs button').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-screen') === name);
+  });
+  document.querySelectorAll('section.screen').forEach(function (s) {
+    s.classList.toggle('active', s.id === 'screen-' + name);
+  });
+  if (name === 'review') renderReview();
+  if (name === 'results') renderResults();
+  if (name === 'scan') renderScan();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll('nav.tabs button').forEach(function (b) {
+  b.onclick = function () { switchScreen(b.getAttribute('data-screen')); };
+});
+bindSetup();
+rescoreAll();
+renderSetup();
+renderReview();
+</script>
+</body>
+</html>
