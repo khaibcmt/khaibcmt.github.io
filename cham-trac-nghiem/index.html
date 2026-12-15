@@ -60,35 +60,47 @@ input[type=range]{width:100%;height:36px}
 .keyRow .head{display:flex;align-items:center;gap:8px}
 .keyRow .head b{flex:1;font-size:17px}
 .menuBox{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-/* Chấm */
-.camWrap{position:relative;background:#000;border-radius:14px;overflow:hidden;width:100%}
-.camWrap video{width:100%;height:100%;object-fit:cover;display:block}
-.guide{position:absolute;inset:4% 3%;border:3px dashed rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
-.guide.found{border-color:#22c55e;border-style:solid}
-.cornerFrame{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid rgba(255,255,255,.9);border-radius:12px;pointer-events:none;z-index:3}
-.cornerFrame.ok{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.35)}
-.anchor{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid #f59e0b;background:rgba(245,158,11,.18);z-index:4;touch-action:none;cursor:grab}
+/* Chấm — toàn màn hình camera, chỉ 4 khung vuông xanh như QM2025 */
+body.scanning header,body.scanning nav.tabs{display:none}
+body.scanning main{padding:0;max-width:none}
+#screen-scan.active{display:flex;flex-direction:column;position:fixed;inset:0;z-index:30;background:#e9edf1}
+.scanTop{padding:calc(6px + env(safe-area-inset-top)) 12px 8px;background:#e9edf1}
+.scanBar{display:flex;align-items:center;gap:8px}
+.scanBar .back{background:none;border:none;color:#0b6e4f;font-size:17px;font-weight:600;padding:8px 4px;cursor:pointer}
+.scanBar .title{flex:1;text-align:center;font-size:19px;font-weight:800}
+.scanBar .cnt{font-size:14px;color:var(--muted);min-width:56px;text-align:right}
+.scanGuide{text-align:center;font-size:18px;line-height:1.35;margin:6px 8px 2px}
+.scanGuide .g2{display:block}
+.camWrap{position:relative;background:#000;overflow:hidden;flex:1;min-height:0;width:100%}
+.camWrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cornerFrame{position:absolute;border:4px solid #00e600;pointer-events:none;z-index:3;box-sizing:border-box}
+.cornerFrame.ok{border-width:6px;background:rgba(0,230,0,.28)}
+.cornerFrame.ok:after{content:"✓";position:absolute;top:-22px;right:-6px;color:#00c853;font-size:22px;font-weight:900;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.anchor{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid #f59e0b;background:rgba(245,158,11,.18);z-index:5;touch-action:none;cursor:grab;display:none}
+body.anchorEdit .anchor{display:block}
 .anchor:before,.anchor:after{content:"";position:absolute;background:#f59e0b;left:50%;top:50%}
 .anchor:before{width:22px;height:3px;margin:-1.5px 0 0 -11px}
 .anchor:after{width:3px;height:22px;margin:-11px 0 0 -1.5px}
 .anchor.ok{border-color:#22c55e;background:rgba(34,197,94,.22)}
 .anchor.ok:before,.anchor.ok:after{background:#22c55e}
-.scanHint{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-weight:700;font-size:16px}
-.scanHint img{width:54px;height:54px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
-.scanHint .rotArrow{font-size:26px;color:var(--brand)}
-.camStatus{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;padding:5px 10px;border-radius:99px;font-size:13px}
-.holdBadge{position:absolute;right:8px;top:8px;background:var(--amber);color:#111;padding:6px 12px;border-radius:99px;font-weight:800;display:none}
-.scoreCard{background:#0b3d2c;color:#fff;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
-.scoreCard .score{font-size:76px;font-weight:900;line-height:1;letter-spacing:-1px}
-.scoreCard .who{font-size:21px;font-weight:700;margin-top:6px}
-.scoreCard .detail{font-size:15px;opacity:.92;margin-top:4px}
-.scoreCard.pending{background:#7c2d12}
-.scoreCompact{background:#0b3d2c;color:#fff;border-radius:12px;padding:10px 14px;margin:12px 0;font-size:18px;font-weight:700;text-align:center}
-.scanList{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.scanItem{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);cursor:pointer}
-.scanItem .pts{font-size:24px;font-weight:900;min-width:64px;color:var(--brand)}
-.scanItem .meta{flex:1;font-size:14px;color:var(--muted)}
-.flagTag{background:#fef3c7;color:#92400e;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+.camStatus{position:absolute;left:50%;transform:translateX(-50%);top:10px;background:rgba(0,0,0,.6);color:#fff;padding:6px 14px;border-radius:99px;font-size:14px;z-index:4;white-space:nowrap;max-width:94%}
+.holdBadge{display:none}
+#lastScore{position:absolute;left:50%;transform:translateX(-50%);bottom:76px;z-index:4;pointer-events:none;width:max-content;max-width:94%}
+.scoreCard{background:rgba(6,61,44,.92);color:#fff;border-radius:18px;padding:10px 26px 12px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.scoreCard .score{font-size:72px;font-weight:900;line-height:1;letter-spacing:-1px}
+.scoreCard .who{font-size:20px;font-weight:700;margin-top:4px}
+.scoreCard .detail{font-size:14px;opacity:.92;margin-top:2px}
+.scoreCard.pending{background:rgba(124,45,18,.94)}
+.scoreCompact{background:rgba(6,61,44,.92);color:#fff;border-radius:99px;padding:10px 20px;font-size:19px;font-weight:800;text-align:center}
+.scanBtns{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:flex;gap:8px;justify-content:center;padding:0 10px}
+.scanBtns button{background:rgba(20,32,43,.72);color:#fff;border:none;border-radius:99px;padding:11px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.scanBtns button.on{background:var(--warn)}
+#btnContinue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;display:none;background:#0b6e4f;color:#fff;border:none;border-radius:99px;padding:18px 44px;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+#btnContinue.show{display:block}
+body.waitContinue #lastScore{bottom:calc(150px + env(safe-area-inset-bottom))}
+.anchorPanel{position:absolute;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:none;gap:8px;justify-content:center;padding:0 10px}
+body.anchorEdit .anchorPanel{display:flex}
+.anchorPanel button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .barRow{display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0}
@@ -205,33 +217,36 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 
 <!-- ===== CHẤM ===== -->
 <section id="screen-scan" class="screen">
-  <div class="scanHint"><img id="scanThumb" alt="Mẫu phiếu"><span class="rotArrow" id="rotArrow">⟳</span><span id="scanHintText">Đưa 4 ô vuông đen vào 4 khung góc</span></div>
+  <div class="scanTop">
+    <div class="scanBar">
+      <button class="back" id="btnScanBack">‹ Quay lại</button>
+      <div class="title">Chấm bài</div>
+      <div class="cnt" id="scanCount"></div>
+    </div>
+    <div class="scanGuide"><span id="scanGuide1">Hãy giữ phiếu trả lời thật phẳng!</span>
+      <span class="g2" id="scanGuide2">Tránh ánh sáng phản chiếu trên phiếu</span></div>
+  </div>
   <div class="camWrap" id="camWrap">
     <video id="camVideo" playsinline muted></video>
-    <div class="guide" id="guide"></div>
     <div class="cornerFrame" data-corner="tl"></div><div class="cornerFrame" data-corner="tr"></div>
     <div class="cornerFrame" data-corner="bl"></div><div class="cornerFrame" data-corner="br"></div>
     <div class="anchor" data-anchor="tl"></div><div class="anchor" data-anchor="tr"></div>
     <div class="anchor" data-anchor="bl"></div><div class="anchor" data-anchor="br"></div>
-    <div class="holdBadge" id="holdBadge">ĐANG GIỮ ĐIỂM</div>
     <div class="camStatus" id="camStatus">Chưa mở camera</div>
-  </div>
-  <div class="row" style="margin-top:8px"><button class="btn ghost" id="btnResetAnchors">Đặt lại neo</button></div>
-  <div id="lastScore"></div>
-  <div class="row" style="margin-bottom:8px">
-    <button class="btn big" id="btnHold" style="flex:1.2">Giữ điểm</button>
-    <button class="btn ghost big" id="btnCapture" style="flex:1">Chụp chấm</button>
-  </div>
-  <div class="row">
-    <button class="btn ghost" id="btnCam">Mở camera</button>
-    <button class="btn ghost" id="btnTorch" style="display:none">Bật đèn pin</button>
-    <button class="btn ghost" id="btnUpload">Tải ảnh phiếu</button>
+    <div class="holdBadge" id="holdBadge">ĐANG GIỮ ĐIỂM</div>
+    <div id="lastScore"></div>
+    <button id="btnContinue">Tiếp tục</button>
+    <div class="anchorPanel">
+      <button id="btnResetAnchors">Đặt lại neo</button>
+      <button id="btnUpload">Tải ảnh phiếu</button>
+    </div>
+    <div class="scanBtns">
+      <button id="btnAnchorEdit">Chỉnh neo</button>
+      <button id="btnTorch" style="display:none">Đèn pin</button>
+      <button id="btnCapture">Chụp chấm</button>
+    </div>
   </div>
   <input type="file" id="sheetFile" accept="image/*" hidden>
-  <div class="card" style="margin-top:12px" id="scanListCard">
-    <h2>Điểm các phiếu đã chấm <span class="hint" id="scanCount"></span></h2>
-    <div class="scanList" id="scanList"></div>
-  </div>
 </section>
 
 <!-- ===== RÀ SOÁT ===== -->
@@ -873,6 +888,74 @@ var hiddenCanvas = document.createElement('canvas');
 var ANCHOR_KEY = 'cham-trac-nghiem-anchors-v1';
 var anchors = null, anchorsManual = false, autoQuadSheet = null, autoQuadAt = 0;
 
+
+/* SCAN-GEOMETRY-BEGIN — hàm thuần tính khung xanh + đổi toạ độ cover, test trích ra chạy Node */
+function scanDisplayAspect(t) {
+  var land = t.orientation === 'landscape' || (t.aspect || 1) > 1.15;
+  return land ? 1 / (t.aspect || 2) : (t.aspect || 0.71);
+}
+// 4 khung vuông xanh: hình chữ nhật phiếu (đúng tỉ lệ mẫu theo hướng chấm) căn giữa vùng camera,
+// tâm 4 khung = 4 góc hình chữ nhật đó. Trả toạ độ pixel trong vùng camera.
+function cornerFrameLayout(camW, camH, dispAspect) {
+  var availW = Math.max(40, camW - 20), availH = Math.max(40, camH - 20);
+  var rectW = Math.min(availW, availH * dispAspect);
+  var rectH = rectW / dispAspect;
+  var x0 = (camW - rectW) / 2, y0 = (camH - rectH) / 2;
+  var size = Math.round(Math.max(52, Math.min(96, camW * 0.15)));
+  return {
+    rect: { x: x0, y: y0, w: rectW, h: rectH }, size: size,
+    centers: {
+      tl: { x: x0, y: y0 }, tr: { x: x0 + rectW, y: y0 },
+      bl: { x: x0, y: y0 + rectH }, br: { x: x0 + rectW, y: y0 + rectH }
+    }
+  };
+}
+// object-fit:cover — video lấp đầy vùng camera, phần thừa bị cắt đều 2 phía.
+// frameNorm (0..1 theo khung hình camera thật) <-> displayNorm (0..1 theo vùng hiển thị).
+function coverMap(videoW, videoH, camW, camH) {
+  var scale = Math.max(camW / videoW, camH / videoH);
+  return { scale: scale, offX: (camW - videoW * scale) / 2, offY: (camH - videoH * scale) / 2 };
+}
+function frameNormToDisplayNorm(p, videoW, videoH, camW, camH) {
+  if (!videoW || !videoH || !camW || !camH) return { x: p.x, y: p.y };
+  var m = coverMap(videoW, videoH, camW, camH);
+  return { x: (p.x * videoW * m.scale + m.offX) / camW,
+           y: (p.y * videoH * m.scale + m.offY) / camH };
+}
+function displayNormToFrameNorm(p, videoW, videoH, camW, camH) {
+  if (!videoW || !videoH || !camW || !camH) return { x: p.x, y: p.y };
+  var m = coverMap(videoW, videoH, camW, camH);
+  return { x: (p.x * camW - m.offX) / (videoW * m.scale),
+           y: (p.y * camH - m.offY) / (videoH * m.scale) };
+}
+// Góc nào mốc bắt được nằm trong khung xanh của góc đó (sai số = nửa khung) thì góc đó "ok".
+function cornerOkMap(layout, camW, camH, detectedDisplayNorm) {
+  var out = { tl: false, tr: false, bl: false, br: false };
+  if (!layout || !detectedDisplayNorm) return out;
+  var tol = layout.size / 2 + 6;
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    var d = detectedDisplayNorm[k]; if (!d) return;
+    var c = layout.centers[k];
+    out[k] = Math.abs(d.x * camW - c.x) <= tol && Math.abs(d.y * camH - c.y) <= tol;
+  });
+  return out;
+}
+// Nhận diện sơ bộ ô vuông đen tại tâm khung (cho phản hồi từng góc khi chưa đủ 4 mốc):
+// lõi tối rõ + vành quanh sáng hơn lõi (giấy trắng) -> nhiều khả năng là mốc góc.
+function markerLikely(gray, w, h, cx, cy, half) {
+  half = Math.max(3, Math.round(half));
+  function meanBox(x0, y0, x1, y1) {
+    var sum = 0, n = 0;
+    for (var y = Math.max(0, y0); y < Math.min(h, y1); y += 2) {
+      for (var x = Math.max(0, x0); x < Math.min(w, x1); x += 2) { sum += gray[y * w + x]; n++; }
+    }
+    return n ? sum / n : 255;
+  }
+  var core = meanBox(cx - half, cy - half, cx + half, cy + half);
+  var ring = meanBox(cx - half * 3, cy - half * 3, cx + half * 3, cy + half * 3);
+  return core < 110 && ring - core > 35;
+}
+/* SCAN-GEOMETRY-END */
 function isLandscapeTpl(t) { return t.orientation === 'landscape' || (t.aspect || 1) > 1.15; }
 function defaultAnchors() {
   return { tl: { x: 0.09, y: 0.07 }, tr: { x: 0.91, y: 0.07 },
@@ -894,26 +977,48 @@ function saveAnchors() {
     localStorage.setItem(ANCHOR_KEY, JSON.stringify(saved));
   } catch (e) {}
 }
+var frameLayout = null;
+function layoutCornerFrames() {
+  var wrap = $('camWrap');
+  var camW = wrap.clientWidth, camH = wrap.clientHeight;
+  if (!camW || !camH) return null;
+  frameLayout = cornerFrameLayout(camW, camH, scanDisplayAspect(tpl()));
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    var el = document.querySelector('[data-corner="' + k + '"]');
+    var c = frameLayout.centers[k];
+    el.style.width = frameLayout.size + 'px'; el.style.height = frameLayout.size + 'px';
+    el.style.left = (c.x - frameLayout.size / 2) + 'px';
+    el.style.top = (c.y - frameLayout.size / 2) + 'px';
+  });
+  return frameLayout;
+}
+function drawCornerFrames(okCorners) {
+  if (!frameLayout) layoutCornerFrames();
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    document.querySelector('[data-corner="' + k + '"]')
+      .classList.toggle('ok', !!(okCorners && okCorners[k]));
+  });
+}
 function drawAnchors(okCorners) {
   if (!anchors) anchors = defaultAnchors();
   ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
     var a = anchors[k];
-    document.querySelectorAll('[data-anchor="' + k + '"],[data-corner="' + k + '"]').forEach(function (el) {
+    document.querySelectorAll('[data-anchor="' + k + '"]').forEach(function (el) {
       el.style.left = (a.x * 100) + '%'; el.style.top = (a.y * 100) + '%';
       el.classList.toggle('ok', !!(okCorners && okCorners[k]));
     });
   });
+  drawCornerFrames(okCorners);
 }
+window.addEventListener('resize', function () { layoutCornerFrames(); });
 function applyScanConfig() {
   var t = tpl(), land = isLandscapeTpl(t);
-  var dispAspect = land ? 1 / (t.aspect || 2) : (t.aspect || 0.71);
-  $('camWrap').style.aspectRatio = String(Math.max(0.34, Math.min(1.6, dispAspect)));
-  $('scanThumb').src = 'thumbs/' + t.id + '.jpg';
-  $('scanThumb').style.transform = land ? 'rotate(90deg)' : '';
-  $('rotArrow').textContent = land ? '⟳' : '↑';
-  $('scanHintText').textContent = t.scanGuide ||
-    (land ? 'Xoay phiếu 90 độ, mã đề lên trên' : 'Để phiếu thẳng, đưa 4 ô vuông đen vào 4 khung góc');
+  $('scanGuide1').textContent = 'Hãy giữ phiếu trả lời thật phẳng!';
+  $('scanGuide2').textContent = land
+    ? 'Xoay phiếu 90 độ, mã đề lên trên · Tránh ánh sáng phản chiếu trên phiếu'
+    : 'Tránh ánh sáng phản chiếu trên phiếu';
   loadAnchors();
+  layoutCornerFrames();
   stableCount = 0; lastQuad = null; autoQuadSheet = null;
 }
 $('btnResetAnchors').onclick = function () {
@@ -959,23 +1064,34 @@ function sheetToDisplay(p) {
   return isLandscapeTpl(tpl()) ? { x: 1 - p.y, y: p.x } : { x: p.x, y: p.y };
 }
 function sheetQuadToDisplay(quad) {
-  // quad ở hệ mẫu (pixel ảnh đã xoay về gốc), chuẩn hoá theo kích thước ảnh hệ mẫu
+  // quad ở hệ mẫu (pixel ảnh đã xoay về gốc) -> chuẩn hoá khung hình camera -> vùng hiển thị (cover)
   var out = {};
   ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
     out[k] = sheetToDisplay({ x: quad[k].x / quad._w, y: quad[k].y / quad._h });
   });
   // Góc hệ mẫu tl nằm ở góc nào trên màn hình thì neo góc đó nhận vị trí tương ứng
-  if (!isLandscapeTpl(tpl())) return out;
-  return { tl: out.bl, tr: out.tl, bl: out.br, br: out.tr };
+  var mapped = isLandscapeTpl(tpl())
+    ? { tl: out.bl, tr: out.tl, bl: out.br, br: out.tr } : out;
+  var v = $('camVideo'), wrap = $('camWrap');
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    mapped[k] = frameNormToDisplayNorm(mapped[k], v.videoWidth, v.videoHeight,
+      wrap.clientWidth, wrap.clientHeight);
+  });
+  return mapped;
 }
 function frameToSheet(g) {
   return isLandscapeTpl(tpl()) ? OMR.rotateGray(g.gray, g.w, g.h, -90) : g;
 }
 function anchorQuadSheet(w, h) {
-  // Neo tay (màn hình) -> tứ giác pixel trong hệ mẫu
+  // Neo tay (vùng hiển thị) -> khung hình camera thật (bù cắt cover) -> tứ giác pixel hệ mẫu
+  var v = $('camVideo'), wrap = $('camWrap'), frameAnchors = {};
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    frameAnchors[k] = displayNormToFrameNorm(anchors[k], v.videoWidth, v.videoHeight,
+      wrap.clientWidth, wrap.clientHeight);
+  });
   var map = isLandscapeTpl(tpl())
-    ? { tl: anchors.tr, tr: anchors.br, bl: anchors.tl, br: anchors.bl }
-    : anchors;
+    ? { tl: frameAnchors.tr, tr: frameAnchors.br, bl: frameAnchors.tl, br: frameAnchors.bl }
+    : frameAnchors;
   var quad = {};
   ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
     var p = displayToSheet(map[k]);
@@ -1027,6 +1143,7 @@ function saveRead(read) {
   };
   rescore(r);
   state.results.unshift(r);
+  if (state.showResult) held = true; // hiện điểm, dừng quét chờ giáo viên ghi điểm + bấm Tiếp tục
   reviewId = r.id;
   lastFingerprint = OMR.fingerprint(read); lastFingerprintAt = Date.now();
   save(); renderScan(); renderResults(); renderReview();
@@ -1127,11 +1244,10 @@ function warpedThumb(warped) {
 function lastResult() { return state.results[0] || null; }
 function renderScan() {
   $('headCount').textContent = state.results.length ? state.results.length + ' phiếu' : '';
-  $('scanCount').textContent = state.results.length ? '(' + state.results.length + ' phiếu)' : '';
+  $('scanCount').textContent = state.results.length ? state.results.length + ' phiếu' : '';
   var r = lastResult(), box = $('lastScore');
   if (!r) {
-    box.innerHTML = state.showResult
-      ? '<div class="scoreCard"><div class="who">Chưa chấm phiếu nào</div></div>' : '';
+    box.innerHTML = '';
   } else {
     var fc = flagCounts(r);
     var who = (state.scanSbd && r.sbd ? 'SBD ' + esc(r.sbd) + ' · ' : '') + 'Mã đề ' + esc(r.code || '?');
@@ -1151,34 +1267,17 @@ function renderScan() {
         (r.score ? fmt(r.score.total) + ' điểm' : 'chưa có đáp án') + '</div>';
     }
   }
-  $('scanListCard').style.display = state.showResult ? 'block' : 'none';
-  $('scanList').innerHTML = state.results.map(function (x) {
-    var fc = flagCounts(x);
-    var time = new Date(x.time);
-    var hh = ('0' + time.getHours()).slice(-2) + ':' + ('0' + time.getMinutes()).slice(-2);
-    return '<div class="scanItem" data-review="' + x.id + '">' +
-      '<div class="pts">' + (x.score ? fmt(x.score.total) : '?') + '</div>' +
-      '<div class="meta"><b>' + (state.scanSbd && x.sbd ? 'SBD ' + esc(x.sbd) + ' · ' : '') +
-      'Mã ' + esc(x.code || '?') + '</b><br>' + hh +
-      (x.score ? ' · Đúng I ' + x.score.correctP1 + '/' + state.n1 : ' · chờ đáp án') + '</div>' +
-      (fc.total ? '<span class="flagTag">⚠ ' + fc.total + '</span>' : '') + '</div>';
-  }).join('') || '<p class="hint">Chưa có phiếu nào.</p>';
-  Array.prototype.forEach.call($('scanList').querySelectorAll('[data-review]'), function (el) {
-    el.onclick = function () { reviewId = el.getAttribute('data-review'); switchScreen('review'); };
-  });
-  $('btnHold').textContent = held ? 'Quét tiếp' : 'Giữ điểm';
-  $('btnHold').className = 'btn big' + (held ? ' warn' : '');
-  $('holdBadge').style.display = held ? 'block' : 'none';
+  var waiting = held && state.showResult && !!r;
+  $('btnContinue').classList.toggle('show', waiting);
+  document.body.classList.toggle('waitContinue', waiting);
 }
-$('btnHold').onclick = function () {
-  held = !held;
-  if (!held) { stableCount = 0; lastQuad = null; }
+$('btnContinue').onclick = function () {
+  held = false; stableCount = 0; lastQuad = null; needRearm = false;
   renderScan();
-  toast(held ? 'Đã giữ điểm — tự quét tạm dừng.' : 'Quét tiếp.');
+  setCamStatus('Đưa phiếu tiếp theo vào 4 khung xanh', false);
 };
 function setCamStatus(s, found) {
   $('camStatus').textContent = s;
-  $('guide').classList.toggle('found', !!found);
 }
 function quadMoved(a, b, w, h) {
   if (!a || !b) return 1;
@@ -1234,6 +1333,9 @@ function captureFromVideo(manual) {
     if (chosen) {
       var saved = processRead(chosen, manual);
       if (saved) { lastCaptureAt = Date.now(); needRearm = true; stableCount = 0; missingCount = 0; }
+      else if (!manual && OMR.isDuplicate(chosen, lastFingerprint, lastFingerprintAt, Date.now(), 120000)) {
+        needRearm = true; stableCount = 0; // phiếu cũ còn trong khung: chờ nhấc ra
+      }
     } else if (manual) {
       processRead(reads[0] || null, true);
     } else {
@@ -1246,27 +1348,45 @@ function captureFromVideo(manual) {
 function detectLoop() {
   var v = $('camVideo');
   if (!camStream || !v.videoWidth || capturing) return;
-  if (held) { setCamStatus('Đang giữ điểm — bấm Quét tiếp để chấm phiếu sau', false); return; }
+  if (held && state.showResult) { setCamStatus('Đã chấm — ghi điểm xong bấm Tiếp tục', true); return; }
   var t = tpl();
   var g = grayFromSource(v, v.videoWidth, v.videoHeight, 900);
   var sheet = frameToSheet(g);
   var quad = OMR.findMarkers(sheet.gray, sheet.w, sheet.h, { aspect: t.aspect, zones: cornerZones() });
   if (!quad) {
     stableCount = 0; lastQuad = null; autoQuadSheet = null;
-    drawAnchors(null);
+    // Phản hồi từng góc: ô vuông đen đã vào khung xanh nào thì khung đó đổi trạng thái
+    var layout0 = frameLayout || layoutCornerFrames(), ok0 = null;
+    if (layout0) {
+      ok0 = { tl: false, tr: false, bl: false, br: false };
+      var wrap0 = $('camWrap');
+      ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+        var c = layout0.centers[k];
+        var fp = displayNormToFrameNorm(
+          { x: c.x / wrap0.clientWidth, y: c.y / wrap0.clientHeight },
+          v.videoWidth, v.videoHeight, wrap0.clientWidth, wrap0.clientHeight);
+        ok0[k] = markerLikely(g.gray, g.w, g.h,
+          Math.round(fp.x * g.w), Math.round(fp.y * g.h),
+          Math.max(4, g.w * 0.012));
+      });
+    }
+    drawAnchors(ok0);
     missingCount++;
     if (missingCount >= 2) needRearm = false; // phiếu đã rời khung mới cho chấm tiếp
     setCamStatus(anchorsManual
       ? 'Neo tay sẵn sàng — bấm Chụp chấm'
-      : 'Đưa 4 ô vuông đen vào 4 khung góc', false);
+      : 'Đưa 4 ô vuông đen vào 4 khung xanh', false);
     return;
   }
   missingCount = 0;
   autoQuadSheet = quad; autoQuadSheet._w = sheet.w; autoQuadSheet._h = sheet.h; autoQuadAt = Date.now();
+  var detected = sheetQuadToDisplay(quad);
   if (!anchorsManual) {
-    anchors = sheetQuadToDisplay(quad); // neo tự hít vào tâm mốc
+    anchors = detected; // neo tự hít vào tâm mốc
   }
-  drawAnchors({ tl: 1, tr: 1, bl: 1, br: 1 });
+  var wrap1 = $('camWrap');
+  drawAnchors(cornerOkMap(frameLayout || layoutCornerFrames(),
+    wrap1.clientWidth, wrap1.clientHeight, detected));
   if (needRearm) {
     setCamStatus('Đã chấm — nhấc phiếu ra, đưa phiếu tiếp theo vào', true);
     lastQuad = quad;
@@ -1287,32 +1407,55 @@ function updateTorchButton() {
   var track = camStream && camStream.getVideoTracks()[0];
   var caps = track && track.getCapabilities ? track.getCapabilities() : null;
   btn.style.display = caps && caps.torch ? '' : 'none';
-  btn.textContent = torchOn ? 'Tắt đèn pin' : 'Bật đèn pin';
+  btn.textContent = 'Đèn pin'; btn.classList.toggle('on', torchOn);
 }
-$('btnCam').onclick = function () {
-  if (camStream) {
-    clearInterval(detectTimer); detectTimer = null;
-    camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null;
-    torchOn = false; updateTorchButton();
-    $('camVideo').srcObject = null; $('btnCam').textContent = 'Mở camera';
-    setCamStatus('Chưa mở camera', false);
-    drawAnchors(null);
-    return;
-  }
+function stopCamera() {
+  if (!camStream) return;
+  clearInterval(detectTimer); detectTimer = null;
+  camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null;
+  torchOn = false; updateTorchButton();
+  $('camVideo').srcObject = null;
+  setCamStatus('Chưa mở camera', false);
+  drawAnchors(null);
+}
+function startCamera() {
+  if (camStream) { layoutCornerFrames(); return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    toast('Trình duyệt không hỗ trợ camera. Hãy tải ảnh phiếu.'); return;
+    toast('Trình duyệt không hỗ trợ camera. Hãy tải ảnh phiếu trong Chỉnh neo.'); return;
   }
   navigator.mediaDevices.getUserMedia({
-    video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1440 } },
+    video: { facingMode: { ideal: 'environment' },
+             width: { ideal: 2560 }, height: { ideal: 1920 } },
     audio: false
   }).then(function (stream) {
     camStream = stream;
     var v = $('camVideo'); v.srcObject = stream; v.play();
-    $('btnCam').textContent = 'Tắt camera';
-    setCamStatus('Đưa 4 ô vuông đen vào 4 khung góc', false);
+    v.onloadedmetadata = function () { layoutCornerFrames(); };
+    setCamStatus('Đưa 4 ô vuông đen vào 4 khung xanh', false);
     updateTorchButton();
+    layoutCornerFrames();
     detectTimer = setInterval(detectLoop, 300);
   }).catch(function () { toast('Không mở được camera. Kiểm tra quyền camera của trình duyệt.'); });
+}
+$('btnScanBack').onclick = function () {
+  stopCamera();
+  document.body.classList.remove('anchorEdit');
+  switchScreen('setup');
+};
+$('btnAnchorEdit').onclick = function () {
+  var on = document.body.classList.toggle('anchorEdit');
+  this.classList.toggle('on', on);
+  this.textContent = on ? 'Xong neo' : 'Chỉnh neo';
+  if (on) {
+    if (!anchorsManual && frameLayout) {
+      var wrap = $('camWrap'); anchors = {};
+      ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+        var c = frameLayout.centers[k];
+        anchors[k] = { x: c.x / wrap.clientWidth, y: c.y / wrap.clientHeight };
+      });
+    }
+    drawAnchors(null);
+  }
 };
 $('btnTorch').onclick = function () {
   var track = camStream && camStream.getVideoTracks()[0];
@@ -1323,7 +1466,8 @@ $('btnTorch').onclick = function () {
     .catch(function () { torchOn = false; updateTorchButton(); toast('Máy này không bật được đèn pin.'); });
 };
 $('btnCapture').onclick = function () {
-  if (!camStream) { toast('Mở camera trước, hoặc tải ảnh phiếu.'); return; }
+  if (held && state.showResult) { toast('Ghi điểm xong bấm Tiếp tục để chấm bài mới.'); return; }
+  if (!camStream) { startCamera(); return; }
   captureFromVideo(true);
 };
 $('btnUpload').onclick = function () { $('sheetFile').click(); };
@@ -1538,6 +1682,7 @@ $('btnClearAll').onclick = function () {
 
 /* ---------- Chuyển màn hình + khởi động ---------- */
 function switchScreen(name) {
+  document.body.classList.toggle('scanning', name === 'scan');
   document.querySelectorAll('nav.tabs button').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-screen') === name);
   });
@@ -1546,7 +1691,7 @@ function switchScreen(name) {
   });
   if (name === 'review') renderReview();
   if (name === 'results') renderResults();
-  if (name === 'scan') renderScan();
+  if (name === 'scan') { renderScan(); requestAnimationFrame(function () { layoutCornerFrames(); startCamera(); }); }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll('nav.tabs button').forEach(function (b) {
