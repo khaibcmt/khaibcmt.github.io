@@ -32,8 +32,29 @@
     return thresh;
   }
 
+  /* ---------- Xoay ảnh xám 90/180 độ (phiếu ngang cầm dọc khi chấm) ---------- */
+  // deg: 90 = xoay thuận chiều kim đồng hồ, -90 = ngược chiều, 180, 0.
+  function rotateGray(gray, w, h, deg) {
+    deg = ((deg % 360) + 360) % 360;
+    if (!deg) return { gray: gray, w: w, h: h };
+    var W = deg === 180 ? w : h, H = deg === 180 ? h : w;
+    var out = new Uint8ClampedArray(W * H);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var nx, ny;
+        if (deg === 90) { nx = h - 1 - y; ny = x; }
+        else if (deg === 270) { nx = y; ny = w - 1 - x; }
+        else { nx = w - 1 - x; ny = h - 1 - y; }
+        out[ny * W + nx] = gray[y * w + x];
+      }
+    }
+    return { gray: out, w: W, h: H };
+  }
+
   /* ---------- Tìm 4 ô vuông đen ở 4 góc ---------- */
-  function findMarkers(gray, w, h) {
+  // opts: {aspect: tỉ lệ rộng/cao tứ giác kỳ vọng, zones:{tl:{x0,x1,y0,y1},...} vùng tìm từng góc (0..1)}
+  function findMarkers(gray, w, h, opts) {
+    opts = opts || {};
     if (!gray || !w || !h || gray.length < w * h) return null;
     // Thu nhỏ để dò nhanh, toạ độ trả về theo ảnh gốc
     var scale = 1, W = w, H = h, img = gray;
@@ -88,16 +109,16 @@
       var bw = maxX - minX + 1, bh = maxY - minY + 1;
       if (bw < minSide || bh < minSide || bw > maxSide || bh > maxSide) continue;
       var aspect = bw / bh;
-      if (aspect < 0.5 || aspect > 2.0) continue;
+      if (aspect < 0.58 || aspect > 1.72) continue;
       var fillRatio = area / (bw * bh);
-      if (fillRatio < 0.62) continue; // mốc là ô vuông đặc; ô tròn tô / chữ có tỉ lệ thấp hơn hoặc nhỏ hơn
+      if (fillRatio < 0.72) continue; // mốc góc là ô vuông đặc; ô tròn tô đậm/chữ thường kém đặc hơn
       candidates.push({
         cx: sumX / area, cy: sumY / area, area: area, bw: bw, bh: bh, fillRatio: fillRatio
       });
     }
     if (candidates.length < 4) return null;
 
-    // Mỗi góc: chọn ứng viên đặc, lớn, gần góc nhất trong vùng góc của nó
+    // Mỗi góc: chọn ứng viên đặc, lớn (mốc góc lớn hơn hẳn mốc khối/ô tô), gần góc.
     var corners = [
       { key: 'tl', cx: 0, cy: 0 },
       { key: 'tr', cx: W, cy: 0 },
@@ -106,37 +127,70 @@
     ];
     var diag = Math.sqrt(W * W + H * H);
     var picked = {}, used = [];
-    // Diện tích mốc điển hình: lấy trung vị các ứng viên lớn để phạt ứng viên quá nhỏ (ô tô)
-    var areas = candidates.map(function (c) { return c.area; }).sort(function (a, b) { return a - b; });
-    var medArea = areas[Math.floor(areas.length / 2)] || 1;
+    var maxArea = Math.max.apply(null, candidates.map(function (c) { return c.area; }));
 
     for (var ci = 0; ci < corners.length; ci++) {
       var corner = corners[ci], best = null, bestScore = -Infinity;
+      var zone = opts.zones && opts.zones[corner.key];
       for (var k = 0; k < candidates.length; k++) {
         var c = candidates[k];
         if (used.indexOf(c) >= 0) continue;
-        // Phải nằm ở nửa tương ứng của ảnh
-        if (corner.key === 'tl' && !(c.cx < W * 0.55 && c.cy < H * 0.55)) continue;
-        if (corner.key === 'tr' && !(c.cx > W * 0.45 && c.cy < H * 0.55)) continue;
-        if (corner.key === 'bl' && !(c.cx < W * 0.55 && c.cy > H * 0.45)) continue;
-        if (corner.key === 'br' && !(c.cx > W * 0.45 && c.cy > H * 0.45)) continue;
+        if (zone) {
+          if (c.cx < zone.x0 * W || c.cx > zone.x1 * W || c.cy < zone.y0 * H || c.cy > zone.y1 * H) continue;
+        } else {
+          if (corner.key === 'tl' && !(c.cx < W * 0.55 && c.cy < H * 0.55)) continue;
+          if (corner.key === 'tr' && !(c.cx > W * 0.45 && c.cy < H * 0.55)) continue;
+          if (corner.key === 'bl' && !(c.cx < W * 0.55 && c.cy > H * 0.45)) continue;
+          if (corner.key === 'br' && !(c.cx > W * 0.45 && c.cy > H * 0.45)) continue;
+        }
         var d = Math.sqrt((c.cx - corner.cx) * (c.cx - corner.cx) + (c.cy - corner.cy) * (c.cy - corner.cy)) / diag;
-        // Ưu tiên: gần góc, đặc, diện tích không quá nhỏ so với mốc điển hình
-        var sizeScore = Math.min(1, c.area / Math.max(1, medArea));
-        var score = (1 - d) * 2 + c.fillRatio + sizeScore * 0.8;
+        var sizeScore = Math.sqrt(c.area / Math.max(1, maxArea)); // mốc góc là ô vuông lớn nhất phiếu
+        var squareScore = 1 - Math.min(1, Math.abs(Math.log(c.bw / c.bh)));
+        var score = (1 - d) * 1.6 + c.fillRatio * 1.2 + sizeScore * 1.6 + squareScore * 0.5;
         if (score > bestScore) { bestScore = score; best = c; }
       }
       if (!best) return null;
       picked[corner.key] = best;
       used.push(best);
     }
-    // Tứ giác phải đủ lớn (phiếu chiếm phần đáng kể khung hình)
-    var quadW = (dist(picked.tl, picked.tr) + dist(picked.bl, picked.br)) / 2;
-    var quadH = (dist(picked.tl, picked.bl) + dist(picked.tr, picked.br)) / 2;
+    // Kiểm hình học: 4 mốc phải đồng đều cỡ/đặc, tứ giác đúng tỉ lệ mẫu trong sai số phối cảnh.
+    function pt(c) { return { x: c.cx, y: c.cy }; }
+    var quadW = (dist(pt(picked.tl), pt(picked.tr)) + dist(pt(picked.bl), pt(picked.br))) / 2;
+    var quadH = (dist(pt(picked.tl), pt(picked.bl)) + dist(pt(picked.tr), pt(picked.br))) / 2;
     if (quadW < W * 0.35 || quadH < H * 0.3) return null;
+    var pAreas = corners.map(function (cn) { return picked[cn.key].area; });
+    var areaRatio = Math.max.apply(null, pAreas) / Math.max(1, Math.min.apply(null, pAreas));
+    if (areaRatio > 2.1) return null; // 1 góc bắt nhầm vật nhỏ (vd góc khung hướng dẫn) -> từ chối
+    var minFill = Math.min.apply(null, corners.map(function (cn) { return picked[cn.key].fillRatio; }));
+    if (minFill < 0.72) return null;
+    var sideRatio = corners.map(function (cn) {
+      var c = picked[cn.key]; return ((c.bw + c.bh) / 2) / Math.max(1, quadW);
+    });
+    var minSideRatio = Math.min.apply(null, sideRatio), maxSideRatio = Math.max.apply(null, sideRatio);
+    if (minSideRatio < 0.011 || maxSideRatio > 0.075) return null;
+    var quadAspect = quadW / Math.max(1, quadH);
+    var aspectDev = opts.aspect ? Math.abs(Math.log(quadAspect / opts.aspect)) : 0;
+    if (opts.aspect && aspectDev > 0.42) return null;
+    // Cạnh đối diện không lệch quá mức (phiếu nghiêng vừa phải vẫn qua)
+    var topW = dist(pt(picked.tl), pt(picked.tr)), botW = dist(pt(picked.bl), pt(picked.br));
+    var leftH = dist(pt(picked.tl), pt(picked.bl)), rightH = dist(pt(picked.tr), pt(picked.br));
+    if (Math.max(topW, botW) / Math.max(1, Math.min(topW, botW)) > 1.55) return null;
+    if (Math.max(leftH, rightH) / Math.max(1, Math.min(leftH, rightH)) > 1.55) return null;
 
     function toOrig(c) { return { x: c.cx / scale, y: c.cy / scale }; }
-    return { tl: toOrig(picked.tl), tr: toOrig(picked.tr), bl: toOrig(picked.bl), br: toOrig(picked.br) };
+    var quad = { tl: toOrig(picked.tl), tr: toOrig(picked.tr), bl: toOrig(picked.bl), br: toOrig(picked.br) };
+    quad.markers = {};
+    corners.forEach(function (cn) {
+      var c = picked[cn.key];
+      quad.markers[cn.key] = {
+        side: ((c.bw + c.bh) / 2) / scale, fill: c.fillRatio, area: c.area / (scale * scale)
+      };
+    });
+    quad.quality = {
+      areaRatio: areaRatio, minFill: minFill, minSideRatio: minSideRatio,
+      maxSideRatio: maxSideRatio, quadAspect: quadAspect, aspectDev: aspectDev
+    };
+    return quad;
   }
 
   /* ---------- Homography ---------- */
@@ -238,13 +292,55 @@
     // code/sbd: mỗi vị trí chữ số 1 nhóm; p2: mỗi ý 1 nhóm; p3: mỗi cột 1 nhóm
   }
 
+
+  function percentileOf(gray, p) {
+    var hist = new Float64Array(256), i;
+    for (i = 0; i < gray.length; i++) hist[gray[i]]++;
+    var need = gray.length * p, acc = 0;
+    for (i = 0; i < 256; i++) { acc += hist[i]; if (acc >= need) return i; }
+    return 255;
+  }
+  // Độ khớp viền ô: lấy mẫu trên vòng tròn viền ô, chuẩn hoá theo giấy/mực.
+  // Nắn đúng thì viền in nằm đúng vòng mẫu -> điểm cao; cảnh không phải phiếu -> thấp.
+  function outlineScore(gray, W, H, bubbles, dx, dy, paper, ink, cap) {
+    var step = Math.max(1, Math.floor(bubbles.length / (cap || 160)));
+    var sum = 0, n = 0, range = Math.max(40, paper - ink);
+    for (var i = 0; i < bubbles.length; i += step) {
+      var b = bubbles[i];
+      var cx = b.x * (W - 1) + dx, cy = b.y * (H - 1) + dy, r = Math.max(2, b.r * W);
+      for (var a = 0; a < 12; a++) {
+        var ang = a * Math.PI / 6;
+        var v = sampleBilinear(gray, W, H, cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
+        sum += clamp((paper - v) / range, 0, 1); n++;
+      }
+    }
+    return n ? sum / n : 0;
+  }
+  // Độ khớp mốc đen nhỏ theo khối tại vị trí kỳ vọng trong mẫu.
+  function blockMarkerScore(gray, W, H, markers, dx, dy, paper, ink) {
+    if (!markers || !markers.length) return null;
+    var range = Math.max(40, paper - ink), sum = 0;
+    markers.forEach(function (m) {
+      var cx = m.x * (W - 1) + dx, cy = m.y * (H - 1) + dy;
+      var rad = Math.max(2, (m.s || 0.013) * W * 0.32);
+      var acc = 0, n = 0;
+      for (var y = Math.floor(cy - rad); y <= cy + rad; y += 2) {
+        for (var x = Math.floor(cx - rad); x <= cx + rad; x += 2) {
+          acc += clamp((paper - sampleBilinear(gray, W, H, x, y)) / range, 0, 1); n++;
+        }
+      }
+      sum += n ? acc / n : 0;
+    });
+    return sum / markers.length;
+  }
+
   /* ---------- Đọc 1 phiếu ---------- */
   function readSheet(gray, w, h, template, opts) {
     opts = opts || {};
     if (!template || !Array.isArray(template.bubbles) || !template.bubbles.length) {
       return { ok: false, error: 'Mẫu phiếu chưa có dữ liệu hiệu chuẩn (templates.js).', flags: ['no-template'] };
     }
-    var quad = opts.quad || findMarkers(gray, w, h);
+    var quad = opts.quad || findMarkers(gray, w, h, { aspect: template.aspect, zones: opts.zones });
     if (!quad) {
       return { ok: false, error: 'Chưa thấy đủ 4 ô vuông đen ở 4 góc phiếu.', flags: ['no-markers'] };
     }
@@ -270,12 +366,49 @@
       return true; // code / sbd luôn đọc
     }
 
-    var bubbles = template.bubbles.filter(relevant).map(function (b) {
-      var cx = b.x * (outW - 1), cy = b.y * (outH - 1);
+    // Chuẩn hoá tương phản theo giấy/mực của chính phiếu: phiếu photocopy ngả xám,
+    // bút chì nhạt vẫn đạt ngưỡng như phiếu trắng mực đen.
+    var paper = percentileOf(warpedGray, 0.92);
+    var ink = percentileOf(warpedGray, 0.02);
+    var contrastFactor = clamp(Math.pow(255 / Math.max(120, paper), 1.6), 1, 1.9); // giấy ngả xám (photocopy) mới tăng, giấy trắng giữ nguyên để ô tô mờ vẫn bị gắn cờ
+
+    // Tinh chỉnh lệch cục bộ: dịch toàn phiếu theo mốc khối + viền ô,
+    // rồi dịch riêng từng khối (mã đề/SBD/Phần I/II/III) theo viền ô của khối.
+    var relBubbles = template.bubbles.filter(relevant);
+    var bestShift = { dx: 0, dy: 0 }, bestShiftScore = -Infinity;
+    for (var sdx = -8; sdx <= 8; sdx += 2) {
+      for (var sdy = -8; sdy <= 8; sdy += 2) {
+        var bm = blockMarkerScore(warpedGray, outW, outH, template.blockMarkers, sdx, sdy, paper, ink);
+        var sc = outlineScore(warpedGray, outW, outH, relBubbles, sdx, sdy, paper, ink, 140) +
+          (bm == null ? 0 : bm * 0.8) - (Math.abs(sdx) + Math.abs(sdy)) * 0.0015;
+        if (sc > bestShiftScore) { bestShiftScore = sc; bestShift = { dx: sdx, dy: sdy }; }
+      }
+    }
+    var fieldShift = {};
+    ['code', 'sbd', 'p1', 'p2', 'p3'].forEach(function (f) {
+      var fb = relBubbles.filter(function (b) { return b.f === f; });
+      if (fb.length < 8) { fieldShift[f] = { dx: 0, dy: 0 }; return; }
+      var bb = { dx: 0, dy: 0 }, bs = -Infinity;
+      for (var dx2 = -5; dx2 <= 5; dx2 += 2) {
+        for (var dy2 = -5; dy2 <= 5; dy2 += 2) {
+          var s2 = outlineScore(warpedGray, outW, outH, fb, bestShift.dx + dx2, bestShift.dy + dy2, paper, ink, 120) -
+            (Math.abs(dx2) + Math.abs(dy2)) * 0.0015;
+          if (s2 > bs) { bs = s2; bb = { dx: dx2, dy: dy2 }; }
+        }
+      }
+      fieldShift[f] = bb;
+    });
+    var outline = outlineScore(warpedGray, outW, outH, relBubbles, bestShift.dx, bestShift.dy, paper, ink, 220);
+    var blockScore = blockMarkerScore(warpedGray, outW, outH, template.blockMarkers, bestShift.dx, bestShift.dy, paper, ink);
+
+    var bubbles = relBubbles.map(function (b) {
+      var fs = fieldShift[b.f] || { dx: 0, dy: 0 };
+      var cx = b.x * (outW - 1) + bestShift.dx + fs.dx;
+      var cy = b.y * (outH - 1) + bestShift.dy + fs.dy;
       var rPx = Math.max(2, b.r * outW);
       return {
         f: b.f, q: b.q, sub: b.sub, val: b.val, x: b.x, y: b.y, r: b.r,
-        fill: measureBubble(warpedGray, outW, outH, cx, cy, rPx),
+        fill: clamp(measureBubble(warpedGray, outW, outH, cx, cy, rPx) * contrastFactor, 0, 1),
         state: 'blank'
       };
     });
@@ -393,8 +526,38 @@
       p3.push({ text: text, cols: cols, suggested: suggested3, flags: flags3 });
     }
 
+    // ---- Cổng chất lượng: đủ tin cậy mới tự lưu, không biến cảnh lạ thành phiếu ----
+    var answerGroups = 0, answeredGroups = 0;
+    p1.forEach(function (x) { answerGroups++; if (x.choice) answeredGroups++; });
+    p2.forEach(function (x) { x.answers.forEach(function (a) { answerGroups++; if (a) answeredGroups++; }); });
+    if (!n1 && !n2) p3.forEach(function (x) { answerGroups++; if (x.text) answeredGroups++; });
+    var markedRatio = answerGroups ? answeredGroups / answerGroups : 0;
+    var codeOk = !(template.codeDigits > 0) || /^\d+$/.test(codeR.text);
+    var quadAspect2 = (dist(quad.tl, quad.tr) + dist(quad.bl, quad.br)) /
+      Math.max(1, dist(quad.tl, quad.bl) + dist(quad.tr, quad.br));
+    var aspectDev2 = template.aspect ? Math.abs(Math.log(quadAspect2 / template.aspect)) : 0;
+    var reasons = [];
+    if (!opts.quad && !quad.markers) reasons.push('no-markers');
+    if (quad.quality && quad.quality.areaRatio > 2.1) reasons.push('marker-size');
+    if (aspectDev2 > 0.42) reasons.push('aspect');
+    if (outline < 0.20) reasons.push('outline');
+    if (blockScore != null && blockScore < 0.42) reasons.push('block-markers');
+    if (!codeOk) reasons.push('code');
+    if (markedRatio < 0.30) reasons.push('few-answers');
+    if (allFlags.length > Math.max(14, answerGroups * 0.55)) reasons.push('many-flags');
+    var quality = {
+      pass: reasons.length === 0, reasons: reasons,
+      outline: Math.round(outline * 1000) / 1000,
+      blockMarkers: blockScore == null ? null : Math.round(blockScore * 1000) / 1000,
+      markedRatio: Math.round(markedRatio * 1000) / 1000,
+      codeOk: codeOk, aspectDev: Math.round(aspectDev2 * 1000) / 1000,
+      paper: paper, ink: ink, contrastFactor: Math.round(contrastFactor * 100) / 100,
+      shift: bestShift, fieldShift: fieldShift, manualQuad: !!opts.quad
+    };
+
     return {
       ok: true,
+      quality: quality,
       quad: quad,
       sbd: sbdR.text, sbdDigits: sbdR.digits,
       code: codeR.text, codeDigits: codeR.digits,
@@ -404,6 +567,54 @@
       bubbleStates: bubbles,
       warped: { gray: warpedGray, w: outW, h: outH }
     };
+  }
+
+
+  /* ---------- Đọc tự động theo hướng chấm của mẫu ----------
+     Mẫu ngang: phiếu cầm dọc, mã đề lên trên -> ảnh cần xoay 90 độ về hệ mẫu;
+     thử cả 2 chiều xoay + không xoay, chọn chiều qua cổng chất lượng/điểm cao nhất.
+     Mẫu dọc A4: để thẳng, thử thêm xoay 180 phòng đưa ngược. */
+  function readScore(r) {
+    if (!r || !r.ok) return -100;
+    var q = r.quality || {};
+    return (q.pass ? 100 : 0) + (q.codeOk ? 25 : 0) + (q.outline || 0) * 40 +
+      (q.blockMarkers || 0) * 25 + (q.markedRatio || 0) * 20 - (r.flags ? r.flags.length : 0) * 0.4;
+  }
+  function readSheetAuto(gray, w, h, template, opts) {
+    opts = opts || {};
+    if (opts.quad) {
+      var direct = readSheet(gray, w, h, template, opts);
+      direct.rotation = 0;
+      return direct;
+    }
+    var landscape = template.orientation === 'landscape' || (template.aspect || 1) > 1.15;
+    var rotations = opts.rotations || (landscape ? [-90, 90, 0] : [0, 180]);
+    var best = null, bestScore = -Infinity;
+    for (var i = 0; i < rotations.length; i++) {
+      var rot = rotateGray(gray, w, h, rotations[i]);
+      var r = readSheet(rot.gray, rot.w, rot.h, template, opts);
+      r.rotation = rotations[i];
+      var sc = readScore(r);
+      if (sc > bestScore) { bestScore = sc; best = r; }
+      if (r.ok && r.quality && r.quality.pass && r.quality.codeOk) return r;
+    }
+    return best;
+  }
+
+  /* ---------- Vân tay phiếu + chống lưu trùng ---------- */
+  function fingerprint(read) {
+    if (!read) return '';
+    var p1 = (read.p1 || []).map(function (x) { return x.choice || x.suggested || '-'; }).join('');
+    var p2 = (read.p2 || []).map(function (x) {
+      return x.answers.map(function (a, i) { return a || x.suggested[i] || '-'; }).join('');
+    }).join('');
+    var p3 = (read.p3 || []).map(function (x) { return x.text || '-'; }).join(';');
+    return [read.code || '', read.sbd || '', p1, p2, p3].join('|');
+  }
+  function isDuplicate(read, prevFingerprint, prevAt, now, windowMs) {
+    if (!read || !prevFingerprint) return false;
+    if (fingerprint(read) !== prevFingerprint) return false;
+    return (now - prevAt) <= (windowMs || 120000);
   }
 
   /* ---------- Chấm điểm ---------- */
@@ -553,6 +764,10 @@
 
   return {
     findMarkers: findMarkers,
+    rotateGray: rotateGray,
+    readSheetAuto: readSheetAuto,
+    fingerprint: fingerprint,
+    isDuplicate: isDuplicate,
     homography: homography,
     warpGray: warpGray,
     readSheet: readSheet,
