@@ -65,6 +65,17 @@ input[type=range]{width:100%;height:36px}
 .camWrap video{width:100%;height:100%;object-fit:cover;display:block}
 .guide{position:absolute;inset:4% 3%;border:3px dashed rgba(255,255,255,.85);border-radius:10px;pointer-events:none}
 .guide.found{border-color:#22c55e;border-style:solid}
+.cornerFrame{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid rgba(255,255,255,.9);border-radius:12px;pointer-events:none;z-index:3}
+.cornerFrame.ok{border-color:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.35)}
+.anchor{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;border:3px solid #f59e0b;background:rgba(245,158,11,.18);z-index:4;touch-action:none;cursor:grab}
+.anchor:before,.anchor:after{content:"";position:absolute;background:#f59e0b;left:50%;top:50%}
+.anchor:before{width:22px;height:3px;margin:-1.5px 0 0 -11px}
+.anchor:after{width:3px;height:22px;margin:-11px 0 0 -1.5px}
+.anchor.ok{border-color:#22c55e;background:rgba(34,197,94,.22)}
+.anchor.ok:before,.anchor.ok:after{background:#22c55e}
+.scanHint{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-weight:700;font-size:16px}
+.scanHint img{width:54px;height:54px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
+.scanHint .rotArrow{font-size:26px;color:var(--brand)}
 .camStatus{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;padding:5px 10px;border-radius:99px;font-size:13px}
 .holdBadge{position:absolute;right:8px;top:8px;background:var(--amber);color:#111;padding:6px 12px;border-radius:99px;font-weight:800;display:none}
 .scoreCard{background:#0b3d2c;color:#fff;border-radius:16px;padding:14px;margin:12px 0;text-align:center}
@@ -194,12 +205,18 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 
 <!-- ===== CHẤM ===== -->
 <section id="screen-scan" class="screen">
+  <div class="scanHint"><img id="scanThumb" alt="Mẫu phiếu"><span class="rotArrow" id="rotArrow">⟳</span><span id="scanHintText">Đưa 4 ô vuông đen vào 4 khung góc</span></div>
   <div class="camWrap" id="camWrap">
     <video id="camVideo" playsinline muted></video>
     <div class="guide" id="guide"></div>
+    <div class="cornerFrame" data-corner="tl"></div><div class="cornerFrame" data-corner="tr"></div>
+    <div class="cornerFrame" data-corner="bl"></div><div class="cornerFrame" data-corner="br"></div>
+    <div class="anchor" data-anchor="tl"></div><div class="anchor" data-anchor="tr"></div>
+    <div class="anchor" data-anchor="bl"></div><div class="anchor" data-anchor="br"></div>
     <div class="holdBadge" id="holdBadge">ĐANG GIỮ ĐIỂM</div>
     <div class="camStatus" id="camStatus">Chưa mở camera</div>
   </div>
+  <div class="row" style="margin-top:8px"><button class="btn ghost" id="btnResetAnchors">Đặt lại neo</button></div>
   <div id="lastScore"></div>
   <div class="row" style="margin-bottom:8px">
     <button class="btn big" id="btnHold" style="flex:1.2">Giữ điểm</button>
@@ -207,6 +224,7 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
   </div>
   <div class="row">
     <button class="btn ghost" id="btnCam">Mở camera</button>
+    <button class="btn ghost" id="btnTorch" style="display:none">Bật đèn pin</button>
     <button class="btn ghost" id="btnUpload">Tải ảnh phiếu</button>
   </div>
   <input type="file" id="sheetFile" accept="image/*" hidden>
@@ -437,7 +455,7 @@ function renderSetup() {
   $('essayMax').value = state.essayMax;
   for (var i = 0; i < 4; i++) $('sp2_' + (i + 1)).value = state.scoreP2[i];
   $('speed').value = state.speed;
-  $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu';
+  $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu · lấy ' + voteFrames() + ' khung bỏ phiếu';
   $('showResult').checked = !!state.showResult;
   $('autoCapture').checked = !!state.autoCapture;
   $('speak').checked = !!state.speak;
@@ -449,7 +467,7 @@ function renderSetup() {
   if (!t.bubbles || !t.bubbles.length) w.push('Mẫu này chưa có dữ liệu hiệu chuẩn (templates.js)');
   $('structWarn').textContent = w.join('. ');
   renderTplList(); renderKeys(); renderScan(); renderResults();
-  $('camWrap').style.aspectRatio = String(Math.max(0.55, Math.min(2.4, t.aspect || 1.4)));
+  applyScanConfig();
 }
 function renderTplList() {
   var html = '';
@@ -501,7 +519,7 @@ function bindSetup() {
   })(i);
   $('speed').oninput = function () {
     state.speed = Number(this.value);
-    $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu'; save();
+    $('speedVal').textContent = fmt(state.speed) + ' giây/phiếu · lấy ' + voteFrames() + ' khung bỏ phiếu'; save();
   };
   $('showResult').onchange = function () { state.showResult = this.checked; save(); renderScan(); };
   $('autoCapture').onchange = function () { state.autoCapture = this.checked; save(); };
@@ -841,9 +859,206 @@ function readAnswerFile(file) {
   });
 }
 /* ---------- Chấm: camera + vừa chấm vừa xem điểm ---------- */
+
+/* ---------- Chấm: camera + vừa chấm vừa xem điểm ----------
+   Mỗi mẫu phiếu có hướng chấm riêng: mẫu ngang xoay phiếu 90 độ, mã đề lên trên
+   (phiếu lấp đầy khung dọc điện thoại như app QM); mẫu dọc A4 để thẳng.
+   4 khung góc cố định theo tỉ lệ mẫu: giáo viên chỉ đưa 4 ô vuông đen vào 4 khung,
+   app tự dò mốc trong vùng từng khung và hít neo vào tâm mốc (xanh = đã neo).
+   Kéo tay 4 nút neo chỉ là dự phòng khi tự neo không được. */
 var camStream = null, detectTimer = null, lastQuad = null, stableCount = 0;
-var lastCaptureAt = 0, needRearm = false, capturing = false;
+var lastCaptureAt = 0, needRearm = false, capturing = false, missingCount = 0;
+var lastFingerprint = '', lastFingerprintAt = 0, torchOn = false;
 var hiddenCanvas = document.createElement('canvas');
+var ANCHOR_KEY = 'cham-trac-nghiem-anchors-v1';
+var anchors = null, anchorsManual = false, autoQuadSheet = null, autoQuadAt = 0;
+
+function isLandscapeTpl(t) { return t.orientation === 'landscape' || (t.aspect || 1) > 1.15; }
+function defaultAnchors() {
+  return { tl: { x: 0.09, y: 0.07 }, tr: { x: 0.91, y: 0.07 },
+           bl: { x: 0.09, y: 0.93 }, br: { x: 0.91, y: 0.93 } };
+}
+function loadAnchors() {
+  anchors = defaultAnchors(); anchorsManual = false;
+  try {
+    var saved = JSON.parse(localStorage.getItem(ANCHOR_KEY) || '{}');
+    var rec = saved[state.templateId];
+    if (rec && rec.anchors) { anchors = rec.anchors; anchorsManual = !!rec.manual; }
+  } catch (e) {}
+  drawAnchors(null);
+}
+function saveAnchors() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(ANCHOR_KEY) || '{}');
+    saved[state.templateId] = { anchors: anchors, manual: anchorsManual };
+    localStorage.setItem(ANCHOR_KEY, JSON.stringify(saved));
+  } catch (e) {}
+}
+function drawAnchors(okCorners) {
+  if (!anchors) anchors = defaultAnchors();
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    var a = anchors[k];
+    document.querySelectorAll('[data-anchor="' + k + '"],[data-corner="' + k + '"]').forEach(function (el) {
+      el.style.left = (a.x * 100) + '%'; el.style.top = (a.y * 100) + '%';
+      el.classList.toggle('ok', !!(okCorners && okCorners[k]));
+    });
+  });
+}
+function applyScanConfig() {
+  var t = tpl(), land = isLandscapeTpl(t);
+  var dispAspect = land ? 1 / (t.aspect || 2) : (t.aspect || 0.71);
+  $('camWrap').style.aspectRatio = String(Math.max(0.34, Math.min(1.6, dispAspect)));
+  $('scanThumb').src = 'thumbs/' + t.id + '.jpg';
+  $('scanThumb').style.transform = land ? 'rotate(90deg)' : '';
+  $('rotArrow').textContent = land ? '⟳' : '↑';
+  $('scanHintText').textContent = t.scanGuide ||
+    (land ? 'Xoay phiếu 90 độ, mã đề lên trên' : 'Để phiếu thẳng, đưa 4 ô vuông đen vào 4 khung góc');
+  loadAnchors();
+  stableCount = 0; lastQuad = null; autoQuadSheet = null;
+}
+$('btnResetAnchors').onclick = function () {
+  anchors = defaultAnchors(); anchorsManual = false; saveAnchors(); drawAnchors(null);
+  toast('Đã đặt lại neo về mặc định.');
+};
+// Kéo neo bằng ngón tay (dự phòng), không cuộn trang; gần mốc tự bắt thì hít vào tâm mốc.
+document.querySelectorAll('[data-anchor]').forEach(function (el) {
+  el.addEventListener('pointerdown', function (ev) {
+    ev.preventDefault();
+    el.setPointerCapture(ev.pointerId);
+    var key = el.getAttribute('data-anchor');
+    function move(e2) {
+      var rect = $('camWrap').getBoundingClientRect();
+      var x = Math.max(0.02, Math.min(0.98, (e2.clientX - rect.left) / rect.width));
+      var y = Math.max(0.02, Math.min(0.98, (e2.clientY - rect.top) / rect.height));
+      anchors[key] = { x: x, y: y }; anchorsManual = true;
+      drawAnchors(null);
+    }
+    function up(e2) {
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerup', up);
+      el.removeEventListener('pointercancel', up);
+      // Hít vào mốc tự bắt nếu kéo tới gần
+      if (autoQuadSheet && Date.now() - autoQuadAt < 4000) {
+        var disp = sheetQuadToDisplay(autoQuadSheet);
+        var d = Math.hypot(disp[key].x - anchors[key].x, disp[key].y - anchors[key].y);
+        if (d < 0.09) { anchors[key] = disp[key]; drawAnchors({ tl: 1, tr: 1, bl: 1, br: 1 }); }
+      }
+      saveAnchors();
+    }
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+  });
+});
+// Chuyển đổi toạ độ chuẩn hoá: màn hình (phiếu đã xoay) <-> hệ mẫu (phiếu nằm ngang gốc).
+// Mẫu ngang cầm dọc mã đề lên trên = phiếu xoay thuận 90 độ; khôi phục bằng xoay ngược 90 độ.
+function displayToSheet(p) {
+  return isLandscapeTpl(tpl()) ? { x: p.y, y: 1 - p.x } : { x: p.x, y: p.y };
+}
+function sheetToDisplay(p) {
+  return isLandscapeTpl(tpl()) ? { x: 1 - p.y, y: p.x } : { x: p.x, y: p.y };
+}
+function sheetQuadToDisplay(quad) {
+  // quad ở hệ mẫu (pixel ảnh đã xoay về gốc), chuẩn hoá theo kích thước ảnh hệ mẫu
+  var out = {};
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    out[k] = sheetToDisplay({ x: quad[k].x / quad._w, y: quad[k].y / quad._h });
+  });
+  // Góc hệ mẫu tl nằm ở góc nào trên màn hình thì neo góc đó nhận vị trí tương ứng
+  if (!isLandscapeTpl(tpl())) return out;
+  return { tl: out.bl, tr: out.tl, bl: out.br, br: out.tr };
+}
+function frameToSheet(g) {
+  return isLandscapeTpl(tpl()) ? OMR.rotateGray(g.gray, g.w, g.h, -90) : g;
+}
+function anchorQuadSheet(w, h) {
+  // Neo tay (màn hình) -> tứ giác pixel trong hệ mẫu
+  var map = isLandscapeTpl(tpl())
+    ? { tl: anchors.tr, tr: anchors.br, bl: anchors.tl, br: anchors.bl }
+    : anchors;
+  var quad = {};
+  ['tl', 'tr', 'bl', 'br'].forEach(function (k) {
+    var p = displayToSheet(map[k]);
+    quad[k] = { x: p.x * w, y: p.y * h };
+  });
+  return quad;
+}
+function cornerZones() {
+  // Vùng tìm mốc từng góc trong hệ mẫu: rộng, tha thứ lệch tay
+  return {
+    tl: { x0: 0, x1: 0.34, y0: 0, y1: 0.34 }, tr: { x0: 0.66, x1: 1, y0: 0, y1: 0.34 },
+    bl: { x0: 0, x1: 0.34, y0: 0.66, y1: 1 }, br: { x0: 0.66, x1: 1, y0: 0.66, y1: 1 }
+  };
+}
+function qualityReasonText(read) {
+  if (!read || !read.ok) return 'Chưa thấy đủ 4 ô vuông đen ở 4 góc phiếu.';
+  var rs = (read.quality && read.quality.reasons) || [];
+  if (rs.indexOf('code') >= 0) return 'Chưa đọc được mã đề — đưa phiếu ngay ngắn, đủ sáng hơn.';
+  if (rs.indexOf('outline') >= 0 || rs.indexOf('block-markers') >= 0 || rs.indexOf('aspect') >= 0) {
+    return 'Phiếu chưa khớp khung — đưa 4 ô vuông đen vào 4 khung góc.';
+  }
+  if (rs.indexOf('few-answers') >= 0) return 'Chưa thấy ô tô rõ — giữ phiếu yên, đủ sáng.';
+  if (rs.indexOf('many-flags') >= 0) return 'Nhiều ô mờ/nghi ngờ — giữ phiếu yên, đủ sáng.';
+  return 'Chưa đủ rõ để chấm — giữ phiếu yên trong khung.';
+}
+function saveRead(read) {
+  var t = tpl();
+  var code = read.code || (t.codeDigits ? '' : '000');
+  var r = {
+    id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+    time: new Date().toISOString(),
+    templateId: t.id, aspect: t.aspect,
+    sbd: state.scanSbd ? read.sbd : '',
+    code: code, essay: 0,
+    img: warpedThumb(read.warped),
+    read: {
+      p1: read.p1.map(function (x) { return x.choice; }),
+      p2: read.p2.map(function (x) { return x.answers; }),
+      p3: read.p3.map(function (x) { return x.text; }),
+      p3cols: read.p3.map(function (x) { return x.cols; }),
+      flags: read.flags,
+      bubbles: read.bubbleStates.map(function (b) {
+        return { f: b.f, q: b.q, sub: b.sub, val: b.val,
+          x: Math.round(b.x * 10000) / 10000, y: Math.round(b.y * 10000) / 10000,
+          r: b.r, fill: Math.round(b.fill * 100) / 100, state: b.state };
+      })
+    },
+    score: null
+  };
+  rescore(r);
+  state.results.unshift(r);
+  reviewId = r.id;
+  lastFingerprint = OMR.fingerprint(read); lastFingerprintAt = Date.now();
+  save(); renderScan(); renderResults(); renderReview();
+  beep(!!r.score);
+  speakScore(r);
+  if (!r.score) toast('Mã đề ' + (r.code || '?') + ' chưa có đáp án — đã lưu phiếu chờ gán đáp án.');
+  return r;
+}
+// Lưu có cổng chất lượng + chống trùng. manual=true khi thầy chủ động bấm/tải ảnh:
+// chưa đạt thì hỏi rõ trước khi lưu, không lưu lặng lẽ.
+function processRead(read, manual) {
+  if (!read || !read.ok) {
+    if (manual) { toast(qualityReasonText(read)); beep(false); }
+    return null;
+  }
+  var dup = OMR.isDuplicate(read, lastFingerprint, lastFingerprintAt, Date.now(), 120000);
+  if (dup && !manual) { setCamStatus('Phiếu này vừa chấm rồi — đưa phiếu tiếp theo vào', true); return null; }
+  var pass = read.quality && read.quality.pass;
+  if (pass && !dup) return saveRead(read);
+  if (!manual) { setCamStatus(qualityReasonText(read), false); return null; }
+  var msg = dup
+    ? 'Phiếu này vừa chấm rồi (mã đề ' + (read.code || '000') + ', lựa chọn giống hệt). Vẫn lưu thêm một phiếu nữa?'
+    : qualityReasonText(read) + ' Mã đề đọc được: ' + (read.code || '(không có)') +
+      '. Vẫn lưu phiếu này để rà soát tay?';
+  confirmBox('Chưa đủ chắc chắn', msg, function () { saveRead(read); });
+  return null;
+}
+function processGray(gray, w, h, manual) {
+  var t = tpl();
+  var read = OMR.readSheetAuto(gray, w, h, t, { n1: state.n1, n2: state.n2, n3: state.n3 });
+  return processRead(read, manual);
+}
 
 function grayFromSource(src, srcW, srcH, maxW) {
   var scale = Math.min(1, maxW / srcW);
@@ -909,40 +1124,6 @@ function warpedThumb(warped) {
   ctx.drawImage(full, 0, 0, w, h);
   return c.toDataURL('image/jpeg', 0.72);
 }
-function processGray(gray, w, h) {
-  var t = tpl();
-  var read = OMR.readSheet(gray, w, h, t, { n1: state.n1, n2: state.n2, n3: state.n3 });
-  if (!read.ok) { toast(read.error); beep(false); return null; }
-  var r = {
-    id: Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-    time: new Date().toISOString(),
-    templateId: t.id, aspect: t.aspect,
-    sbd: state.scanSbd ? read.sbd : '',
-    code: read.code, essay: 0,
-    img: warpedThumb(read.warped),
-    read: {
-      p1: read.p1.map(function (x) { return x.choice; }),
-      p2: read.p2.map(function (x) { return x.answers; }),
-      p3: read.p3.map(function (x) { return x.text; }),
-      p3cols: read.p3.map(function (x) { return x.cols; }),
-      flags: read.flags,
-      bubbles: read.bubbleStates.map(function (b) {
-        return { f: b.f, q: b.q, sub: b.sub, val: b.val,
-          x: Math.round(b.x * 10000) / 10000, y: Math.round(b.y * 10000) / 10000,
-          r: b.r, fill: Math.round(b.fill * 100) / 100, state: b.state };
-      })
-    },
-    score: null
-  };
-  rescore(r);
-  state.results.unshift(r);
-  reviewId = r.id;
-  save(); renderScan(); renderResults(); renderReview();
-  beep(!!r.score);
-  speakScore(r);
-  if (!r.score) toast('Mã đề ' + (r.code || '?') + ' chưa có đáp án — đã lưu phiếu chờ gán đáp án.');
-  return r;
-}
 function lastResult() { return state.results[0] || null; }
 function renderScan() {
   $('headCount').textContent = state.results.length ? state.results.length + ' phiếu' : '';
@@ -1007,46 +1188,115 @@ function quadMoved(a, b, w, h) {
   });
   return sum / 4;
 }
-function captureFromVideo() {
+function readCurrentFrame(maxW) {
+  var v = $('camVideo'), t = tpl();
+  var g = grayFromSource(v, v.videoWidth, v.videoHeight, maxW || 1800);
+  var sheet = frameToSheet(g);
+  var quad = OMR.findMarkers(sheet.gray, sheet.w, sheet.h, { aspect: t.aspect, zones: cornerZones() });
+  var opts = { n1: state.n1, n2: state.n2, n3: state.n3 };
+  if (quad) {
+    autoQuadSheet = quad; autoQuadSheet._w = sheet.w; autoQuadSheet._h = sheet.h; autoQuadAt = Date.now();
+    opts.quad = quad;
+  } else if (anchorsManual) {
+    opts.quad = anchorQuadSheet(sheet.w, sheet.h);
+  }
+  return OMR.readSheet(sheet.gray, sheet.w, sheet.h, t, opts);
+}
+// Số khung bỏ phiếu theo tốc độ chấm: chậm = nhiều khung, chính xác cao (như UnT).
+function voteFrames() {
+  var s = Number(state.speed) || 1;
+  return s <= 0.5 ? 1 : s <= 1 ? 2 : s <= 1.5 ? 3 : s <= 2 ? 4 : 5;
+}
+function captureFromVideo(manual) {
   var v = $('camVideo');
   if (!v.videoWidth || capturing) return;
   capturing = true;
-  try {
-    var g = grayFromSource(v, v.videoWidth, v.videoHeight, 1800);
-    var r = processGray(g.gray, g.w, g.h);
-    if (r) { lastCaptureAt = Date.now(); needRearm = true; stableCount = 0; }
-  } finally { capturing = false; }
+  var frames = manual ? 1 : voteFrames();
+  var reads = [];
+  function step(i) {
+    try { reads.push(readCurrentFrame(1800)); } catch (e) {}
+    if (i + 1 < frames) { setTimeout(function () { step(i + 1); }, 180); return; }
+    capturing = false;
+    // Bỏ phiếu: chỉ lưu khi đa số khung cùng mã đề + vân tay lựa chọn khớp nhau.
+    var good = reads.filter(function (r) { return r && r.ok && r.quality && r.quality.pass; });
+    var chosen = null;
+    if (frames === 1) {
+      chosen = reads[0] || null;
+    } else if (good.length >= Math.ceil(frames / 2)) {
+      var counts = {};
+      good.forEach(function (r) {
+        var fp = OMR.fingerprint(r);
+        counts[fp] = (counts[fp] || 0) + 1;
+        if (!chosen || counts[fp] > counts[OMR.fingerprint(chosen)]) chosen = r;
+      });
+      if (counts[OMR.fingerprint(chosen)] < Math.ceil(frames / 2)) chosen = null;
+    }
+    if (chosen) {
+      var saved = processRead(chosen, manual);
+      if (saved) { lastCaptureAt = Date.now(); needRearm = true; stableCount = 0; missingCount = 0; }
+    } else if (manual) {
+      processRead(reads[0] || null, true);
+    } else {
+      setCamStatus(qualityReasonText(reads[reads.length - 1]), false);
+      stableCount = 0;
+    }
+  }
+  step(0);
 }
 function detectLoop() {
   var v = $('camVideo');
-  if (!camStream || !v.videoWidth) return;
+  if (!camStream || !v.videoWidth || capturing) return;
   if (held) { setCamStatus('Đang giữ điểm — bấm Quét tiếp để chấm phiếu sau', false); return; }
+  var t = tpl();
   var g = grayFromSource(v, v.videoWidth, v.videoHeight, 900);
-  var quad = OMR.findMarkers(g.gray, g.w, g.h);
+  var sheet = frameToSheet(g);
+  var quad = OMR.findMarkers(sheet.gray, sheet.w, sheet.h, { aspect: t.aspect, zones: cornerZones() });
   if (!quad) {
-    stableCount = 0; lastQuad = null; needRearm = false;
-    setCamStatus('Đưa phiếu vào khung, thấy đủ 4 ô vuông góc', false);
+    stableCount = 0; lastQuad = null; autoQuadSheet = null;
+    drawAnchors(null);
+    missingCount++;
+    if (missingCount >= 2) needRearm = false; // phiếu đã rời khung mới cho chấm tiếp
+    setCamStatus(anchorsManual
+      ? 'Neo tay sẵn sàng — bấm Chụp chấm'
+      : 'Đưa 4 ô vuông đen vào 4 khung góc', false);
     return;
   }
-  if (needRearm) {
-    if (quadMoved(quad, lastQuad, g.w, g.h) > 0.05) needRearm = false;
-    else { setCamStatus('Đã chấm — đưa phiếu tiếp theo vào', true); lastQuad = quad; return; }
+  missingCount = 0;
+  autoQuadSheet = quad; autoQuadSheet._w = sheet.w; autoQuadSheet._h = sheet.h; autoQuadAt = Date.now();
+  if (!anchorsManual) {
+    anchors = sheetQuadToDisplay(quad); // neo tự hít vào tâm mốc
   }
-  if (lastQuad && quadMoved(quad, lastQuad, g.w, g.h) < 0.012) stableCount++;
+  drawAnchors({ tl: 1, tr: 1, bl: 1, br: 1 });
+  if (needRearm) {
+    setCamStatus('Đã chấm — nhấc phiếu ra, đưa phiếu tiếp theo vào', true);
+    lastQuad = quad;
+    return;
+  }
+  if (lastQuad && quadMoved(quad, lastQuad, sheet.w, sheet.h) < 0.012) stableCount++;
   else stableCount = 1;
   lastQuad = quad;
-  setCamStatus('Đã thấy phiếu' + (state.autoCapture ? ' — giữ yên…' : ' — bấm Chụp chấm'), true);
+  setCamStatus('Đã neo đủ 4 góc' + (state.autoCapture ? ' — giữ yên…' : ' — bấm Chụp chấm'), true);
   if (state.autoCapture && stableCount >= 3 &&
       Date.now() - lastCaptureAt >= state.speed * 1000) {
-    captureFromVideo();
+    captureFromVideo(false);
   }
+}
+function updateTorchButton() {
+  var btn = $('btnTorch');
+  if (!btn) return;
+  var track = camStream && camStream.getVideoTracks()[0];
+  var caps = track && track.getCapabilities ? track.getCapabilities() : null;
+  btn.style.display = caps && caps.torch ? '' : 'none';
+  btn.textContent = torchOn ? 'Tắt đèn pin' : 'Bật đèn pin';
 }
 $('btnCam').onclick = function () {
   if (camStream) {
     clearInterval(detectTimer); detectTimer = null;
     camStream.getTracks().forEach(function (t) { t.stop(); }); camStream = null;
+    torchOn = false; updateTorchButton();
     $('camVideo').srcObject = null; $('btnCam').textContent = 'Mở camera';
     setCamStatus('Chưa mở camera', false);
+    drawAnchors(null);
     return;
   }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -1059,13 +1309,22 @@ $('btnCam').onclick = function () {
     camStream = stream;
     var v = $('camVideo'); v.srcObject = stream; v.play();
     $('btnCam').textContent = 'Tắt camera';
-    setCamStatus('Đưa phiếu vào khung', false);
+    setCamStatus('Đưa 4 ô vuông đen vào 4 khung góc', false);
+    updateTorchButton();
     detectTimer = setInterval(detectLoop, 300);
   }).catch(function () { toast('Không mở được camera. Kiểm tra quyền camera của trình duyệt.'); });
 };
+$('btnTorch').onclick = function () {
+  var track = camStream && camStream.getVideoTracks()[0];
+  if (!track) return;
+  torchOn = !torchOn;
+  track.applyConstraints({ advanced: [{ torch: torchOn }] })
+    .then(updateTorchButton)
+    .catch(function () { torchOn = false; updateTorchButton(); toast('Máy này không bật được đèn pin.'); });
+};
 $('btnCapture').onclick = function () {
   if (!camStream) { toast('Mở camera trước, hoặc tải ảnh phiếu.'); return; }
-  needRearm = false; captureFromVideo();
+  captureFromVideo(true);
 };
 $('btnUpload').onclick = function () { $('sheetFile').click(); };
 $('sheetFile').onchange = function () {
@@ -1073,9 +1332,10 @@ $('sheetFile').onchange = function () {
   if (!file) return;
   createImageBitmap(file).then(function (bmp) {
     var g = grayFromSource(bmp, bmp.width, bmp.height, 2000);
-    processGray(g.gray, g.w, g.h);
+    processGray(g.gray, g.w, g.h, true);
   }).catch(function () { toast('Không đọc được ảnh phiếu.'); });
 };
+
 
 /* ---------- Rà soát ---------- */
 function currentReview() {
