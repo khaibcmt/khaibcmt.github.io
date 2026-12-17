@@ -110,6 +110,8 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
 .reviewWrap{position:relative;width:100%}
 .reviewWrap img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}
 .reviewWrap canvas{position:absolute;inset:0;width:100%;height:100%}
+.evidenceImg{width:100%;display:block;border:1px solid var(--line);border-radius:10px;background:#fff}
+#evidenceModal .box{max-width:760px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:none;align-items:center;justify-content:center;padding:18px}
 .modal.open{display:flex}
 .modal .box{background:#fff;border-radius:16px;padding:18px;max-width:440px;width:100%;max-height:90vh;overflow:auto}
@@ -213,6 +215,7 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     <button class="btn ghost" id="btnPasteQr" style="width:100%;margin-top:8px">Nạp đáp án đã dán</button>
     <p class="hint" id="keyMsg"></p>
   </div>
+  <p class="hint" style="text-align:center">Bản V1.1 · 09:11</p>
 </section>
 
 <!-- ===== CHẤM ===== -->
@@ -265,6 +268,8 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
       <div><label class="lbl">Điểm tự luận</label><input type="number" id="rvEssay" step="0.25" min="0"></div>
     </div>
     <div id="rvInfo" style="margin-top:10px"></div>
+    <button class="btn big" id="btnEvidenceReview" style="margin-top:10px">Xem / tải ảnh minh chứng có điểm trên phiếu</button>
+    <p class="hint">Ảnh minh chứng ghi điểm từng phần, tổng điểm và khoanh đúng/sai ngay trên phiếu như QM2025.</p>
     <button class="btn danger" id="btnDeleteReview" style="width:100%;margin-top:10px">Xoá phiếu này</button>
   </div>
 </section>
@@ -306,6 +311,16 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
   <div class="keyFoot">
     <button class="btn ghost" id="keyCancel">Huỷ</button>
     <button class="btn" id="keySave">Lưu</button>
+  </div>
+</div></div>
+
+<div class="modal" id="evidenceModal"><div class="box">
+  <h3>Ảnh phiếu minh chứng</h3>
+  <img class="evidenceImg" id="evidenceImg" alt="Ảnh phiếu đã ghi điểm minh chứng">
+  <p class="hint">Trên iPhone có thể nhấn giữ ảnh để lưu vào Ảnh, hoặc bấm Tải ảnh.</p>
+  <div class="row" style="margin-top:12px">
+    <button class="btn ghost" id="evidenceClose">Đóng</button>
+    <button class="btn" id="evidenceDownload">Tải ảnh</button>
   </div>
 </div></div>
 
@@ -1504,6 +1519,97 @@ function chosenVal(r, b) {
   if (b.f === 'sbd') return (r.sbd || '')[b.q - 1] || null;
   return null;
 }
+
+/* ---------- Ảnh minh chứng: ghi điểm + khoanh đúng/sai lên ảnh phiếu ----------
+   Màn hình chấm giữ nguyên điểm to + nút Tiếp tục; điểm trên phiếu chỉ nằm
+   trong ảnh minh chứng xem/tải ở Rà soát và Kết quả. Ảnh tạo từ ảnh phiếu
+   đã nắn + toạ độ ô + điểm hiện tại nên sửa rà soát xong ảnh tự đúng theo. */
+/*__EVIDENCE_START__*/
+function fmt2(v) { return (Number(v) || 0).toFixed(2); }
+function evidenceLines(r, cfg) {
+  cfg = cfg || state;
+  if (!r.score) return ['Ma de ' + (r.code || '?') + ' - Chua co dap an', 'Diem: chua cham'];
+  var seg = [];
+  if (cfg.n1) seg.push('P1: ' + r.score.correctP1 + '/' + cfg.n1 + ' = ' + fmt2(r.score.scoreP1));
+  if (cfg.n2) {
+    var per = (r.score.detailP2 || []).map(function (d) { return d.correctCount + '/4'; }).join('; ');
+    seg.push('P2: ' + (per || (r.score.correctIdeasP2 + '/' + (cfg.n2 * 4))) + ' = ' + fmt2(r.score.scoreP2));
+  }
+  if (cfg.n3) seg.push('P3: ' + r.score.correctP3 + '/' + cfg.n3 + ' = ' + fmt2(r.score.scoreP3));
+  if (r.essay) seg.push('Tu luan = ' + fmt2(r.essay));
+  seg.push('Tong: ' + fmt2(r.score.total));
+  if (seg.length <= 2) return [seg.join(' | ')];
+  return [seg.slice(0, 2).join(' | '), seg.slice(2).join(' | ')];
+}
+/*__EVIDENCE_END__*/
+function evidenceFileName(r) {
+  var parts = ['minh-chung'];
+  if (r.sbd) parts.push('SBD' + r.sbd);
+  parts.push('ma' + (r.code || 'chua-co'));
+  if (r.score) parts.push('diem' + fmt2(r.score.total));
+  return parts.join('_').replace(/[^\w.-]+/g, '-') + '.jpg';
+}
+function makeEvidenceImage(r, cb) {
+  if (!r || !r.img) { cb(null); return; }
+  var img = new Image();
+  img.onload = function () {
+    var W = img.naturalWidth || 760, H = img.naturalHeight || Math.round(W / (r.aspect || 1.4));
+    var lines = evidenceLines(r);
+    var font = Math.max(17, Math.round(W * 0.027));
+    var lineH = Math.round(font * 1.3), pad = Math.round(font * 0.45);
+    var headerH = lines.length * lineH + pad * 2;
+    var c = document.createElement('canvas'); c.width = W; c.height = H + headerH;
+    var ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H + headerH);
+    ctx.fillStyle = '#e00000'; ctx.font = '700 ' + font + 'px Arial, sans-serif';
+    ctx.textBaseline = 'top';
+    lines.forEach(function (line, i) { ctx.fillText(line, pad, pad + i * lineH, W - pad * 2); });
+    ctx.drawImage(img, 0, headerH, W, H);
+    ctx.lineWidth = Math.max(2, W * 0.0035);
+    (r.read.bubbles || []).forEach(function (b) {
+      var chosen = chosenVal(r, b) === b.val;
+      var flagged = b.state === 'faint' || b.state === 'multi';
+      var exp = expectedVal(r, b);
+      var color = null;
+      if (exp != null && b.val === exp) color = chosen ? '#00a000' : '#e00000';
+      else if (exp == null && chosen) color = (b.f === 'code' || b.f === 'sbd') ? '#00a000' : '#2563eb';
+      else if (flagged && chosen) color = '#d97706';
+      if (!color) return;
+      ctx.strokeStyle = color;
+      ctx.beginPath();
+      ctx.arc(b.x * W, headerH + b.y * H, Math.max(5, b.r * W * 1.25), 0, Math.PI * 2);
+      ctx.stroke();
+      if (flagged && chosen && exp != null && b.val === exp) {
+        ctx.strokeStyle = '#d97706';
+        ctx.beginPath();
+        ctx.arc(b.x * W, headerH + b.y * H, Math.max(7, b.r * W * 1.55), 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    });
+    cb(c.toDataURL('image/jpeg', 0.88));
+  };
+  img.onerror = function () { cb(null); };
+  img.src = r.img;
+}
+var evidenceCurrent = null, evidenceDataUrl = null;
+function showEvidence(r) {
+  if (!r || !r.img) { toast('Phiếu này không còn ảnh lưu để tạo minh chứng.'); return; }
+  makeEvidenceImage(r, function (url) {
+    if (!url) { toast('Không tạo được ảnh minh chứng.'); return; }
+    evidenceCurrent = r; evidenceDataUrl = url;
+    $('evidenceImg').src = url;
+    $('evidenceModal').classList.add('open');
+  });
+}
+$('evidenceClose').onclick = function () { $('evidenceModal').classList.remove('open'); };
+$('evidenceDownload').onclick = function () {
+  if (!evidenceCurrent || !evidenceDataUrl) return;
+  var a = document.createElement('a');
+  a.href = evidenceDataUrl; a.download = evidenceFileName(evidenceCurrent);
+  document.body.appendChild(a); a.click(); a.remove();
+};
+$('btnEvidenceReview').onclick = function () { showEvidence(currentReview()); };
+
 function renderReview() {
   var sel = $('reviewSelect');
   sel.innerHTML = state.results.map(function (r) {
@@ -1617,9 +1723,14 @@ function renderResults() {
       (r.score ? fmt(r.score.total) : 'chờ đáp án') + '</b></td><td>' +
       (r.score ? fmt(r.score.scoreP1) : '') + '</td><td>' + (r.score ? fmt(r.score.scoreP2) : '') +
       '</td><td>' + (r.score ? fmt(r.score.scoreP3) : '') + '</td><td>' + fmt(r.essay || 0) +
-      '</td><td><button class="btn small danger" data-del="' + r.id + '">Xoá</button></td></tr>';
+      '</td><td><button class="btn small" data-evidence="' + r.id + '">Ảnh minh chứng</button> <button class="btn small danger" data-del="' + r.id + '">Xoá</button></td></tr>';
   });
   $('resultTable').innerHTML = state.results.length ? html : '<tr><td>Chưa có phiếu nào.</td></tr>';
+  Array.prototype.forEach.call($('resultTable').querySelectorAll('[data-evidence]'), function (b) {
+    b.onclick = function () {
+      showEvidence(state.results.find(function (x) { return x.id === b.getAttribute('data-evidence'); }));
+    };
+  });
   Array.prototype.forEach.call($('resultTable').querySelectorAll('[data-del]'), function (b) {
     b.onclick = function () {
       state.results = state.results.filter(function (x) { return x.id !== b.getAttribute('data-del'); });
