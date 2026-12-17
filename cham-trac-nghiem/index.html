@@ -218,7 +218,7 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     <button class="btn ghost" id="btnPasteQr" style="width:100%;margin-top:8px">Nạp đáp án đã dán</button>
     <p class="hint" id="keyMsg"></p>
   </div>
-  <p class="hint" style="text-align:center">Bản V1.2 · 09:15</p>
+  <p class="hint" style="text-align:center">Bản V1.3 · 09:37</p>
 </section>
 
 <!-- ===== CHẤM ===== -->
@@ -286,7 +286,12 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     <button class="btn big" id="btnCsv" style="margin-top:12px">Xuất CSV (mở bằng Excel)</button>
     <button class="btn ghost" id="btnClearAll" style="width:100%;margin-top:8px">Xoá toàn bộ kết quả</button>
   </div>
-  <div class="card"><h2>Phổ điểm</h2><div id="histogram"></div></div>
+  <div class="card"><h2>Bài đã chấm</h2>
+<div class="row"><button class="btn ghost" id="btnSelectAll">Chọn tất cả</button><button class="btn ghost" id="btnShareSel">Chia sẻ</button></div>
+<div id="gradedList" style="margin-top:10px"></div>
+<div class="row" style="margin-top:10px"><button class="btn" id="btnPdfSel">Nối tất cả vào PDF</button><button class="btn" id="btnZipSel">Đóng gói ZIP</button></div>
+<button class="btn danger" id="btnDelSel" style="width:100%;margin-top:8px">Xoá bài đã chọn</button></div>
+<div class="card"><h2>Phổ điểm</h2><div id="histogram"></div></div>
   <div class="card"><h2>Tỉ lệ đúng từng câu Phần I</h2><div id="perQuestion"></div></div>
 </section>
 </main>
@@ -1831,6 +1836,199 @@ bindSetup();
 rescoreAll();
 renderSetup();
 renderReview();
+</script>
+
+<style>
+body.home header,body.home nav.tabs,body.home main{display:none}
+#homeScreen{display:none;min-height:100dvh;background:linear-gradient(180deg,#d8cfc2,#efe9df);padding:56px 22px 30px}
+body.home #homeScreen{display:block}
+#homeScreen h1{text-align:center;color:#1d9db8;font-size:34px;margin:0;font-weight:500}
+#homeScreen .sub{text-align:center;font-size:20px;margin:14px 0 26px}
+.menuBtn{display:flex;align-items:center;gap:18px;width:100%;background:#fff;border:none;border-radius:14px;padding:24px 20px;margin-bottom:18px;font-size:23px;color:#9a7b4f;text-align:left;box-shadow:0 2px 8px rgba(0,0,0,.06);cursor:pointer}
+.menuBtn .ic{color:#1d9db8;font-size:28px;width:36px;text-align:center}
+.menuBtn .chev{margin-left:auto;color:#aaa}
+#homeScreen .pro{text-align:center;margin-top:36px}.pro span{border:2px solid #f5c400;color:#f5c400;font-weight:900;border-radius:8px;padding:2px 14px;font-size:24px;background:#fff}
+#homeScreen .contact{text-align:center;color:#1d9db8;font-size:20px;margin-top:16px}
+.panelScreen{display:none;position:fixed;inset:0;z-index:40;background:#e9edf1;overflow:auto;padding:0 12px 40px}
+.panelScreen.open{display:block}
+.panelTop{position:sticky;top:0;background:#d8cfc2;margin:0 -12px 14px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center}
+.panelTop button{background:none;border:none;color:#0b7fab;font-size:18px;cursor:pointer}
+.panelTop h2{flex:1;text-align:center;margin:0;font-size:20px}
+.sessCard,.gradedCard{background:#fff;border-radius:14px;padding:16px;margin-bottom:12px}
+.sessCard h3{margin:0 0 8px;font-size:21px}.sessCard p{margin:5px 0;font-size:16px}
+.gradedCard{display:flex;gap:12px;align-items:center}
+.gradedCard img{width:46%;border:1px solid #ddd;border-radius:6px}
+.gradedCard .meta{flex:1;text-align:right;font-size:17px;line-height:1.5}
+.gradedCard input{width:24px;height:24px}
+.fab{position:fixed;right:20px;bottom:26px;width:62px;height:62px;border-radius:50%;border:none;background:#0b6e4f;color:#fff;font-size:34px;z-index:41;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+</style>
+<div id="homeScreen">
+<h1>Chấm thi QM 2025</h1><div class="sub">Chấm đề cấu trúc 3 phần</div>
+<button class="menuBtn" data-menu="sessions"><span class="ic">▦</span>Danh sách chấm<span class="chev">›</span></button>
+<button class="menuBtn" data-menu="sheets"><span class="ic">▤</span>Tải phiếu trả lời<span class="chev">›</span></button>
+<button class="menuBtn" data-menu="settings"><span class="ic">⚙</span>Cài đặt<span class="chev">›</span></button>
+<button class="menuBtn" data-menu="account"><span class="ic">♟</span>Tài khoản<span class="chev">›</span></button>
+<button class="menuBtn" data-menu="classes"><span class="ic">♟♟</span>Lớp học<span class="chev">›</span></button>
+<div class="pro"><span>PRO</span></div><div class="contact">Bản V1.3 · 09:37</div>
+</div>
+<div class="panelScreen" id="panel-sessions"><div class="panelTop"><button data-back>‹ Quay lại</button><h2>Danh sách chấm</h2><button id="btnNewSession" style="font-size:30px">+</button></div><div id="sessionList"></div></div>
+<div class="panelScreen" id="panel-sheets"><div class="panelTop"><button data-back>‹ Quay lại</button><h2>Tải phiếu trả lời</h2><span style="width:70px"></span></div><div id="sheetList"></div></div>
+<div class="panelScreen" id="panel-settings"><div class="panelTop"><button data-back>‹ Quay lại</button><h2>Cài đặt</h2><span style="width:70px"></span></div>
+<div class="card"><h2>Cài đặt chấm</h2>
+<div class="switchRow"><div class="grow">Vừa chấm vừa xem kết quả</div><label class="switch"><input type="checkbox" id="setShow"><span class="track"></span></label></div>
+<div class="switchRow"><div class="grow">Tự chụp khi phiếu ổn định</div><label class="switch"><input type="checkbox" id="setAuto"><span class="track"></span></label></div>
+<div class="switchRow"><div class="grow">Đọc điểm bằng giọng nói</div><label class="switch"><input type="checkbox" id="setSpeak"><span class="track"></span></label></div>
+<label class="lbl">Tốc độ chấm (giây/phiếu)</label><input type="number" id="setSpeed" min="0.5" max="3" step="0.5">
+<button class="btn big" id="btnSaveSettings" style="margin-top:14px">Lưu cài đặt</button></div></div>
+<div class="panelScreen" id="panel-account"><div class="panelTop"><button data-back>‹ Quay lại</button><h2>Tài khoản</h2><span style="width:70px"></span></div>
+<div class="card"><label class="lbl">Họ tên giáo viên</label><input type="text" id="accName" placeholder="Hồ Tấn Khải">
+<label class="lbl">Đơn vị</label><input type="text" id="accSchool" placeholder="Trường THPT Mang Thít">
+<label class="lbl">Email</label><input type="text" id="accEmail" placeholder="email@...">
+<button class="btn big" id="btnSaveAccount" style="margin-top:14px">Lưu tài khoản trên máy này</button>
+<p class="hint" id="accMsg">Thông tin chỉ lưu trên điện thoại này, không gửi đi đâu.</p></div></div>
+<div class="panelScreen" id="panel-classes"><div class="panelTop"><button data-back>‹ Quay lại</button><h2>Lớp học</h2><span style="width:70px"></span></div>
+<div class="card"><label class="lbl">Tên lớp mới</label><div class="row"><input type="text" id="className" placeholder="Vd: 11A1" style="flex:2"><button class="btn" id="btnAddClass">Thêm lớp</button></div></div>
+<div id="classList"></div></div>
+<script>
+(function(){
+document.body.classList.add('home');
+var SKEY='cham-sessions-v1',CKEY='cham-current-session',AKEY='cham-account-v1',CLKEY='cham-classes-v1';
+function load(k,d){try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(e){return d}}
+function store(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+var sessions=load(SKEY,[]),curId=localStorage.getItem(CKEY)||'';
+function snapshot(){return JSON.parse(JSON.stringify(state))}
+function syncSession(){
+ var now=new Date().toISOString();
+ var ex=sessions.find(function(x){return x.id===curId});
+ var data={id:curId||('s'+Date.now()),name:state.examName||'Bài chấm chưa đặt tên',date:ex?ex.date:now,updated:now,state:snapshot()};
+ curId=data.id;localStorage.setItem(CKEY,curId);
+ if(ex)Object.assign(ex,data);else sessions.unshift(data);
+ if(!store(SKEY,sessions)){sessions.forEach(function(x){x.state.results.forEach(function(r){r.img=null})});store(SKEY,sessions)}
+}
+var origSave=save;save=function(){origSave();syncSession();renderSessions();renderGraded();};
+function openPanel(id){document.querySelectorAll('.panelScreen').forEach(function(x){x.classList.toggle('open',x.id==='panel-'+id)});window.scrollTo(0,0)}
+function closePanels(){document.querySelectorAll('.panelScreen').forEach(function(x){x.classList.remove('open')})}
+document.querySelectorAll('[data-back]').forEach(function(b){b.onclick=function(){closePanels();document.body.classList.add('home')}});
+function goApp(screen){closePanels();document.body.classList.remove('home');switchScreen(screen)}
+document.querySelectorAll('[data-menu]').forEach(function(b){b.onclick=function(){
+ var m=b.getAttribute('data-menu');
+ if(m==='settings'){syncSettings();openPanel('settings')}
+ else if(m==='sessions'){renderSessions();openPanel('sessions')}
+ else if(m==='sheets'){renderSheets();openPanel('sheets')}
+ else if(m==='account'){loadAccount();openPanel('account')}
+ else if(m==='classes'){renderClasses();openPanel('classes')}
+}});
+function tplNameOf(id){var t=TEMPLATES.find(function(x){return x.id===id});return t?t.name:id}
+function renderSessions(){
+ var el=document.getElementById('sessionList');
+ el.innerHTML=sessions.length?sessions.map(function(x){var st=x.state;return '<div class="sessCard"><h3>'+esc(x.name)+'</h3><p>Ngày: '+new Date(x.date).toLocaleString('vi-VN')+'</p><p>Số câu: '+st.n1+'; '+st.n2+'; '+st.n3+'</p><p>Phiếu: '+esc(tplNameOf(st.templateId))+'</p><p>Đã chấm: '+(st.results?st.results.length:0)+' phiếu</p><div class="row"><button class="btn" data-open="'+x.id+'">Mở bài chấm</button><button class="btn ghost" data-graded="'+x.id+'">Bài đã chấm</button><button class="btn danger" data-delsess="'+x.id+'">Xoá</button></div></div>'}).join(''):'<div class="sessCard">Chưa có bài chấm. Bấm + để tạo mới.</div>';
+ el.querySelectorAll('[data-open]').forEach(function(b){b.onclick=function(){openSession(b.getAttribute('data-open'),'setup')}});
+ el.querySelectorAll('[data-graded]').forEach(function(b){b.onclick=function(){openSession(b.getAttribute('data-graded'),'results')}});
+ el.querySelectorAll('[data-delsess]').forEach(function(b){b.onclick=function(){confirmBox('Xoá bài chấm','Xoá bài chấm này khỏi danh sách?',function(){sessions=sessions.filter(function(x){return x.id!==b.getAttribute('data-delsess')});store(SKEY,sessions);renderSessions();toast('Đã xoá bài chấm.')})}});
+}
+function openSession(id,screen){
+ var x=sessions.find(function(y){return y.id===id});if(!x)return;
+ curId=id;localStorage.setItem(CKEY,id);
+ Object.keys(state).forEach(function(k){delete state[k]});Object.assign(state,JSON.parse(JSON.stringify(x.state)));
+ origSave();rescoreAll();renderSetup();renderReview();goApp(screen);
+}
+document.getElementById('btnNewSession').onclick=function(){
+ curId='s'+Date.now();localStorage.setItem(CKEY,curId);
+ state.examName='';state.keys=[];state.results=[];reviewId=null;
+ save();renderSetup();renderReview();goApp('setup');toast('Đã tạo bài chấm mới. Nhập tên bài, chọn phiếu và đáp án.');
+};
+function renderSheets(){
+ document.getElementById('sheetList').innerHTML=TEMPLATES.map(function(t){
+ return '<div class="tplCard"><img src="thumbs/'+t.id+'.jpg" alt="'+esc(t.name)+'"><div class="name">'+esc(t.name)+'</div><div class="desc">'+esc(t.desc||'')+' · Mã đề '+t.codeDigits+' số</div><div class="row"><a class="btn" href="thumbs/'+t.id+'.jpg" download="phieu-'+t.id+'.jpg">Tải phiếu</a><button class="btn ghost" data-usesheet="'+t.id+'">Dùng phiếu này</button></div></div>'}).join('');
+ document.querySelectorAll('[data-usesheet]').forEach(function(b){b.onclick=function(){state.templateId=b.getAttribute('data-usesheet');var t=tpl();state.n1=t.max.p1;state.n2=t.max.p2;state.n3=t.max.p3;save();renderSetup();goApp('setup');toast('Đã chọn '+t.name)}});
+}
+function syncSettings(){$('setShow').checked=!!state.showResult;$('setAuto').checked=!!state.autoCapture;$('setSpeak').checked=!!state.speak;$('setSpeed').value=state.speed}
+document.getElementById('btnSaveSettings').onclick=function(){state.showResult=$('setShow').checked;state.autoCapture=$('setAuto').checked;state.speak=$('setSpeak').checked;state.speed=Math.min(3,Math.max(.5,Number($('setSpeed').value)||1));save();renderSetup();toast('Đã lưu cài đặt.');closePanels();document.body.classList.add('home')};
+function loadAccount(){var a=load(AKEY,{});$('accName').value=a.name||'';$('accSchool').value=a.school||'';$('accEmail').value=a.email||''}
+document.getElementById('btnSaveAccount').onclick=function(){store(AKEY,{name:$('accName').value.trim(),school:$('accSchool').value.trim(),email:$('accEmail').value.trim()});$('accMsg').textContent='Đã lưu tài khoản trên máy này.';toast('Đã lưu tài khoản.')};
+function renderClasses(){
+ var cls=load(CLKEY,[]);
+ document.getElementById('classList').innerHTML=cls.length?cls.map(function(c,i){return '<div class="sessCard"><h3>'+esc(c)+'</h3><div class="row"><button class="btn" data-useclass="'+i+'">Tạo bài chấm cho lớp</button><button class="btn danger" data-delclass="'+i+'">Xoá lớp</button></div></div>'}).join(''):'<div class="sessCard">Chưa có lớp nào.</div>';
+ document.querySelectorAll('[data-delclass]').forEach(function(b){b.onclick=function(){var c=load(CLKEY,[]);c.splice(Number(b.getAttribute('data-delclass')),1);store(CLKEY,c);renderClasses()}});
+ document.querySelectorAll('[data-useclass]').forEach(function(b){b.onclick=function(){var c=load(CLKEY,[])[Number(b.getAttribute('data-useclass'))];document.getElementById('btnNewSession').onclick();state.examName=c;save();renderSetup();toast('Bài chấm cho lớp '+c)}});
+}
+document.getElementById('btnAddClass').onclick=function(){var v=$('className').value.trim();if(!v){toast('Nhập tên lớp trước.');return}var c=load(CLKEY,[]);if(c.indexOf(v)<0)c.push(v);store(CLKEY,c);$('className').value='';renderClasses();toast('Đã thêm lớp '+v)};
+/* Bài đã chấm + chọn/chia sẻ/xoá */
+function renderGraded(){
+ var el=document.getElementById('gradedList');if(!el)return;
+ el.innerHTML=state.results.length?state.results.map(function(r){
+  return '<div class="gradedCard"><input type="checkbox" class="gradedSel" value="'+r.id+'">'+(r.img?'<img src="'+r.img+'" alt="Phiếu">':'<div style="width:46%">Không còn ảnh</div>')+'<div class="meta">SBD: '+esc(r.sbd||'')+'<br>Mã đề: '+esc(r.code||'?')+'<br><b>Điểm: '+(r.score?fmt(r.score.total):'chờ đáp án')+'</b><br><button class="btn small" data-gevidence="'+r.id+'">Ảnh điểm trên phiếu</button></div></div>'}).join(''):'<p class="hint">Chưa có bài đã chấm.</p>';
+ el.querySelectorAll('[data-gevidence]').forEach(function(b){b.onclick=function(){showEvidence(state.results.find(function(x){return x.id===b.getAttribute('data-gevidence')}))}});
+}
+var origRenderResults=renderResults;renderResults=function(){origRenderResults();renderGraded();};
+function selectedResults(){var ids=Array.prototype.map.call(document.querySelectorAll('.gradedSel:checked'),function(x){return x.value});return state.results.filter(function(r){return ids.indexOf(r.id)>=0})}
+document.getElementById('btnSelectAll').onclick=function(){var boxes=document.querySelectorAll('.gradedSel');var all=Array.prototype.every.call(boxes,function(x){return x.checked});boxes.forEach(function(x){x.checked=!all})};
+document.getElementById('btnDelSel').onclick=function(){var sel=selectedResults();if(!sel.length){toast('Chọn bài cần xoá trước.');return}confirmBox('Xoá bài đã chọn','Xoá '+sel.length+' bài đã chọn?',function(){var ids=sel.map(function(r){return r.id});state.results=state.results.filter(function(r){return ids.indexOf(r.id)<0});save();renderResults();renderScan();renderReview();toast('Đã xoá '+sel.length+' bài.')})};
+function evidenceUrls(list,cb){var out=[],i=0;function next(){if(i>=list.length)return cb(out);makeEvidenceImage(list[i],function(url){out.push({r:list[i],url:url});i++;next()})}next()}
+function dataUrlBytes(u){var b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}
+function downloadBlob(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000)}
+function shareBlob(blob,name){
+ var f=new File([blob],name,{type:blob.type});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){})}
+ else downloadBlob(blob,name);
+}
+function buildPdf(items){
+ var objs=[],offsets=[],content='';
+ function add(s){objs.push(s)}
+ add('<< /Type /Catalog /Pages 2 0 R >>');
+ var kids=items.map(function(_,i){return (3+i*3)+' 0 R'}).join(' ');
+ add('<< /Type /Pages /Kids ['+kids+'] /Count '+items.length+' >>');
+ items.forEach(function(it,i){
+  var page=3+i*3,img=page+1,cont=page+2;
+  add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im'+i+' '+img+' 0 R >> >> /Contents '+cont+' 0 R >>');
+  var bytes=dataUrlBytes(it.url),iw=1600,ih=900;
+  for(var j=0;j<bytes.length-9;j++){if(bytes[j]===0xFF&&(bytes[j+1]===0xC0||bytes[j+1]===0xC2)){ih=(bytes[j+5]<<8)+bytes[j+6];iw=(bytes[j+7]<<8)+bytes[j+8];break}}
+  objs.push({dict:'<< /Type /XObject /Subtype /Image /Width '+iw+' /Height '+ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>',bytes:bytes});
+  var c='q 842 0 0 595 0 0 cm /Im'+i+' Do Q';
+  add('<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream');
+ });
+ var enc=new TextEncoder(),parts=[],len=0;
+ function push(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length}
+ push('%PDF-1.4\n');
+ objs.forEach(function(o,i){offsets[i]=len;push((i+1)+' 0 obj\n');if(typeof o==='string')push(o+'\n');else{push(o.dict+'\nstream\n');push(o.bytes);push('\nendstream\n')}push('endobj\n')});
+ var xref=len;push('xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n');
+ offsets.forEach(function(o){push(String(o).padStart(10,'0')+' 00000 n \n')});
+ push('trailer << /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'});
+}
+function crc32(bytes){var table=crc32.t;if(!table){table=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0}crc32.t=table}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function buildZip(items){
+ var enc=new TextEncoder(),parts=[],central=[],offset=0;
+ items.forEach(function(it){
+  var name=enc.encode(evidenceFileName(it.r)),data=dataUrlBytes(it.url),crc=crc32(data);
+  var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(h.buffer),name,data);
+  var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+  central.push(new Uint8Array(c.buffer),name);
+  offset+=30+name.length+data.length;
+ });
+ var centralSize=central.reduce(function(a,b){return a+b.length},0);
+ var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,items.length,true);end.setUint16(10,items.length,true);end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+ return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
+}
+function exportSel(kind,share){
+ var sel=selectedResults();if(!sel.length){toast('Chọn bài trước, hoặc bấm Chọn tất cả.');return}
+ toast('Đang tạo '+kind.toUpperCase()+' '+sel.length+' ảnh minh chứng...');
+ evidenceUrls(sel,function(items){
+  var blob=kind==='pdf'?buildPdf(items):buildZip(items);
+  var name=(state.examName||'bai-da-cham').replace(/[^\wÀ-ỹ -]/g,'').trim().replace(/\s+/g,'-')+'-minh-chung.'+kind;
+  if(share)shareBlob(blob,name);else downloadBlob(blob,name);
+ });
+}
+document.getElementById('btnPdfSel').onclick=function(){exportSel('pdf',false)};
+document.getElementById('btnZipSel').onclick=function(){exportSel('zip',false)};
+document.getElementById('btnShareSel').onclick=function(){
+ var sel=selectedResults();if(!sel.length){toast('Chọn bài cần chia sẻ trước.');return}
+ if(sel.length>25){confirmBox('Chia sẻ kết quả','Đã chọn '+sel.length+' ảnh. Nối tất cả vào PDF để gửi nhanh?',function(){exportSel('pdf',true)});return}
+ exportSel('zip',true);
+};
+syncSession();renderSessions();renderGraded();
+})();
 </script>
 </body>
 </html>
