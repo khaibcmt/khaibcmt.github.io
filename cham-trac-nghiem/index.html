@@ -98,6 +98,9 @@ body.anchorEdit .anchor{display:block}
 #btnContinue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;display:none;background:#0b6e4f;color:#fff;border:none;border-radius:99px;padding:18px 44px;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.4)}
 #btnContinue.show{display:block}
 body.waitContinue #lastScore{bottom:calc(150px + env(safe-area-inset-bottom))}
+#scanEvidence{position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);width:100%;z-index:5;display:none;background:#fff;box-shadow:0 10px 36px rgba(0,0,0,.45)}
+#scanEvidence.show{display:block}
+body.waitContinue .scanBtns{display:none}
 .anchorPanel{position:absolute;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:none;gap:8px;justify-content:center;padding:0 10px}
 body.anchorEdit .anchorPanel{display:flex}
 .anchorPanel button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:10px 16px;font-size:15px;font-weight:700;cursor:pointer}
@@ -215,7 +218,7 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     <button class="btn ghost" id="btnPasteQr" style="width:100%;margin-top:8px">Nạp đáp án đã dán</button>
     <p class="hint" id="keyMsg"></p>
   </div>
-  <p class="hint" style="text-align:center">Bản V1.1 · 09:11</p>
+  <p class="hint" style="text-align:center">Bản V1.2 · 09:15</p>
 </section>
 
 <!-- ===== CHẤM ===== -->
@@ -237,8 +240,9 @@ th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
     <div class="anchor" data-anchor="bl"></div><div class="anchor" data-anchor="br"></div>
     <div class="camStatus" id="camStatus">Chưa mở camera</div>
     <div class="holdBadge" id="holdBadge">ĐANG GIỮ ĐIỂM</div>
+    <img id="scanEvidence" alt="Ảnh phiếu đã ghi điểm">
     <div id="lastScore"></div>
-    <button id="btnContinue">Tiếp tục</button>
+    <button id="btnContinue">✕ Tiếp tục</button>
     <div class="anchorPanel">
       <button id="btnResetAnchors">Đặt lại neo</button>
       <button id="btnUpload">Tải ảnh phiếu</button>
@@ -1283,6 +1287,8 @@ function renderScan() {
     }
   }
   var waiting = held && state.showResult && !!r;
+  updateScanEvidence(waiting ? r : null);
+  if (waiting && r.img) box.innerHTML = '';
   $('btnContinue').classList.toggle('show', waiting);
   document.body.classList.toggle('waitContinue', waiting);
 }
@@ -1521,8 +1527,8 @@ function chosenVal(r, b) {
 }
 
 /* ---------- Ảnh minh chứng: ghi điểm + khoanh đúng/sai lên ảnh phiếu ----------
-   Màn hình chấm giữ nguyên điểm to + nút Tiếp tục; điểm trên phiếu chỉ nằm
-   trong ảnh minh chứng xem/tải ở Rà soát và Kết quả. Ảnh tạo từ ảnh phiếu
+   Chấm xong ảnh minh chứng hiện ngay giữa màn hình chấm như QM2025, giáo
+   viên bấm Tiếp tục một lần để chấm bài mới; xem/tải lại ở Rà soát/Kết quả. Ảnh tạo từ ảnh phiếu
    đã nắn + toạ độ ô + điểm hiện tại nên sửa rà soát xong ảnh tự đúng theo. */
 /*__EVIDENCE_START__*/
 function fmt2(v) { return (Number(v) || 0).toFixed(2); }
@@ -1592,6 +1598,19 @@ function makeEvidenceImage(r, cb) {
   img.src = r.img;
 }
 var evidenceCurrent = null, evidenceDataUrl = null;
+var scanEvidenceKey = null;
+function updateScanEvidence(r) {
+  var el = $('scanEvidence');
+  if (!r || !r.img) { el.classList.remove('show'); el.removeAttribute('src'); scanEvidenceKey = null; return; }
+  var key = r.id + '|' + (r.score ? r.score.total : 'pending') + '|' + r.code + '|' + r.essay;
+  if (key === scanEvidenceKey && el.src) { el.classList.add('show'); return; }
+  scanEvidenceKey = key;
+  makeEvidenceImage(r, function (url) {
+    if (scanEvidenceKey !== key) return;
+    if (url) { el.src = url; el.classList.add('show'); }
+    else { el.classList.remove('show'); }
+  });
+}
 function showEvidence(r) {
   if (!r || !r.img) { toast('Phiếu này không còn ảnh lưu để tạo minh chứng.'); return; }
   makeEvidenceImage(r, function (url) {
